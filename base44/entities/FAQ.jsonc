@@ -1,0 +1,32 @@
+{
+  "name": "FAQ",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string"
+    },
+    "answer": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "G\u00e9n\u00e9ral",
+        "Rendez-vous",
+        "Services",
+        "R\u00e9\u00e9ducation",
+        "Neurologie",
+        "Paiement",
+        "Parcours patient"
+      ]
+    },
+    "order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "question",
+    "answer"
+  ]
+}
