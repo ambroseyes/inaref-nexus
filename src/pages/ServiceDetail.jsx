@@ -9,11 +9,13 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import useSEO from "@/hooks/useSEO";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import ServicePractitioners from "@/components/service/ServicePractitioners";
+import PatientReviews from "@/components/service/PatientReviews";
 
 export default function ServiceDetail() {
   const { id } = useParams();
   const [service, setService] = useState(null);
   const [related, setRelated] = useState([]);
+  const [faqs, setFaqs] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -26,6 +28,7 @@ export default function ServiceDetail() {
       }
       setLoading(false);
     });
+    base44.entities.FAQ.list("order", 20).then((f) => setFaqs(f || [])).catch(() => {});
   }, [id]);
 
   useSEO({
@@ -121,6 +124,7 @@ export default function ServiceDetail() {
               )}
 
               <ServicePractitioners serviceId={service.id} serviceTitle={service.title} />
+              <PatientReviews serviceId={service.id} />
             </div>
 
             {/* Sidebar */}
@@ -173,35 +177,25 @@ export default function ServiceDetail() {
             <HelpCircle className="w-6 h-6 text-[#00D1FF]" />
             <h2 className="font-heading text-2xl font-bold text-synapse-deep">Questions fréquentes</h2>
           </div>
-          <Accordion type="single" collapsible className="space-y-3">
-            {[
-              {
-                q: `Comment fonctionne la prise en charge pour ${service.title} ?`,
-                a: `La prise en charge commence par une consultation initiale avec un médecin sénior qui évalue votre situation. Un protocole de soins personnalisé est ensuite défini, incluant éventuellement ${service.title}. Notre approche pluridisciplinaire garantit une prise en charge globale et cohérente.`
-              },
-              {
-                q: `Faut-il une ordonnance pour accéder à ce service ?`,
-                a: "Une ordonnance de votre médecin traitant ou spécialiste est recommandée mais pas toujours obligatoire. Contactez notre secrétariat au (+237) 657 751 413 pour vérifier les prérequis selon votre situation."
-              },
-              {
-                q: `Quelle est la durée d'une séance ?`,
-                a: "La durée varie selon le service et le protocole défini. En général, les séances de rééducation durent entre 30 et 60 minutes. Les consultations médicales durent entre 30 et 45 minutes."
-              },
-              {
-                q: "Ce service est-il pris en charge par les assurances ?",
-                a: "La prise en charge dépend de votre assureur. Nous vous conseillons de vérifier votre contrat au préalable. Nous acceptons plusieurs modes de paiement : espèces, MTN MoMo, Orange Money et virement bancaire."
-              },
-            ].map((faq, i) => (
-              <AccordionItem key={i} value={`faq-${i}`} className="bg-white rounded-2xl border border-border/50 shadow-sm px-6">
-                <AccordionTrigger className="text-left font-heading font-semibold text-synapse-deep hover:no-underline py-5 text-base">
-                  {faq.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-synapse-slate font-body pb-5 leading-relaxed text-sm">
-                  {faq.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          {faqs.length > 0 ? (
+            <Accordion type="single" collapsible className="space-y-3">
+              {faqs.map((faq, i) => (
+                <AccordionItem key={faq.id || i} value={`faq-${i}`} className="bg-white rounded-2xl border border-border/50 shadow-sm px-6">
+                  <AccordionTrigger className="text-left font-heading font-semibold text-synapse-deep hover:no-underline py-5 text-base">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-synapse-slate font-body pb-5 leading-relaxed text-sm">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          ) : (
+            <div className="text-center py-10 bg-white rounded-2xl border border-border/50">
+              <HelpCircle className="w-8 h-8 text-synapse-slate/20 mx-auto mb-2" />
+              <p className="text-synapse-slate/60 text-sm font-body">Les questions fréquentes seront bientôt disponibles.</p>
+            </div>
+          )}
           <div className="mt-8 text-center">
             <Link to="/faq" className="inline-flex items-center gap-1.5 text-[#00D1FF] text-sm font-medium font-body hover:underline">
               Voir toutes les questions fréquentes <ArrowRight className="w-4 h-4" />

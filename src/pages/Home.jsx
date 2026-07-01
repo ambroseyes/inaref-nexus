@@ -8,6 +8,7 @@ import NewsPreview from "@/components/home/NewsPreview";
 import CTASection from "@/components/home/CTASection";
 import StatsStrip from "@/components/home/StatsStrip";
 import FeaturedDoctors from "@/components/home/FeaturedDoctors";
+import NewsletterSection from "@/components/home/NewsletterSection";
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -61,6 +62,7 @@ export default function Home() {
       <PatientPathway />
       <FeaturedDoctors />
       <NewsPreview />
+      <NewsletterSection />
       <CTASection />
     </>
   );
