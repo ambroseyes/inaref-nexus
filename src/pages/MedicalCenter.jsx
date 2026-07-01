@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Phone, MapPin, Clock, ChevronRight, ArrowRight, Microscope, Monitor, Activity, Building } from "lucide-react";
 import { motion } from "framer-motion";
+import PhotoGallery from "@/components/medicalcenter/PhotoGallery";
 
 const BANNER = "https://centre.inaref.com/wp-content/uploads/2022/12/inaref-banner-01.jpg";
 const IMG1 = "https://centre.inaref.com/wp-content/uploads/2022/12/20221123_124824.jpg";
@@ -79,18 +80,20 @@ export default function MedicalCenter() {
               </div>
             </motion.div>
 
-            {/* Gallery grid */}
             <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-              className="grid grid-cols-3 gap-3">
-              {gallery.map((src, i) => (
-                <div key={i} className={`overflow-hidden rounded-xl ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
-                  <img src={src} alt={`Centre INAREF ${i + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" style={{ minHeight: i === 0 ? 240 : 120 }} />
+              className="grid grid-cols-2 gap-3">
+              {[IMG1, IMG2, IMG3, IMG4].map((src, i) => (
+                <div key={i} className="overflow-hidden rounded-2xl aspect-square shadow-sm">
+                  <img src={src} alt={`Centre INAREF ${i + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
                 </div>
               ))}
             </motion.div>
           </div>
         </div>
       </section>
+
+      {/* Photo Gallery */}
+      <PhotoGallery />
 
       {/* Facilities */}
       <section className="py-16 bg-synapse-linen">
