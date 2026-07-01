@@ -11,9 +11,20 @@ const statusColors = {
   contacted: "bg-amber-100 text-amber-700",
   converted: "bg-emerald-100 text-emerald-700",
   lost: "bg-gray-100 text-gray-600",
+  pending: "bg-orange-100 text-orange-700",
+  "in-progress": "bg-violet-100 text-violet-700",
+  resolved: "bg-emerald-100 text-emerald-700",
 };
-const statusLabels = { lead: "Lead", contacted: "Contacté", converted: "Converti", lost: "Perdu" };
-const statuses = ["lead", "contacted", "converted", "lost"];
+const statusLabels = {
+  lead: "Lead",
+  contacted: "Contacté",
+  converted: "Converti",
+  lost: "Perdu",
+  pending: "En attente",
+  "in-progress": "En cours",
+  resolved: "Résolu",
+};
+const statuses = ["pending", "in-progress", "resolved", "lead", "contacted", "converted", "lost"];
 
 export default function AdminContacts() {
   const [contacts, setContacts] = useState([]);
