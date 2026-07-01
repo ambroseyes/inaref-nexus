@@ -1,17 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
-import { supabase } from "@/lib/supabase";
+import { base44 } from "@/api/base44Client";
 
 export default function SupabaseAdminGuard() {
-  const [session, setSession] = useState(undefined); // undefined = loading
+  const [status, setStatus] = useState("loading"); // loading | authed | unauthed
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, sess) => setSession(sess));
-    return () => subscription.unsubscribe();
+    base44.auth.me()
+      .then((user) => {
+        if (user && user.role === "admin") setStatus("authed");
+        else setStatus("unauthed");
+      })
+      .catch(() => setStatus("unauthed"));
   }, []);
 
-  if (session === undefined) {
+  if (status === "loading") {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-white">
         <div className="w-8 h-8 border-4 border-gray-200 border-t-synapse-deep rounded-full animate-spin" />
@@ -19,7 +22,7 @@ export default function SupabaseAdminGuard() {
     );
   }
 
-  if (!session) return <Navigate to="/admin/login" replace />;
+  if (status === "unauthed") return <Navigate to="/admin/login" replace />;
 
   return <Outlet />;
 }
