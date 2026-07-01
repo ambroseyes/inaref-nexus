@@ -132,6 +132,11 @@ Deno.serve(async (req) => {
       return Response.json({ success: true });
     }
 
+    if (action === "delete_newsletter") {
+      await pgREST(`newsletter_subscribers?id=eq.${payload.id}`, "DELETE");
+      return Response.json({ success: true });
+    }
+
     if (action === "list_services_admin") {
       const data = await pgREST("services?order=category.asc,name.asc");
       return Response.json({ data });

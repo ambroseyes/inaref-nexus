@@ -1,14 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
-
-// Public client — uses anon key, respects RLS
-// VITE_ prefix exposes these env vars to the frontend bundle
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-if (!supabaseUrl || !supabaseAnonKey) {
-  console.warn(
-    "Supabase env vars missing. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env file."
-  );
-}
-
-export const supabase = createClient(supabaseUrl || "", supabaseAnonKey || "");
+// Supabase direct client is not used on the frontend.
+// All Supabase operations go through the supabaseAdmin backend function via supabaseApi.js.
+// This file is kept for compatibility; do not call createClient here.
+export const supabase = null;

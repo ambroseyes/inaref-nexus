@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { adminGetNewsletter } from "@/lib/supabaseApi";
-import { supabase } from "@/lib/supabase";
+import { adminGetNewsletter, adminDeleteNewsletter } from "@/lib/supabaseApi";
 import { Mail, Search, Trash2, Download } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -18,7 +17,7 @@ export default function AdminNewsletter() {
 
   const remove = async (id) => {
     if (!confirm("Supprimer cet abonné ?")) return;
-    await supabase.from("newsletter_subscribers").delete().eq("id", id);
+    await adminDeleteNewsletter(id);
     toast({ title: "Abonné supprimé" });
     load();
   };

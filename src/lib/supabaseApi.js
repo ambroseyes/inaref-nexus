@@ -37,3 +37,4 @@ export const adminUpsertService = (data) => invoke("upsert_service", data);
 export const adminUpsertTherapist = (data) => invoke("upsert_therapist", data);
 export const adminUpsertArticle = (data) => invoke("upsert_article", data);
 export const adminDeleteArticle = (id) => invoke("delete_article", { id });
+export const adminDeleteNewsletter = (id) => invoke("delete_newsletter", { id });
