@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
+import { getArticles } from "@/lib/supabaseApi";
 import { Search, Calendar as CalIcon, ArrowRight, FileText, Tag, User as UserIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
@@ -16,11 +16,10 @@ export default function Articles() {
   const [activeCategory, setActiveCategory] = useState(null);
 
   useEffect(() => {
-    base44.entities.Article.list("-created_date", 50).then((d) => { setArticles(d); setLoading(false); });
+    getArticles().then((d) => { setArticles(d || []); setLoading(false); }).catch(() => setLoading(false));
   }, []);
 
   const filtered = articles.filter((a) => {
-    if (!a.is_published) return false;
     const matchSearch = !search || a.title.toLowerCase().includes(search.toLowerCase()) || (a.excerpt || "").toLowerCase().includes(search.toLowerCase());
     const matchCat = !activeCategory || a.category === activeCategory;
     return matchSearch && matchCat;
@@ -64,8 +63,8 @@ export default function Articles() {
                 <motion.div key={article.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
                   <Link to={`/actualites/${article.id}`} className="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all h-full">
                     <div className="aspect-video overflow-hidden bg-synapse-linen">
-                      {article.image_url ? (
-                        <img src={article.image_url} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      {article.cover_image ? (
+                        <img src={article.cover_image} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center"><FileText className="w-12 h-12 text-synapse-slate/20" /></div>
                       )}
@@ -76,7 +75,7 @@ export default function Articles() {
                           <Tag className="w-3 h-3" />{article.category}
                         </span>
                         <span className="text-xs text-synapse-slate flex items-center gap-1 font-body">
-                          <CalIcon className="w-3 h-3" /> {moment(article.publish_date || article.created_date).format("DD MMM YYYY")}
+                          <CalIcon className="w-3 h-3" /> {moment(article.published_at || article.created_at).format("DD MMM YYYY")}
                         </span>
                       </div>
                       <h3 className="font-heading text-lg font-semibold text-synapse-deep group-hover:text-[#00D1FF] transition-colors line-clamp-2">{article.title}</h3>

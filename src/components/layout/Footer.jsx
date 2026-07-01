@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Facebook, Linkedin, Twitter, ArrowRight, Heart } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { base44 } from "@/api/base44Client";
+import { insertNewsletter } from "@/lib/supabaseApi";
 import { useToast } from "@/components/ui/use-toast";
 
 const LOGO = "https://centre.inaref.com/wp-content/uploads/2022/12/sans-fond.png";
@@ -17,7 +17,7 @@ export default function Footer() {
     e.preventDefault();
     if (!email) return;
     setLoading(true);
-    await base44.entities.Newsletter.create({ email });
+    await insertNewsletter(email);
     toast({ title: "Inscription confirmée", description: "Vous recevrez nos dernières actualités." });
     setEmail("");
     setLoading(false);

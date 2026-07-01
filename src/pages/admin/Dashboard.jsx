@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
-import { Calendar, Users, FileText, Mail, TrendingUp, Clock, ArrowRight, CheckCircle, AlertCircle } from "lucide-react";
+import { adminGetAppointments, adminGetContacts, adminGetArticles, adminGetNewsletter } from "@/lib/supabaseApi";
+import { Calendar, Users, FileText, Mail, Clock, ArrowRight } from "lucide-react";
 import moment from "moment";
 
 export default function AdminDashboard() {
@@ -10,25 +10,30 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     Promise.all([
-      base44.entities.Appointment.list("-created_date", 50),
-      base44.entities.Contact.list("-created_date", 50),
-      base44.entities.Article.list("-created_date", 20),
-      base44.entities.Newsletter.list("-created_date", 50),
+      adminGetAppointments(),
+      adminGetContacts(),
+      adminGetArticles(),
+      adminGetNewsletter(),
     ]).then(([appointments, contacts, articles, newsletter]) => {
-      setStats({ appointments, contacts, articles, newsletter });
+      setStats({
+        appointments: appointments || [],
+        contacts: contacts || [],
+        articles: articles || [],
+        newsletter: newsletter || [],
+      });
       setLoading(false);
-    });
+    }).catch(() => setLoading(false));
   }, []);
 
   const cards = [
-    { label: "Rendez-vous", value: stats.appointments.length, sub: `${stats.appointments.filter(a => a.status === "Demandé").length} en attente`, icon: Calendar, color: "bg-blue-50 text-blue-600", path: "/admin/rendez-vous" },
-    { label: "Contacts", value: stats.contacts.length, sub: `${stats.contacts.filter(c => c.status === "Nouveau").length} nouveaux`, icon: Users, color: "bg-violet-50 text-violet-600", path: "/admin/contacts" },
-    { label: "Articles publiés", value: stats.articles.filter(a => a.is_published).length, sub: `${stats.articles.length} total`, icon: FileText, color: "bg-emerald-50 text-emerald-600", path: "/admin/articles" },
-    { label: "Abonnés newsletter", value: stats.newsletter.filter(n => n.is_active).length, sub: "abonnés actifs", icon: Mail, color: "bg-amber-50 text-amber-600", path: "/admin/newsletter" },
+    { label: "Rendez-vous", value: stats.appointments.length, sub: `${stats.appointments.filter(a => a.status === "pending").length} en attente`, icon: Calendar, color: "bg-blue-50 text-blue-600", path: "/admin/rendez-vous" },
+    { label: "Contacts", value: stats.contacts.length, sub: `${stats.contacts.filter(c => c.status === "lead").length} leads`, icon: Users, color: "bg-violet-50 text-violet-600", path: "/admin/contacts" },
+    { label: "Articles", value: stats.articles.length, sub: "publiés", icon: FileText, color: "bg-emerald-50 text-emerald-600", path: "/admin/articles" },
+    { label: "Abonnés newsletter", value: stats.newsletter.length, sub: "inscrits", icon: Mail, color: "bg-amber-50 text-amber-600", path: "/admin/newsletter" },
   ];
 
-  const pendingAppointments = stats.appointments.filter(a => a.status === "Demandé").slice(0, 5);
-  const newContacts = stats.contacts.filter(c => c.status === "Nouveau").slice(0, 5);
+  const pendingAppointments = stats.appointments.filter(a => a.status === "pending").slice(0, 5);
+  const newContacts = stats.contacts.filter(c => c.status === "lead").slice(0, 5);
 
   if (loading) return (
     <div className="flex items-center justify-center h-64">
@@ -77,10 +82,9 @@ export default function AdminDashboard() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-synapse-deep font-body truncate">{apt.patient_name}</p>
-                  <p className="text-xs text-gray-500 font-body">{apt.service}</p>
                   {apt.preferred_date && <p className="text-xs text-gray-400 font-body">{moment(apt.preferred_date).format("DD/MM/YYYY")}</p>}
                 </div>
-                <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-body shrink-0">{apt.status}</span>
+                <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-body shrink-0">En attente</span>
               </div>
             ))}
           </div>
@@ -102,10 +106,10 @@ export default function AdminDashboard() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-synapse-deep font-body truncate">{contact.name}</p>
-                  <p className="text-xs text-gray-500 font-body truncate">{contact.subject || contact.email || "Sans sujet"}</p>
-                  <p className="text-xs text-gray-400 font-body">{moment(contact.created_date).fromNow()}</p>
+                  <p className="text-xs text-gray-500 font-body truncate">{contact.email || contact.phone || "—"}</p>
+                  <p className="text-xs text-gray-400 font-body">{moment(contact.created_at).fromNow()}</p>
                 </div>
-                <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-body shrink-0">{contact.status}</span>
+                <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-body shrink-0">{contact.status === "lead" ? "Lead" : contact.status}</span>
               </div>
             ))}
           </div>

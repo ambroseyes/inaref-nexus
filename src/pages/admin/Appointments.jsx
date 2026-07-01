@@ -1,20 +1,19 @@
 import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
-import { Calendar, Phone, Search, Filter, CheckCircle, Clock, XCircle } from "lucide-react";
+import { adminGetAppointments, adminUpdateAppointment } from "@/lib/supabaseApi";
+import { Calendar, Phone, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
 import moment from "moment";
 
 const statusColors = {
-  "Demandé": "bg-amber-100 text-amber-700",
-  "Trié": "bg-blue-100 text-blue-700",
-  "Confirmé": "bg-emerald-100 text-emerald-700",
-  "Suivi": "bg-violet-100 text-violet-700",
-  "Annulé": "bg-red-100 text-red-700",
+  pending: "bg-amber-100 text-amber-700",
+  confirmed: "bg-emerald-100 text-emerald-700",
+  cancelled: "bg-red-100 text-red-700",
+  completed: "bg-violet-100 text-violet-700",
 };
-
-const statuses = ["Demandé", "Trié", "Confirmé", "Suivi", "Annulé"];
+const statusLabels = { pending: "En attente", confirmed: "Confirmé", cancelled: "Annulé", completed: "Terminé" };
+const statuses = ["pending", "confirmed", "cancelled", "completed"];
 
 export default function AdminAppointments() {
   const [appointments, setAppointments] = useState([]);
@@ -24,21 +23,21 @@ export default function AdminAppointments() {
   const { toast } = useToast();
 
   const load = () => {
-    base44.entities.Appointment.list("-created_date", 100).then((d) => { setAppointments(d); setLoading(false); });
+    adminGetAppointments(filterStatus !== "all" ? { status: filterStatus } : {})
+      .then((d) => { setAppointments(d || []); setLoading(false); })
+      .catch(() => setLoading(false));
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [filterStatus]);
 
   const updateStatus = async (id, status) => {
-    await base44.entities.Appointment.update(id, { status });
+    await adminUpdateAppointment(id, { status });
     toast({ title: "Statut mis à jour" });
     load();
   };
 
   const filtered = appointments.filter((a) => {
-    const matchSearch = !search || a.patient_name?.toLowerCase().includes(search.toLowerCase()) || a.patient_phone?.includes(search) || a.service?.toLowerCase().includes(search.toLowerCase());
-    const matchStatus = filterStatus === "all" || a.status === filterStatus;
-    return matchSearch && matchStatus;
+    return !search || a.patient_name?.toLowerCase().includes(search.toLowerCase()) || a.patient_phone?.includes(search);
   });
 
   return (
@@ -60,7 +59,7 @@ export default function AdminAppointments() {
           <SelectTrigger className="w-full sm:w-44 rounded-xl"><SelectValue placeholder="Statut" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">Tous les statuts</SelectItem>
-            {statuses.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+            {statuses.map((s) => <SelectItem key={s} value={s}>{statusLabels[s]}</SelectItem>)}
           </SelectContent>
         </Select>
       </div>
@@ -77,30 +76,26 @@ export default function AdminAppointments() {
                 <div className="flex-1 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <div>
                     <p className="text-xs text-gray-400 font-body">Patient</p>
-                    <p className="font-medium text-synapse-deep font-body">{apt.civility ? `${apt.civility} ` : ""}{apt.patient_name}</p>
+                    <p className="font-medium text-synapse-deep font-body">{apt.patient_name}</p>
                     <a href={`tel:${apt.patient_phone}`} className="flex items-center gap-1 text-xs text-[#00D1FF] font-body mt-0.5">
                       <Phone className="w-3 h-3" /> {apt.patient_phone}
                     </a>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-400 font-body">Service</p>
-                    <p className="text-sm text-synapse-deep font-body">{apt.service}</p>
-                  </div>
-                  <div>
                     <p className="text-xs text-gray-400 font-body">Date souhaitée</p>
-                    <p className="text-sm text-synapse-deep font-body">{apt.preferred_date ? moment(apt.preferred_date).format("DD/MM/YYYY") : "—"} {apt.preferred_time || ""}</p>
+                    <p className="text-sm text-synapse-deep font-body">{apt.preferred_date ? moment(apt.preferred_date).format("DD/MM/YYYY") : "—"} {apt.preferred_time_slot || ""}</p>
                   </div>
                   <div>
                     <p className="text-xs text-gray-400 font-body">Reçu le</p>
-                    <p className="text-sm text-synapse-deep font-body">{moment(apt.created_date).format("DD/MM/YYYY à HH:mm")}</p>
+                    <p className="text-sm text-synapse-deep font-body">{moment(apt.created_at).format("DD/MM/YYYY à HH:mm")}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 lg:shrink-0">
-                  <span className={`text-xs px-3 py-1 rounded-full font-body font-medium ${statusColors[apt.status] || "bg-gray-100 text-gray-600"}`}>{apt.status}</span>
+                  <span className={`text-xs px-3 py-1 rounded-full font-body font-medium ${statusColors[apt.status] || "bg-gray-100 text-gray-600"}`}>{statusLabels[apt.status] || apt.status}</span>
                   <Select onValueChange={(v) => updateStatus(apt.id, v)} defaultValue={apt.status}>
                     <SelectTrigger className="h-8 text-xs rounded-lg w-36"><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      {statuses.map((s) => <SelectItem key={s} value={s} className="text-xs">{s}</SelectItem>)}
+                      {statuses.map((s) => <SelectItem key={s} value={s} className="text-xs">{statusLabels[s]}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
@@ -109,6 +104,9 @@ export default function AdminAppointments() {
                 <div className="mt-3 pt-3 border-t border-gray-50">
                   <p className="text-xs text-gray-400 font-body">Notes : <span className="text-gray-600">{apt.notes}</span></p>
                 </div>
+              )}
+              {apt.patient_email && (
+                <p className="text-xs text-gray-400 mt-1 font-body">Email : <span className="text-gray-600">{apt.patient_email}</span></p>
               )}
             </div>
           ))}

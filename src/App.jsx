@@ -35,6 +35,8 @@ import ResetPassword from '@/pages/ResetPassword';
 
 // Admin pages
 import AdminLayout from '@/components/admin/AdminLayout';
+import SupabaseAdminGuard from '@/components/admin/SupabaseAdminGuard';
+import AdminLogin from '@/pages/AdminLogin';
 import AdminDashboard from '@/pages/admin/Dashboard';
 import AdminAppointments from '@/pages/admin/Appointments';
 import AdminContacts from '@/pages/admin/Contacts';
@@ -92,8 +94,11 @@ const AuthenticatedApp = () => {
         <Route path="/centre-de-formation" element={<TrainingCenter />} />
       </Route>
 
-      {/* Admin routes — protected */}
-      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+      {/* Admin login — public */}
+      <Route path="/admin/login" element={<AdminLogin />} />
+
+      {/* Admin routes — protected by Supabase Auth */}
+      <Route element={<SupabaseAdminGuard />}>
         <Route element={<AdminLayout />}>
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/rendez-vous" element={<AdminAppointments />} />

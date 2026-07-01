@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { base44 } from "@/api/base44Client";
+import React, { useState, useEffect } from "react";
+import { insertAppointment, getServices, getTherapists } from "@/lib/supabaseApi";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,31 +10,46 @@ import { Calendar, CheckCircle, Phone, Clock, MapPin } from "lucide-react";
 import PageBanner from "@/components/layout/PageBanner";
 import { motion } from "framer-motion";
 
-const services = [
-  "Consultations externes", "Soins infirmiers", "Soins ambulatoires",
-  "Neurologie Adulte - Consultation", "Neuromodulation", "Échographie vasculaire", "Neurophysiologie", "Diététique et neuronutrition",
-  "Neurologie Pédiatrique - Consultation", "Unité d'EEG",
-  "Kinésithérapie adulte et gériatrique", "Massothérapie", "Ergothérapie", "Mémoire et cognition",
-  "Kinésithérapie pédiatrique", "Psychomotricité", "Orthophonie",
-  "Kinésithérapie adulte", "Mécanothérapie"
+const FALLBACK_SERVICES = [
+  "Consultations externes", "Soins infirmiers", "Neurologie Adulte - Consultation",
+  "Neuromodulation", "Neurologie Pédiatrique - Consultation", "Kinésithérapie adulte et gériatrique",
+  "Kinésithérapie pédiatrique", "Psychomotricité", "Orthophonie", "Mécanothérapie"
 ];
 
 export default function Appointment() {
-  const [form, setForm] = useState({ civility: "", patient_name: "", patient_email: "", patient_phone: "", service: "", preferred_date: "", preferred_time: "", notes: "" });
+  const [form, setForm] = useState({ civility: "", patient_name: "", patient_email: "", patient_phone: "", service_id: "", therapist_id: "", preferred_date: "", preferred_time_slot: "", notes: "" });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [services, setServices] = useState([]);
+  const [therapists, setTherapists] = useState([]);
   const { toast } = useToast();
+
+  useEffect(() => {
+    getServices().then((d) => setServices(d || [])).catch(() => {});
+    getTherapists().then((d) => setTherapists(d || [])).catch(() => {});
+  }, []);
 
   const update = (field, value) => setForm((p) => ({ ...p, [field]: value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.patient_name || !form.patient_phone || !form.service) {
+    if (!form.patient_name || !form.patient_phone || !form.service_id) {
       toast({ title: "Champs requis", description: "Veuillez remplir votre nom, téléphone et le service souhaité.", variant: "destructive" });
       return;
     }
     setLoading(true);
-    await base44.entities.Appointment.create(form);
+    const payload = {
+      patient_name: form.patient_name,
+      patient_phone: form.patient_phone,
+      patient_email: form.patient_email || null,
+      service_id: form.service_id || null,
+      therapist_id: form.therapist_id || null,
+      preferred_date: form.preferred_date || null,
+      preferred_time_slot: form.preferred_time_slot || null,
+      notes: form.notes || null,
+      status: "pending",
+    };
+    await insertAppointment(payload);
     setSubmitted(true);
     setLoading(false);
   };
@@ -101,21 +116,43 @@ export default function Appointment() {
                 </div>
                 <div>
                   <Label className="font-body text-sm font-medium text-synapse-deep">Service souhaité *</Label>
-                  <Select onValueChange={(v) => update("service", v)}>
+                  <Select onValueChange={(v) => update("service_id", v)}>
                     <SelectTrigger className="mt-1.5 rounded-xl h-12"><SelectValue placeholder="Choisir un service" /></SelectTrigger>
                     <SelectContent>
-                      {services.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+                      {(services.length > 0 ? services : FALLBACK_SERVICES.map((s) => ({ id: s, name: s }))).map((s) => (
+                        <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>
+                {therapists.length > 0 && (
+                  <div>
+                    <Label className="font-body text-sm font-medium text-synapse-deep">Praticien souhaité <span className="text-gray-400 font-normal">(optionnel)</span></Label>
+                    <Select onValueChange={(v) => update("therapist_id", v)}>
+                      <SelectTrigger className="mt-1.5 rounded-xl h-12"><SelectValue placeholder="Aucune préférence" /></SelectTrigger>
+                      <SelectContent>
+                        {therapists.map((t) => (
+                          <SelectItem key={t.id} value={t.id}>{t.title ? `${t.title} ` : ""}{t.name}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                )}
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div>
                     <Label className="font-body text-sm font-medium text-synapse-deep">Date souhaitée</Label>
                     <Input type="date" value={form.preferred_date} onChange={(e) => update("preferred_date", e.target.value)} className="mt-1.5 rounded-xl h-12" />
                   </div>
                   <div>
-                    <Label className="font-body text-sm font-medium text-synapse-deep">Heure souhaitée</Label>
-                    <Input type="time" value={form.preferred_time} onChange={(e) => update("preferred_time", e.target.value)} className="mt-1.5 rounded-xl h-12" />
+                    <Label className="font-body text-sm font-medium text-synapse-deep">Créneau souhaité</Label>
+                    <Select onValueChange={(v) => update("preferred_time_slot", v)}>
+                      <SelectTrigger className="mt-1.5 rounded-xl h-12"><SelectValue placeholder="Choisir un créneau" /></SelectTrigger>
+                      <SelectContent>
+                        {["08h-09h", "09h-10h", "10h-11h", "11h-12h", "14h-15h", "15h-16h", "16h-17h"].map((t) => (
+                          <SelectItem key={t} value={t}>{t}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
                 <div>

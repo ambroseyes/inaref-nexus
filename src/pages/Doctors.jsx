@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
+import { getTherapists } from "@/lib/supabaseApi";
 import { Search, Calendar, ArrowRight, User, Award, GraduationCap } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -14,14 +14,14 @@ export default function Doctors() {
   const [activeDept, setActiveDept] = useState(null);
 
   useEffect(() => {
-    base44.entities.Doctor.list("order", 50).then((d) => { setDoctors(d); setLoading(false); });
+    getTherapists().then((d) => { setDoctors(d || []); setLoading(false); }).catch(() => setLoading(false));
   }, []);
 
-  const departments = [...new Set(doctors.map((d) => d.department).filter(Boolean))];
+  const departments = [...new Set(doctors.map((d) => d.specialty_category).filter(Boolean))];
 
   const filtered = doctors.filter((d) => {
-    const matchSearch = !search || d.full_name.toLowerCase().includes(search.toLowerCase()) || (d.specialty || "").toLowerCase().includes(search.toLowerCase());
-    const matchDept = !activeDept || d.department === activeDept;
+    const matchSearch = !search || (d.name || "").toLowerCase().includes(search.toLowerCase()) || (d.specialty_category || "").toLowerCase().includes(search.toLowerCase());
+    const matchDept = !activeDept || d.specialty_category === activeDept;
     return matchSearch && matchDept;
   });
 
@@ -71,33 +71,18 @@ export default function Doctors() {
                   <div className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all h-full">
                     <div className="aspect-square bg-synapse-linen flex items-center justify-center overflow-hidden">
                       {doc.photo_url ? (
-                        <img src={doc.photo_url} alt={doc.full_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img src={doc.photo_url} alt={doc.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                       ) : (
                         <User className="w-20 h-20 text-synapse-slate/20" />
                       )}
                     </div>
                     <div className="p-6">
-                      <p className="text-[#00D1FF] text-xs font-semibold uppercase tracking-wider font-body">{doc.specialty}</p>
-                      <h3 className="font-heading text-xl font-semibold text-synapse-deep mt-1">{doc.title ? `${doc.title} ` : ""}{doc.full_name}</h3>
-                      {doc.department && (
-                        <span className="inline-block mt-1 text-xs bg-synapse-linen text-synapse-slate px-3 py-1 rounded-full font-body">{doc.department}</span>
-                      )}
-                      {doc.bio && <p className="text-synapse-slate text-sm mt-3 line-clamp-3 font-body leading-relaxed">{doc.bio}</p>}
-                      {doc.qualifications && (
-                        <div className="mt-3 flex items-start gap-1.5">
-                          <GraduationCap className="w-3.5 h-3.5 text-[#00D1FF] shrink-0 mt-0.5" />
-                          <p className="text-synapse-slate text-xs font-body line-clamp-2">{doc.qualifications}</p>
-                        </div>
-                      )}
-                      <div className="mt-4 pt-4 border-t border-border/40 flex items-center justify-between">
+                      <p className="text-[#00D1FF] text-xs font-semibold uppercase tracking-wider font-body">{doc.specialty_category}</p>
+                      <h3 className="font-heading text-xl font-semibold text-synapse-deep mt-1">{doc.title ? `${doc.title} ` : ""}{doc.name}</h3>
+                      <div className="mt-4 pt-4 border-t border-border/40">
                         <Link to="/rendez-vous" className="inline-flex items-center gap-1 text-[#00D1FF] text-sm font-medium hover:gap-2 transition-all font-body">
                           <Calendar className="w-4 h-4" /> Rendez-vous
                         </Link>
-                        {doc.is_featured && (
-                          <span className="flex items-center gap-1 text-xs text-amber-600 font-body">
-                            <Award className="w-3.5 h-3.5" /> Référent
-                          </span>
-                        )}
                       </div>
                     </div>
                   </div>

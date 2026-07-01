@@ -1,54 +1,59 @@
 import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
-import { Search, Mail, Phone, Star } from "lucide-react";
+import { adminGetContacts, adminUpdateContact } from "@/lib/supabaseApi";
+import { Search, Mail, Phone, Pencil, Check, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
 import moment from "moment";
 
 const statusColors = {
-  "Nouveau": "bg-blue-100 text-blue-700",
-  "Contacté": "bg-amber-100 text-amber-700",
-  "En cours": "bg-violet-100 text-violet-700",
-  "Résolu": "bg-emerald-100 text-emerald-700",
-  "Archivé": "bg-gray-100 text-gray-600",
+  lead: "bg-blue-100 text-blue-700",
+  contacted: "bg-amber-100 text-amber-700",
+  converted: "bg-emerald-100 text-emerald-700",
+  lost: "bg-gray-100 text-gray-600",
 };
-
-const statuses = ["Nouveau", "Contacté", "En cours", "Résolu", "Archivé"];
+const statusLabels = { lead: "Lead", contacted: "Contacté", converted: "Converti", lost: "Perdu" };
+const statuses = ["lead", "contacted", "converted", "lost"];
 
 export default function AdminContacts() {
   const [contacts, setContacts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("all");
+  const [editingNote, setEditingNote] = useState(null);
+  const [noteValue, setNoteValue] = useState("");
   const { toast } = useToast();
 
-  const load = () => base44.entities.Contact.list("-created_date", 100).then((d) => { setContacts(d); setLoading(false); });
+  const load = () => {
+    adminGetContacts(filterStatus !== "all" ? { status: filterStatus } : {})
+      .then((d) => { setContacts(d || []); setLoading(false); })
+      .catch(() => setLoading(false));
+  };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [filterStatus]);
 
   const updateStatus = async (id, status) => {
-    await base44.entities.Contact.update(id, { status });
+    await adminUpdateContact(id, { status });
     toast({ title: "Statut mis à jour" });
     load();
   };
 
-  const toggleLead = async (id, current) => {
-    await base44.entities.Contact.update(id, { is_lead: !current });
+  const saveNote = async (id) => {
+    await adminUpdateContact(id, { notes: noteValue, last_contact_date: new Date().toISOString().split("T")[0] });
+    setEditingNote(null);
+    toast({ title: "Note enregistrée" });
     load();
   };
 
   const filtered = contacts.filter((c) => {
-    const matchSearch = !search || c.name?.toLowerCase().includes(search.toLowerCase()) || c.email?.toLowerCase().includes(search.toLowerCase()) || c.subject?.toLowerCase().includes(search.toLowerCase());
-    const matchStatus = filterStatus === "all" || c.status === filterStatus;
-    return matchSearch && matchStatus;
+    return !search || c.name?.toLowerCase().includes(search.toLowerCase()) || c.email?.toLowerCase().includes(search.toLowerCase());
   });
 
   return (
     <div className="space-y-5">
       <div>
         <h2 className="font-heading text-xl font-bold text-synapse-deep">Contacts & CRM</h2>
-        <p className="text-gray-500 text-sm font-body">{contacts.length} contact(s) | {contacts.filter(c => c.is_lead).length} lead(s)</p>
+        <p className="text-gray-500 text-sm font-body">{contacts.length} contact(s)</p>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3">
@@ -60,7 +65,7 @@ export default function AdminContacts() {
           <SelectTrigger className="w-full sm:w-44 rounded-xl"><SelectValue placeholder="Statut" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">Tous</SelectItem>
-            {statuses.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+            {statuses.map((s) => <SelectItem key={s} value={s}>{statusLabels[s]}</SelectItem>)}
           </SelectContent>
         </Select>
       </div>
@@ -73,29 +78,39 @@ export default function AdminContacts() {
             <div className="text-center py-12 text-gray-400 font-body">Aucun contact trouvé</div>
           ) : filtered.map((c) => (
             <div key={c.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
-              <div className="flex flex-col lg:flex-row lg:items-center gap-4">
+              <div className="flex flex-col lg:flex-row lg:items-start gap-4">
                 <div className="flex-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <p className="font-medium text-synapse-deep font-body">{c.name}</p>
-                    {c.is_lead && <Star className="w-4 h-4 text-amber-500 fill-amber-500" />}
-                    <span className={`text-xs px-2 py-0.5 rounded-full font-body ${statusColors[c.status] || "bg-gray-100 text-gray-600"}`}>{c.status}</span>
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-body ${statusColors[c.status] || "bg-gray-100 text-gray-600"}`}>{statusLabels[c.status] || c.status}</span>
                   </div>
-                  <div className="flex items-center gap-4 mt-1.5">
+                  <div className="flex items-center gap-4 mt-1.5 flex-wrap">
                     {c.email && <a href={`mailto:${c.email}`} className="flex items-center gap-1 text-xs text-[#00D1FF] font-body"><Mail className="w-3 h-3" /> {c.email}</a>}
                     {c.phone && <a href={`tel:${c.phone}`} className="flex items-center gap-1 text-xs text-synapse-slate font-body"><Phone className="w-3 h-3" /> {c.phone}</a>}
-                    <span className="text-xs text-gray-400 font-body">{moment(c.created_date).fromNow()}</span>
+                    <span className="text-xs text-gray-400 font-body">{moment(c.created_at).fromNow()}</span>
+                    {c.last_contact_date && <span className="text-xs text-gray-400 font-body">Dernier contact : {moment(c.last_contact_date).format("DD/MM/YYYY")}</span>}
                   </div>
-                  {c.subject && <p className="text-sm text-synapse-slate font-body mt-2"><span className="text-gray-400">Sujet :</span> {c.subject}</p>}
-                  {c.message && <p className="text-sm text-gray-400 font-body mt-1 line-clamp-2">{c.message}</p>}
+                  {/* Notes */}
+                  {editingNote === c.id ? (
+                    <div className="mt-2 flex items-center gap-2">
+                      <Input value={noteValue} onChange={(e) => setNoteValue(e.target.value)} className="h-8 text-xs rounded-lg" placeholder="Ajouter une note..." />
+                      <button onClick={() => saveNote(c.id)} className="w-7 h-7 rounded-lg bg-emerald-100 flex items-center justify-center"><Check className="w-3.5 h-3.5 text-emerald-600" /></button>
+                      <button onClick={() => setEditingNote(null)} className="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center"><X className="w-3.5 h-3.5 text-gray-500" /></button>
+                    </div>
+                  ) : (
+                    <div className="mt-1.5 flex items-center gap-2">
+                      {c.notes && <p className="text-xs text-gray-500 font-body italic">{c.notes}</p>}
+                      <button onClick={() => { setEditingNote(c.id); setNoteValue(c.notes || ""); }} className="text-xs text-[#00D1FF] flex items-center gap-1 font-body hover:underline">
+                        <Pencil className="w-3 h-3" /> {c.notes ? "Modifier" : "Ajouter note"}
+                      </button>
+                    </div>
+                  )}
                 </div>
                 <div className="flex items-center gap-2 lg:shrink-0">
-                  <button onClick={() => toggleLead(c.id, c.is_lead)} className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${c.is_lead ? "bg-amber-100" : "bg-gray-100 hover:bg-amber-50"}`}>
-                    <Star className={`w-4 h-4 ${c.is_lead ? "text-amber-500 fill-amber-500" : "text-gray-400"}`} />
-                  </button>
                   <Select onValueChange={(v) => updateStatus(c.id, v)} defaultValue={c.status}>
                     <SelectTrigger className="h-8 text-xs rounded-lg w-36"><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      {statuses.map((s) => <SelectItem key={s} value={s} className="text-xs">{s}</SelectItem>)}
+                      {statuses.map((s) => <SelectItem key={s} value={s} className="text-xs">{statusLabels[s]}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>

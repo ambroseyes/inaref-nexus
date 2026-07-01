@@ -51,7 +51,7 @@ export default function AdminLayout() {
             <Link to="/" target="_blank" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-white/60 hover:bg-white/10 hover:text-white transition-colors font-body">
               <ExternalLink className="w-4 h-4" /> Voir le site
             </Link>
-            <button onClick={() => base44.auth.logout("/")} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-white/60 hover:bg-white/10 hover:text-white transition-colors font-body">
+            <button onClick={async () => { const { supabase } = await import("@/lib/supabase"); await supabase.auth.signOut(); window.location.href = "/admin/login"; }} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-white/60 hover:bg-white/10 hover:text-white transition-colors font-body">
               <LogOut className="w-4 h-4" /> Déconnexion
             </button>
           </div>
