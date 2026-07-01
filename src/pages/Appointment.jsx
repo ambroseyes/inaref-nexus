@@ -39,19 +39,24 @@ export default function Appointment() {
     }
     setLoading(true);
     const payload = {
-      patient_name: form.patient_name,
-      patient_phone: form.patient_phone,
-      patient_email: form.patient_email || null,
+      patient_name: form.patient_name.trim(),
+      patient_phone: form.patient_phone.trim(),
+      patient_email: form.patient_email?.trim() || null,
       service_id: form.service_id || null,
       therapist_id: form.therapist_id || null,
       preferred_date: form.preferred_date || null,
       preferred_time_slot: form.preferred_time_slot || null,
-      notes: form.notes || null,
+      notes: form.notes?.trim() || null,
       status: "pending",
     };
-    await insertAppointment(payload);
-    setSubmitted(true);
-    setLoading(false);
+    try {
+      await insertAppointment(payload);
+      setSubmitted(true);
+    } catch (err) {
+      toast({ title: "Erreur", description: err.message || "Une erreur est survenue. Veuillez réessayer.", variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (submitted) {
