@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { HelpCircle, ChevronRight } from "lucide-react";
+import PageBanner from "@/components/layout/PageBanner";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { motion } from "framer-motion";
 
@@ -39,13 +40,13 @@ export default function FAQ() {
         </div>
       </div>
 
-      <section className="bg-synapse-deep py-16 lg:py-20">
+      <PageBanner variant="faq">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">Support</span>
           <h1 className="font-heading text-4xl lg:text-5xl font-bold text-white mt-4">Questions fréquentes</h1>
           <p className="text-white/70 text-lg mt-4 font-body">Retrouvez les réponses aux questions les plus posées par nos patients.</p>
         </div>
-      </section>
+      </PageBanner>
 
       <section className="py-16 lg:py-24">
         <div className="max-w-3xl mx-auto px-6">

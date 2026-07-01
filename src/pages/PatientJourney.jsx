@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ClipboardList, Stethoscope, Activity, HeartHandshake, Users, CheckCircle, ArrowRight, ChevronRight, Phone } from "lucide-react";
+import PageBanner from "@/components/layout/PageBanner";
 import { motion } from "framer-motion";
 
 const steps = [
@@ -65,7 +66,7 @@ export default function PatientJourney() {
       </div>
 
       {/* Hero */}
-      <section className="bg-synapse-deep py-16 lg:py-24">
+      <PageBanner variant="journey">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">Information patients</span>
           <h1 className="font-heading text-4xl lg:text-6xl font-bold text-white mt-4">Votre parcours de soins</h1>
@@ -73,7 +74,7 @@ export default function PatientJourney() {
             De la première prise de contact à la réadaptation complète, nous vous accompagnons à chaque étape avec une approche personnalisée et pluridisciplinaire.
           </p>
         </div>
-      </section>
+      </PageBanner>
 
       {/* Steps */}
       <section className="py-16 lg:py-24">

@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { ChevronRight, Calendar, Phone, ArrowLeft, ArrowRight, CheckCircle } from "lucide-react";
+import { ChevronRight, Calendar, Phone, ArrowLeft, ArrowRight, CheckCircle, HelpCircle, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ReactMarkdown from "react-markdown";
+import PageBanner from "@/components/layout/PageBanner";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export default function ServiceDetail() {
   const { id } = useParams();
@@ -40,7 +42,7 @@ export default function ServiceDetail() {
       </div>
 
       {/* Hero */}
-      <section className="bg-synapse-deep py-16 lg:py-20">
+      <PageBanner variant="services">
         <div className="max-w-4xl mx-auto px-6">
           <p className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body mb-3">{service.department}</p>
           <h1 className="font-heading text-3xl lg:text-5xl font-bold text-white leading-tight">{service.title}</h1>
@@ -60,7 +62,7 @@ export default function ServiceDetail() {
             </a>
           </div>
         </div>
-      </section>
+      </PageBanner>
 
       {/* Content */}
       <section className="py-12 lg:py-20">
@@ -134,6 +136,50 @@ export default function ServiceDetail() {
                 <ArrowLeft className="w-3.5 h-3.5" /> Retour aux services
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section for SEO/AEO */}
+      <section className="py-12 lg:py-16 bg-synapse-linen">
+        <div className="max-w-3xl mx-auto px-6">
+          <div className="flex items-center gap-3 mb-8">
+            <HelpCircle className="w-6 h-6 text-[#00D1FF]" />
+            <h2 className="font-heading text-2xl font-bold text-synapse-deep">Questions fréquentes</h2>
+          </div>
+          <Accordion type="single" collapsible className="space-y-3">
+            {[
+              {
+                q: `Comment fonctionne la prise en charge pour ${service.title} ?`,
+                a: `La prise en charge commence par une consultation initiale avec un médecin sénior qui évalue votre situation. Un protocole de soins personnalisé est ensuite défini, incluant éventuellement ${service.title}. Notre approche pluridisciplinaire garantit une prise en charge globale et cohérente.`
+              },
+              {
+                q: `Faut-il une ordonnance pour accéder à ce service ?`,
+                a: "Une ordonnance de votre médecin traitant ou spécialiste est recommandée mais pas toujours obligatoire. Contactez notre secrétariat au (+237) 657 751 413 pour vérifier les prérequis selon votre situation."
+              },
+              {
+                q: `Quelle est la durée d'une séance ?`,
+                a: "La durée varie selon le service et le protocole défini. En général, les séances de rééducation durent entre 30 et 60 minutes. Les consultations médicales durent entre 30 et 45 minutes."
+              },
+              {
+                q: "Ce service est-il pris en charge par les assurances ?",
+                a: "La prise en charge dépend de votre assureur. Nous vous conseillons de vérifier votre contrat au préalable. Nous acceptons plusieurs modes de paiement : espèces, MTN MoMo, Orange Money et virement bancaire."
+              },
+            ].map((faq, i) => (
+              <AccordionItem key={i} value={`faq-${i}`} className="bg-white rounded-2xl border border-border/50 shadow-sm px-6">
+                <AccordionTrigger className="text-left font-heading font-semibold text-synapse-deep hover:no-underline py-5 text-base">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-synapse-slate font-body pb-5 leading-relaxed text-sm">
+                  {faq.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <div className="mt-8 text-center">
+            <Link to="/faq" className="inline-flex items-center gap-1.5 text-[#00D1FF] text-sm font-medium font-body hover:underline">
+              Voir toutes les questions fréquentes <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>

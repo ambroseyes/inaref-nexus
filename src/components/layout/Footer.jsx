@@ -128,9 +128,18 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-white/40 text-xs font-body">
-            © {new Date().getFullYear()} INAREF — Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle. Tous droits réservés.
-          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-3">
+            <p className="text-white/40 text-xs font-body">
+              © {new Date().getFullYear()} INAREF — Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle. Tous droits réservés.
+            </p>
+            <span className="hidden sm:block text-white/20">·</span>
+            <p className="text-white/30 text-xs font-body">
+              Site réalisé par{" "}
+              <a href="https://dyvixitsolutions.com" target="_blank" rel="noreferrer" className="text-[#00D1FF]/60 hover:text-[#00D1FF] transition-colors underline underline-offset-2">
+                D'Yvix IT Solutions
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-4">
             <Link to="/faq" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">FAQ</Link>
             <span className="text-white/20">·</span>

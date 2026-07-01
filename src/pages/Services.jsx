@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import PageBanner from "@/components/layout/PageBanner";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Search, ChevronRight, ArrowRight, Stethoscope, Brain, Heart, Users, Activity, Bone, FlaskConical } from "lucide-react";
@@ -51,7 +52,7 @@ export default function Services() {
       </div>
 
       {/* Hero */}
-      <section className="bg-synapse-deep py-16 lg:py-24">
+      <PageBanner variant="services">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">Nos spécialités</span>
           <h1 className="font-heading text-4xl lg:text-6xl font-bold text-white mt-4">Nos services médicaux</h1>
@@ -67,7 +68,7 @@ export default function Services() {
             />
           </div>
         </div>
-      </section>
+      </PageBanner>
 
       {/* Dept filter */}
       <div className="border-b bg-white sticky top-16 lg:top-[76px] z-30">

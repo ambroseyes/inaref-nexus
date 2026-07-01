@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Search, FileText, Stethoscope, User, HelpCircle, ArrowRight, BookOpen } from "lucide-react";
+import PageBanner from "@/components/layout/PageBanner";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -60,7 +61,7 @@ export default function SearchResults() {
   return (
     <div className="min-h-screen bg-synapse-linen">
       {/* Search header */}
-      <section className="bg-synapse-deep py-16">
+      <PageBanner variant="search" className="py-16">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <h1 className="font-heading text-3xl lg:text-4xl font-bold text-white mb-8">Recherche intelligente</h1>
           <form onSubmit={handleSearch} className="flex gap-3">
@@ -77,7 +78,7 @@ export default function SearchResults() {
             </Button>
           </form>
         </div>
-      </section>
+      </PageBanner>
 
       <section className="py-12 max-w-5xl mx-auto px-6">
         {!query ? (

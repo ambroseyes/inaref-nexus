@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
 import { Calendar, CheckCircle, Phone, Clock, MapPin } from "lucide-react";
+import PageBanner from "@/components/layout/PageBanner";
 import { motion } from "framer-motion";
 
 const services = [
@@ -59,13 +60,13 @@ export default function Appointment() {
 
   return (
     <>
-      <section className="bg-synapse-deep py-16 lg:py-20">
+      <PageBanner variant="appointment">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">Rendez-vous</span>
           <h1 className="font-heading text-4xl lg:text-5xl font-bold text-white mt-4">Prendre rendez-vous</h1>
           <p className="text-white/70 text-lg mt-4 font-body">Remplissez le formulaire ci-dessous pour demander un rendez-vous avec nos spécialistes.</p>
         </div>
-      </section>
+      </PageBanner>
 
       <section className="py-16 lg:py-24 bg-synapse-linen">
         <div className="max-w-5xl mx-auto px-6">

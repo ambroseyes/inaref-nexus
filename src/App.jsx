@@ -6,6 +6,7 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
+import RedirectHandler from '@/components/RedirectHandler';
 import ProtectedRoute from '@/components/ProtectedRoute';
 
 // Public pages
@@ -114,6 +115,7 @@ function App() {
       <QueryClientProvider client={queryClientInstance}>
         <Router>
           <ScrollToTop />
+          <RedirectHandler />
           <AuthenticatedApp />
         </Router>
         <Toaster />
