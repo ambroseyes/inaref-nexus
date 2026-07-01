@@ -6,10 +6,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
-import { CheckCircle, Phone, Clock, MapPin, CalendarDays, FileText } from "lucide-react";
+import { CheckCircle, Phone, Clock, MapPin } from "lucide-react";
 import PageBanner from "@/components/layout/PageBanner";
 import { motion } from "framer-motion";
-import CalendlyWidget from "@/components/appointment/CalendlyWidget";
 
 const FALLBACK_SERVICES = [
   "Consultations externes", "Soins infirmiers", "Neurologie Adulte - Consultation",
@@ -35,7 +34,7 @@ export default function Appointment() {
     preferred_time_slot: "",
     notes: prefillTherapistName ? `Praticien souhaité : ${prefillTherapistName}` : "",
   });
-  const [mode, setMode] = useState("calendly");
+
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [services, setServices] = useState([]);
@@ -118,36 +117,7 @@ export default function Appointment() {
       <section className="py-16 lg:py-24 bg-synapse-linen">
         <div className="max-w-5xl mx-auto px-6">
 
-          {/* Mode toggle */}
-          <div className="flex justify-center mb-10">
-            <div className="inline-flex bg-white rounded-2xl p-1.5 shadow-sm gap-1">
-              <button
-                onClick={() => setMode("calendly")}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold font-body transition-all ${
-                  mode === "calendly" ? "bg-synapse-deep text-white shadow-sm" : "text-synapse-slate hover:text-synapse-deep"
-                }`}
-              >
-                <CalendarDays className="w-4 h-4" /> Réserver en ligne
-              </button>
-              <button
-                onClick={() => setMode("form")}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold font-body transition-all ${
-                  mode === "form" ? "bg-synapse-deep text-white shadow-sm" : "text-synapse-slate hover:text-synapse-deep"
-                }`}
-              >
-                <FileText className="w-4 h-4" /> Formulaire de demande
-              </button>
-            </div>
-          </div>
-
-          {mode === "calendly" && (
-            <div className="max-w-3xl mx-auto">
-              <CalendlyWidget />
-            </div>
-          )}
-
-          {mode === "form" && (
-            <div className="grid lg:grid-cols-3 gap-12">
+          <div className="grid lg:grid-cols-3 gap-12">
               {/* Form */}
               <div className="lg:col-span-2">
                 <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-sm space-y-6">
@@ -287,7 +257,6 @@ export default function Appointment() {
                 </div>
               </div>
             </div>
-          )}
 
         </div>
       </section>
