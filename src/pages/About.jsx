@@ -64,10 +64,10 @@ export default function About() {
               </h2>
               <div className="mt-6 space-y-4 text-synapse-slate font-body leading-relaxed">
                 <p>
-                  L'évolution des sociétés au Cameroun et en Afrique subsaharienne est marquée par la modification des modes de vie et la recrudescence de facteurs de risque et de pathologies autrefois sous-diagnostiquées ou peu fréquentes.
+                  L'institut de neurosciences appliquées et de rééducation fonctionnelle propose une approche originale en regroupant sur un même site un centre de prise en charge spécialisé dans la prévention et la prise en charge du handicap et un institut de formation aux sciences de la rééducation fonctionnelle, aux neurosciences rééducatives et aux sciences du vieillissement.
                 </p>
                 <p>
-                  Parmi celles-ci, les pathologies neurologiques ont un poids de plus en plus important — les troubles liés au vieillissement et autres pathologies handicapantes impactent le quotidien de nos sociétés et nécessitent des réponses adaptées et efficaces.
+                  L'évolution des sociétés au Cameroun et en Afrique subsaharienne est marquée par la recrudescence de pathologies neurologiques, de troubles liés au vieillissement et d'autres pathologies handicapantes qui impactent profondément le quotidien de nos sociétés.
                 </p>
                 <p>
                   C'est pour répondre à ce besoin pressant que l'INAREF a été fondé : apporter une réponse clinique spécialisée, moderne et humaine aux patients et à leurs familles.
@@ -95,13 +95,10 @@ export default function About() {
               <h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">Notre centre médical</h2>
               <div className="mt-6 space-y-4 text-synapse-slate font-body leading-relaxed">
                 <p>
-                  Notre centre est spécialisé dans la prise en charge des pathologies infantiles, adultes et des personnes âgées nécessitant des soins spécialisés, de rééducation, de réadaptation et de réinsertion socio-professionnelle.
+                  Notre centre est spécialisé dans la prise en charge des pathologies infantiles, adultes et des personnes âgées nécessitant des soins spécialisés, de rééducation, de réadaptation et de réinsertion socio-professionnelle. Notre expertise est particulièrement orientée vers la prise en charge des maladies neurologiques et de leurs conséquences handicapantes telles que les <strong className="text-synapse-deep">AVC, la maladie d'Alzheimer, la maladie de Parkinson, la sclérose latérale amyotrophique, le syndrome de Guillain-Barré</strong>, les traumatismes crâniens ou vertébro-médullaires etc.
                 </p>
                 <p>
-                  Notre expertise est particulièrement orientée vers la prise en charge des maladies neurologiques et de leurs conséquences handicapantes telles que les <strong className="text-synapse-deep">AVC, la maladie d'Alzheimer, la maladie de Parkinson, la sclérose latérale amyotrophique, le syndrome de Guillain-Barré</strong>, les traumatismes crâniens ou vertébro-médullaires.
-                </p>
-                <p>
-                  Nos autres axes de travail concernent le handicap lié aux pathologies du vieillissement, ostéoarticulaires et rhumatologiques, ainsi que les problématiques liées à l'alimentation, à l'hygiène de vie et aux activités physiques adaptées.
+                  Nos autres axes de travail concernent en outre le handicap lié aux pathologies du vieillissement, ostéoarticulaires et rhumatologiques ainsi que les problématiques liées à l'alimentation, à l'hygiène de vie et aux activités physiques adaptées.
                 </p>
               </div>
               <div className="mt-6 space-y-2.5">

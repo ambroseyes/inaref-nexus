@@ -91,10 +91,10 @@ export default function HeroSection() {
           <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.3 }} className="hidden lg:block">
             <div className="grid grid-cols-2 gap-4">
               {[
-                { num: "268+", label: "Patients soignés", desc: "Soins spécialisés", accent: true },
-                { num: "15+", label: "Spécialités", desc: "Services médicaux" },
+                { num: "268", label: "Soins prodigués", desc: "Prises en charge", accent: true },
+                { num: "17", label: "Spécialistes", desc: "Équipe dédiée" },
                 { num: "99%", label: "Satisfaction", desc: "Qualité des soins" },
-                { num: "6", label: "Départements", desc: "Expertise plurielle" },
+                { num: "7", label: "Départements", desc: "Services médicaux" },
               ].map((stat, i) => (
                 <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 + i * 0.1 }}
                   className={`rounded-2xl p-6 border transition-all ${stat.accent ? "bg-[#00D1FF]/10 border-[#00D1FF]/20" : "bg-white/5 border-white/10"}`}>

@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 import { Users, Award, Stethoscope, Heart } from "lucide-react";
 
 const stats = [
-  { icon: Users, value: "268+", label: "Patients soignés", sub: "Prise en charge spécialisée" },
-  { icon: Stethoscope, value: "15+", label: "Spécialités médicales", sub: "Services pluridisciplinaires" },
+  { icon: Stethoscope, value: "268", label: "Soins prodigués", sub: "Prises en charge spécialisées" },
   { icon: Award, value: "99%", label: "Taux de satisfaction", sub: "Patients satisfaits" },
-  { icon: Heart, value: "10+", label: "Années d'expertise", sub: "En neurosciences" },
+  { icon: Users, value: "17", label: "Spécialistes", sub: "Équipe pluridisciplinaire" },
+  { icon: Heart, value: "7", label: "Départements", sub: "Services médicaux spécialisés" },
 ];
 
 export default function StatsStrip() {

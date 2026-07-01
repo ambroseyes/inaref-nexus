@@ -39,10 +39,10 @@ export default function AboutPreview() {
               L'INAREF — Institut de Neurosciences & Rééducation
             </h2>
             <p className="text-synapse-slate text-lg mt-6 leading-relaxed font-body">
-              Notre centre est spécialisé dans la prise en charge des pathologies infantiles, adultes et des personnes âgées nécessitant des soins spécialisés, de rééducation, de réadaptation et de réinsertion socio-professionnelle.
+              L'institut de neurosciences appliquées et de rééducation fonctionnelle propose une approche originale en regroupant sur un même site un centre de prise en charge spécialisé dans la prévention et la prise en charge du handicap et un institut de formation aux sciences de la rééducation fonctionnelle, aux neurosciences rééducatives et aux sciences du vieillissement.
             </p>
             <p className="text-synapse-slate mt-4 leading-relaxed font-body">
-              Notre particularité est de regrouper sur un même site neurologues, médecins rééducateurs et thérapeutes paramédicaux, travaillant selon une <strong className="text-synapse-deep">approche essentiellement multidisciplinaire</strong>.
+              Notre expertise est particulièrement orientée vers la prise en charge des maladies neurologiques et de leurs conséquences handicapantes telles que les <strong className="text-synapse-deep">AVC, la maladie d'Alzheimer, la maladie de Parkinson, la sclérose latérale amyotrophique, le syndrome de Guillain-Barré</strong>, les traumatismes crâniens ou vertébro-médullaires.
             </p>
             <ul className="mt-7 space-y-3">
               {features.map((f, i) => (
