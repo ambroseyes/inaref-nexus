@@ -8,6 +8,7 @@ import PageBanner from "@/components/layout/PageBanner";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import useSEO from "@/hooks/useSEO";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import ServicePractitioners from "@/components/service/ServicePractitioners";
 
 export default function ServiceDetail() {
   const { id } = useParams();
@@ -118,6 +119,8 @@ export default function ServiceDetail() {
                   </div>
                 </div>
               )}
+
+              <ServicePractitioners serviceId={service.id} serviceTitle={service.title} />
             </div>
 
             {/* Sidebar */}

@@ -41,3 +41,15 @@ export const adminDeleteNewsletter = (id) => invoke("delete_newsletter", { id })
 
 export const searchAll = (query, category) => invoke("search", { query, category });
 export const adminDashboardStats = () => invoke("dashboard_stats");
+
+// ── therapist_services ────────────────────────────────────────────────────────
+// All therapists for a service (confirmed + à confirmer) — for service detail page
+export const getTherapistsForService = (service_id) => invoke("list_therapists_for_service", { service_id });
+// Only confirmed therapists for a service — for RDV selector
+export const getTherapistsForServiceRdv = (service_id) => invoke("list_therapists_for_service_rdv", { service_id });
+// Services linked to a therapist — for doctor profile page
+export const getServicesForTherapist = (therapist_id) => invoke("list_services_for_therapist", { therapist_id });
+// Admin CRUD
+export const adminListTherapistServices = () => invoke("list_therapist_services_admin");
+export const adminUpsertTherapistService = (data) => invoke("upsert_therapist_service", data);
+export const adminDeleteTherapistService = (id) => invoke("delete_therapist_service", { id });

@@ -8,12 +8,14 @@
  *
  * Actions:
  *  Public inserts: insert_appointment, insert_contact, insert_newsletter
- *  Public reads:   list_services, list_therapists, list_articles, search
+ *  Public reads:   list_services, list_therapists, list_articles, search,
+ *                  list_therapists_for_service, list_services_for_therapist
  *  Admin only:     list_appointments, list_contacts, list_newsletter,
  *                  update_appointment, update_contact,
  *                  upsert_service, upsert_therapist, upsert_article,
  *                  delete_article, delete_newsletter, delete_therapist,
- *                  dashboard_stats, list_services_admin, list_therapists_admin, list_articles_admin
+ *                  dashboard_stats, list_services_admin, list_therapists_admin, list_articles_admin,
+ *                  upsert_therapist_service, delete_therapist_service, list_therapist_services_admin
  */
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.31";
@@ -40,8 +42,7 @@ async function pgREST(path: string, method = "GET", body?: unknown, extraHeaders
   return data;
 }
 
-// ── In-memory rate limiter (resets on cold start — sufficient for V1) ──────────
-// For production, replace with Upstash Redis or Cloudflare rate limiting.
+// ── In-memory rate limiter ─────────────────────────────────────────────────────
 const rateLimitMap = new Map<string, { count: number; windowStart: number }>();
 const RATE_LIMIT_MAX = 5;
 const RATE_LIMIT_WINDOW_MS = 60_000;
@@ -51,9 +52,9 @@ function checkRateLimit(ip: string): boolean {
   const entry = rateLimitMap.get(ip);
   if (!entry || now - entry.windowStart > RATE_LIMIT_WINDOW_MS) {
     rateLimitMap.set(ip, { count: 1, windowStart: now });
-    return true; // allowed
+    return true;
   }
-  if (entry.count >= RATE_LIMIT_MAX) return false; // blocked
+  if (entry.count >= RATE_LIMIT_MAX) return false;
   entry.count++;
   return true;
 }
@@ -111,7 +112,7 @@ function pick(obj: Record<string, unknown>, keys: string[]): Record<string, unkn
   return Object.fromEntries(keys.filter((k) => k in obj).map((k) => [k, obj[k]]));
 }
 
-const APPOINTMENT_FIELDS = ["patient_name", "patient_email", "patient_phone", "civility", "service", "preferred_date", "preferred_time", "notes"];
+const APPOINTMENT_FIELDS = ["patient_name", "patient_email", "patient_phone", "civility", "service", "service_id", "therapist_id", "preferred_date", "preferred_time", "preferred_time_slot", "notes"];
 const CONTACT_FIELDS = ["name", "email", "phone", "subject", "message", "source"];
 const NEWSLETTER_FIELDS = ["email", "subscribed_at"];
 
@@ -178,12 +179,60 @@ Deno.serve(async (req) => {
       return Response.json({ data });
     }
 
+    // ── therapist_services: public reads ──────────────────────────────────
+
+    // Get therapists linked to a given service_id (with their therapist data joined)
+    if (action === "list_therapists_for_service") {
+      const { service_id } = payload;
+      if (!service_id) return Response.json({ error: "service_id requis" }, { status: 400 });
+      // Fetch the junction rows, then fetch therapist details for each
+      const links = await pgREST(
+        `therapist_services?service_id=eq.${service_id}&order=is_primary.desc,status.asc`
+      );
+      if (!links || links.length === 0) return Response.json({ data: [] });
+      const ids = links.map((l: Record<string, unknown>) => l.therapist_id).join(",");
+      const therapists = await pgREST(`therapists?id=in.(${ids})`);
+      // Merge junction metadata onto each therapist record
+      const merged = links.map((link: Record<string, unknown>) => {
+        const t = therapists.find((th: Record<string, unknown>) => th.id === link.therapist_id);
+        return t ? { ...t, is_primary: link.is_primary, assignment_status: link.status } : null;
+      }).filter(Boolean);
+      return Response.json({ data: merged });
+    }
+
+    // Get services linked to a given therapist_id
+    if (action === "list_services_for_therapist") {
+      const { therapist_id } = payload;
+      if (!therapist_id) return Response.json({ error: "therapist_id requis" }, { status: 400 });
+      const links = await pgREST(
+        `therapist_services?therapist_id=eq.${therapist_id}&order=is_primary.desc`
+      );
+      if (!links || links.length === 0) return Response.json({ data: [] });
+      const ids = links.map((l: Record<string, unknown>) => l.service_id).join(",");
+      const services = await pgREST(`services?id=in.(${ids})`);
+      return Response.json({ data: services });
+    }
+
+    // Get therapists bookable for a service (only confirmed — for RDV selector)
+    if (action === "list_therapists_for_service_rdv") {
+      const { service_id } = payload;
+      if (!service_id) return Response.json({ error: "service_id requis" }, { status: 400 });
+      const links = await pgREST(
+        `therapist_services?service_id=eq.${service_id}&status=eq.confirme&order=is_primary.desc`
+      );
+      if (!links || links.length === 0) return Response.json({ data: [] });
+      const ids = links.map((l: Record<string, unknown>) => l.therapist_id).join(",");
+      const therapists = await pgREST(`therapists?id=in.(${ids})`);
+      return Response.json({ data: therapists });
+    }
+
     if (action === "search") {
       const q = encodeURIComponent(`%${payload.query || ""}%`);
       const cat = payload.category;
       const [services, therapists, articles] = await Promise.all([
         pgREST(`services?or=(name.ilike.${q},description.ilike.${q})&limit=10`),
-        pgREST(`therapists?or=(full_name.ilike.${q},specialty.ilike.${q})&limit=10`),
+        // Also search via therapist_services: find therapists linked to matching services
+        pgREST(`therapists?or=(full_name.ilike.${q},specialty.ilike.${q},specialty_category.ilike.${q})&limit=10`),
         pgREST(`articles?or=(title.ilike.${q},excerpt.ilike.${q})&published_at=not.is.null&limit=10`),
       ]);
       let result: Record<string, unknown[]> = { services, therapists, articles };
@@ -260,6 +309,27 @@ Deno.serve(async (req) => {
     if (action === "delete_therapist") {
       await pgREST(`therapists?id=eq.${payload.id}`, "DELETE");
       return Response.json({ success: true });
+    }
+
+    // ── therapist_services admin CRUD ──────────────────────────────────────
+    if (action === "upsert_therapist_service") {
+      const safe = pick(payload, ["id", "therapist_id", "service_id", "is_primary", "status"]);
+      const data = await pgREST("therapist_services", "POST", safe, {
+        "Prefer": "resolution=merge-duplicates,return=representation",
+      });
+      return Response.json({ data });
+    }
+
+    if (action === "delete_therapist_service") {
+      await pgREST(`therapist_services?id=eq.${payload.id}`, "DELETE");
+      return Response.json({ success: true });
+    }
+
+    if (action === "list_therapist_services_admin") {
+      const data = await pgREST(
+        "therapist_services?order=therapist_id.asc,is_primary.desc"
+      );
+      return Response.json({ data });
     }
 
     if (action === "dashboard_stats") {

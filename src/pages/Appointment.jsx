@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { insertAppointment, getServices, getTherapists } from "@/lib/supabaseApi";
+import { insertAppointment, getServices, getTherapistsForServiceRdv, getTherapists } from "@/lib/supabaseApi";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,23 +17,52 @@ const FALLBACK_SERVICES = [
 ];
 
 export default function Appointment() {
-  const [form, setForm] = useState({ civility: "", patient_name: "", patient_email: "", patient_phone: "", service_id: "", therapist_id: "", preferred_date: "", preferred_time_slot: "", notes: "" });
+  // Read pre-fill params from URL (e.g. from "Prendre RDV avec ce praticien" on service page)
+  const urlParams = new URLSearchParams(window.location.search);
+  const prefillService = urlParams.get("service") || "";
+  const prefillTherapistId = urlParams.get("therapist_id") || "";
+  const prefillTherapistName = urlParams.get("therapist_name") || "";
+
+  const [form, setForm] = useState({
+    civility: "",
+    patient_name: "",
+    patient_email: "",
+    patient_phone: "",
+    service_id: "",
+    service: prefillService,
+    therapist_id: prefillTherapistId,
+    preferred_date: "",
+    preferred_time_slot: "",
+    notes: prefillTherapistName ? `Praticien souhaité : ${prefillTherapistName}` : "",
+  });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [services, setServices] = useState([]);
-  const [therapists, setTherapists] = useState([]);
+  const [therapists, setTherapists] = useState([]); // filtered by selected service
+  const [allTherapists, setAllTherapists] = useState([]); // fallback full list
   const { toast } = useToast();
 
   useEffect(() => {
     getServices().then((d) => setServices(d || [])).catch(() => {});
-    getTherapists().then((d) => setTherapists(d || [])).catch(() => {});
+    getTherapists().then((d) => setAllTherapists(d || [])).catch(() => {});
   }, []);
+
+  // When a service is selected, fetch only the confirmed therapists for that service
+  useEffect(() => {
+    if (!form.service_id) {
+      setTherapists([]);
+      return;
+    }
+    getTherapistsForServiceRdv(form.service_id)
+      .then((d) => setTherapists(d || []))
+      .catch(() => setTherapists([]));
+  }, [form.service_id]);
 
   const update = (field, value) => setForm((p) => ({ ...p, [field]: value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.patient_name || !form.patient_phone || !form.service_id) {
+    if (!form.patient_name || !form.patient_phone || (!form.service_id && !form.service)) {
       toast({ title: "Champs requis", description: "Veuillez remplir votre nom, téléphone et le service souhaité.", variant: "destructive" });
       return;
     }
@@ -42,6 +71,7 @@ export default function Appointment() {
       patient_name: form.patient_name.trim(),
       patient_phone: form.patient_phone.trim(),
       patient_email: form.patient_email?.trim() || null,
+      service: form.service || form.service_id || "",
       service_id: form.service_id || null,
       therapist_id: form.therapist_id || null,
       preferred_date: form.preferred_date || null,
@@ -121,8 +151,18 @@ export default function Appointment() {
                 </div>
                 <div>
                   <Label className="font-body text-sm font-medium text-synapse-deep">Service souhaité *</Label>
-                  <Select onValueChange={(v) => update("service_id", v)}>
-                    <SelectTrigger className="mt-1.5 rounded-xl h-12"><SelectValue placeholder="Choisir un service" /></SelectTrigger>
+                  <Select
+                    onValueChange={(v) => {
+                      const svc = services.find((s) => s.id === v);
+                      update("service_id", v);
+                      update("service", svc?.name || v);
+                      update("therapist_id", ""); // reset therapist when service changes
+                    }}
+                    defaultValue={form.service_id || undefined}
+                  >
+                    <SelectTrigger className="mt-1.5 rounded-xl h-12">
+                      <SelectValue placeholder={prefillService || "Choisir un service"} />
+                    </SelectTrigger>
                     <SelectContent>
                       {(services.length > 0 ? services : FALLBACK_SERVICES.map((s) => ({ id: s, name: s }))).map((s) => (
                         <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
@@ -130,19 +170,34 @@ export default function Appointment() {
                     </SelectContent>
                   </Select>
                 </div>
-                {therapists.length > 0 && (
-                  <div>
-                    <Label className="font-body text-sm font-medium text-synapse-deep">Praticien souhaité <span className="text-gray-400 font-normal">(optionnel)</span></Label>
-                    <Select onValueChange={(v) => update("therapist_id", v)}>
-                      <SelectTrigger className="mt-1.5 rounded-xl h-12"><SelectValue placeholder="Aucune préférence" /></SelectTrigger>
+                {/* Therapist selector: shows only confirmed practitioners for the selected service */}
+                <div>
+                  <Label className="font-body text-sm font-medium text-synapse-deep">
+                    Praticien souhaité{" "}
+                    <span className="text-gray-400 font-normal">(optionnel)</span>
+                  </Label>
+                  {form.service_id && therapists.length === 0 ? (
+                    <p className="mt-1.5 text-xs text-synapse-slate font-body py-3 px-3 bg-synapse-linen rounded-xl">
+                      Aucun praticien confirmé pour ce service — notre équipe vous orientera lors de la confirmation.
+                    </p>
+                  ) : (
+                    <Select
+                      onValueChange={(v) => update("therapist_id", v)}
+                      defaultValue={prefillTherapistId || undefined}
+                    >
+                      <SelectTrigger className="mt-1.5 rounded-xl h-12">
+                        <SelectValue placeholder={prefillTherapistName || "Aucune préférence"} />
+                      </SelectTrigger>
                       <SelectContent>
-                        {therapists.map((t) => (
-                          <SelectItem key={t.id} value={t.id}>{t.title ? `${t.title} ` : ""}{t.name}</SelectItem>
+                        {(form.service_id ? therapists : allTherapists).map((t) => (
+                          <SelectItem key={t.id} value={t.id}>
+                            {t.title ? `${t.title} ` : ""}{t.full_name || t.name}
+                          </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
-                  </div>
-                )}
+                  )}
+                </div>
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div>
                     <Label className="font-body text-sm font-medium text-synapse-deep">Date souhaitée</Label>
