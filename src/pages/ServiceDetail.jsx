@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { ArrowLeft, Calendar, Phone, ChevronRight } from "lucide-react";
+import { ChevronRight, Calendar, Phone, ArrowLeft, ArrowRight, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ReactMarkdown from "react-markdown";
 
@@ -14,9 +14,11 @@ export default function ServiceDetail() {
   useEffect(() => {
     base44.entities.MedicalService.get(id).then((s) => {
       setService(s);
-      base44.entities.MedicalService.filter({ department: s.department }, "order", 6).then((r) => {
-        setRelated(r.filter((x) => x.id !== s.id).slice(0, 3));
-      });
+      if (s.department) {
+        base44.entities.MedicalService.filter({ department: s.department }, "order", 6).then((r) => {
+          setRelated(r.filter((x) => x.id !== s.id).slice(0, 4));
+        });
+      }
       setLoading(false);
     });
   }, [id]);
@@ -28,7 +30,7 @@ export default function ServiceDetail() {
     <>
       {/* Breadcrumb */}
       <div className="bg-synapse-linen border-b">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center gap-2 text-sm text-synapse-slate font-body">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center gap-2 text-sm text-synapse-slate font-body flex-wrap">
           <Link to="/" className="hover:text-synapse-deep">Accueil</Link>
           <ChevronRight className="w-4 h-4" />
           <Link to="/services" className="hover:text-synapse-deep">Services</Link>
@@ -37,67 +39,104 @@ export default function ServiceDetail() {
         </div>
       </div>
 
-      {/* Header */}
+      {/* Hero */}
       <section className="bg-synapse-deep py-16 lg:py-20">
         <div className="max-w-4xl mx-auto px-6">
-          <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{service.department}</span>
-          <h1 className="font-heading text-3xl lg:text-5xl font-bold text-white mt-4">{service.title}</h1>
-          {service.description && <p className="text-white/70 text-lg mt-6 font-body">{service.description}</p>}
-        </div>
-      </section>
-
-      {/* Content */}
-      <section className="py-16 lg:py-24">
-        <div className="max-w-4xl mx-auto px-6">
-          {service.image_url && (
-            <div className="rounded-2xl overflow-hidden mb-12 shadow-lg">
-              <img src={service.image_url} alt={service.title} className="w-full h-[400px] object-cover" />
-            </div>
+          <p className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body mb-3">{service.department}</p>
+          <h1 className="font-heading text-3xl lg:text-5xl font-bold text-white leading-tight">{service.title}</h1>
+          {service.description && (
+            <p className="text-white/70 text-xl mt-6 leading-relaxed font-body max-w-2xl">{service.description}</p>
           )}
-          {service.full_content && (
-            <div className="prose prose-lg max-w-none font-body text-synapse-slate">
-              <ReactMarkdown>{service.full_content}</ReactMarkdown>
-            </div>
-          )}
-          {service.conditions_treated && (
-            <div className="mt-12 p-8 bg-synapse-linen rounded-2xl">
-              <h3 className="font-heading text-xl font-semibold text-synapse-deep mb-4">Pathologies prises en charge</h3>
-              <p className="text-synapse-slate font-body leading-relaxed">{service.conditions_treated}</p>
-            </div>
-          )}
-
-          {/* CTA */}
-          <div className="mt-12 flex flex-col sm:flex-row gap-4">
+          <div className="flex gap-4 mt-10">
             <Link to="/rendez-vous">
-              <Button size="lg" className="bg-synapse-deep hover:bg-synapse-deep/90 text-white rounded-full px-8 font-body">
-                <Calendar className="w-5 h-5 mr-2" /> Prendre rendez-vous
+              <Button className="bg-[#00D1FF] hover:bg-[#00D1FF]/90 text-synapse-deep font-semibold rounded-full px-6 font-body">
+                <Calendar className="w-4 h-4 mr-2" /> Prendre rendez-vous
               </Button>
             </Link>
             <a href="tel:+237657751413">
-              <Button size="lg" variant="outline" className="rounded-full px-8 font-body">
-                <Phone className="w-5 h-5 mr-2" /> Appeler
+              <Button variant="outline" className="border-white/25 text-white hover:bg-white/10 rounded-full px-6 font-body">
+                <Phone className="w-4 h-4 mr-2" /> Appeler
               </Button>
             </a>
           </div>
         </div>
       </section>
 
-      {/* Related */}
-      {related.length > 0 && (
-        <section className="py-16 bg-synapse-linen">
-          <div className="max-w-7xl mx-auto px-6">
-            <h2 className="font-heading text-2xl font-bold text-synapse-deep mb-8">Services associés</h2>
-            <div className="grid sm:grid-cols-3 gap-6">
-              {related.map((r) => (
-                <Link key={r.id} to={`/services/${r.id}`} className="group block bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all">
-                  <h3 className="font-heading text-lg font-semibold text-synapse-deep group-hover:text-[#00D1FF] transition-colors">{r.title}</h3>
-                  <p className="text-synapse-slate text-sm mt-2 line-clamp-2 font-body">{r.description}</p>
+      {/* Content */}
+      <section className="py-12 lg:py-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-3 gap-12">
+            <div className="lg:col-span-2">
+              {service.image_url && (
+                <div className="rounded-2xl overflow-hidden shadow-lg mb-10">
+                  <img src={service.image_url} alt={service.title} className="w-full aspect-video object-cover" />
+                </div>
+              )}
+              {service.full_content ? (
+                <div className="prose prose-lg max-w-none font-body text-synapse-slate prose-headings:font-heading prose-headings:text-synapse-deep prose-a:text-[#00D1FF]">
+                  <ReactMarkdown>{service.full_content}</ReactMarkdown>
+                </div>
+              ) : service.description ? (
+                <p className="text-synapse-slate font-body text-lg leading-relaxed">{service.description}</p>
+              ) : null}
+
+              {service.conditions_treated && (
+                <div className="mt-10">
+                  <h2 className="font-heading text-2xl font-bold text-synapse-deep mb-5">Pathologies prises en charge</h2>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {service.conditions_treated.split(",").map((cond, i) => (
+                      <div key={i} className="flex items-start gap-2 p-3 bg-synapse-linen rounded-xl">
+                        <CheckCircle className="w-4 h-4 text-[#00D1FF] shrink-0 mt-0.5" />
+                        <span className="text-sm text-synapse-slate font-body">{cond.trim()}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Sidebar */}
+            <div className="space-y-5">
+              <div className="bg-synapse-linen rounded-2xl p-6">
+                <h3 className="font-heading font-semibold text-synapse-deep mb-4">Prendre rendez-vous</h3>
+                <p className="text-synapse-slate text-sm font-body mb-5">Consultez l'un de nos spécialistes pour une prise en charge personnalisée.</p>
+                <Link to="/rendez-vous">
+                  <Button className="w-full bg-synapse-deep text-white rounded-xl font-body">
+                    <Calendar className="w-4 h-4 mr-2" /> Demander un RDV
+                  </Button>
                 </Link>
-              ))}
+              </div>
+              <div className="bg-white border border-border/50 rounded-2xl p-6">
+                <h3 className="font-heading font-semibold text-synapse-deep mb-4">Contact</h3>
+                <div className="space-y-3">
+                  <a href="tel:+237657751413" className="flex items-center gap-2 text-synapse-slate hover:text-[#00D1FF] transition-colors font-body text-sm">
+                    <Phone className="w-4 h-4 text-[#00D1FF]" /> (+237) 657 751 413
+                  </a>
+                  <a href="tel:+237651681474" className="flex items-center gap-2 text-synapse-slate hover:text-[#00D1FF] transition-colors font-body text-sm">
+                    <Phone className="w-4 h-4 text-[#00D1FF]" /> (+237) 651 681 474
+                  </a>
+                </div>
+              </div>
+              {related.length > 0 && (
+                <div className="bg-white border border-border/50 rounded-2xl p-6">
+                  <h3 className="font-heading font-semibold text-synapse-deep mb-4">Services connexes</h3>
+                  <div className="space-y-2">
+                    {related.map((r) => (
+                      <Link key={r.id} to={`/services/${r.id}`} className="flex items-center justify-between py-2 border-b border-border/30 last:border-0 hover:text-[#00D1FF] transition-colors group">
+                        <span className="text-sm text-synapse-slate group-hover:text-[#00D1FF] font-body">{r.title}</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/40 group-hover:text-[#00D1FF]" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <Link to="/services" className="inline-flex items-center gap-1 text-synapse-slate hover:text-synapse-deep transition-colors font-body text-sm">
+                <ArrowLeft className="w-3.5 h-3.5" /> Retour aux services
+              </Link>
             </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
     </>
   );
 }

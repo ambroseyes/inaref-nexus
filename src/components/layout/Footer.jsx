@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, ArrowRight, Facebook, Linkedin, Twitter } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Phone, Mail, MapPin, Facebook, Linkedin, Twitter, ArrowRight, Heart } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useToast } from "@/components/ui/use-toast";
+
+const LOGO = "https://centre.inaref.com/wp-content/uploads/2022/12/sans-fond.png";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -16,133 +18,125 @@ export default function Footer() {
     if (!email) return;
     setLoading(true);
     await base44.entities.Newsletter.create({ email });
-    toast({ title: "Inscription réussie", description: "Vous recevrez nos prochaines actualités." });
+    toast({ title: "Inscription confirmée", description: "Vous recevrez nos dernières actualités." });
     setEmail("");
     setLoading(false);
   };
 
   return (
     <footer className="bg-synapse-deep text-white">
-      {/* Newsletter Banner */}
+      {/* Newsletter strip */}
       <div className="border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 py-12">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div>
-              <h3 className="font-heading text-2xl font-bold">Restez informé</h3>
-              <p className="text-white/60 mt-1">Recevez les dernières actualités d'INAREF dans votre boîte mail.</p>
-            </div>
-            <form onSubmit={handleNewsletter} className="flex gap-3 w-full lg:w-auto">
-              <Input
-                type="email" placeholder="Votre adresse email" value={email} onChange={(e) => setEmail(e.target.value)}
-                className="bg-white/10 border-white/20 text-white placeholder:text-white/40 rounded-full px-6 min-w-[280px]"
-              />
-              <Button type="submit" disabled={loading} className="bg-[#00D1FF] hover:bg-[#00D1FF]/90 text-synapse-deep font-semibold rounded-full px-6 shrink-0">
-                {loading ? "..." : "S'inscrire"} <ArrowRight className="w-4 h-4 ml-1" />
-              </Button>
-            </form>
+        <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div>
+            <h3 className="font-heading text-xl font-bold">Restez informé</h3>
+            <p className="text-white/60 text-sm font-body mt-1">Actualités, événements et avancées médicales directement dans votre boîte mail.</p>
           </div>
+          <form onSubmit={handleNewsletter} className="flex gap-3 w-full lg:w-auto">
+            <Input
+              type="email" value={email} onChange={(e) => setEmail(e.target.value)}
+              placeholder="Votre adresse email"
+              className="bg-white/10 border-white/20 text-white placeholder:text-white/40 rounded-full h-11 w-full lg:w-72 font-body"
+            />
+            <Button type="submit" disabled={loading} className="bg-[#00D1FF] hover:bg-[#00D1FF]/90 text-synapse-deep font-semibold rounded-full px-6 h-11 shrink-0 font-body">
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </form>
         </div>
       </div>
 
-      {/* Main Footer */}
+      {/* Main footer */}
       <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center">
-                <span className="text-[#00D1FF] font-heading font-bold text-xl">I</span>
-              </div>
-              <div>
-                <span className="font-heading font-bold text-lg">INAREF</span>
-                <p className="text-xs text-white/50">Neurosciences & Rééducation</p>
-              </div>
-            </div>
-            <p className="text-white/60 text-sm leading-relaxed">
-              Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle. Centre d'excellence en Afrique Centrale pour la neurologie et la réhabilitation.
+            <img src={LOGO} alt="INAREF" className="h-12 w-auto object-contain brightness-200 mb-5" onError={(e) => e.target.style.display = 'none'} />
+            <p className="text-white/60 text-sm leading-relaxed font-body max-w-xs">
+              Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle. Centre de référence en neurosciences et rééducation en Afrique Centrale.
             </p>
-          </div>
-
-          {/* Navigation */}
-          <div>
-            <h4 className="font-heading font-semibold text-lg mb-5">Navigation</h4>
-            <ul className="space-y-3">
-              {[
-                { label: "Accueil", href: "/" },
-                { label: "À propos", href: "/a-propos" },
-                { label: "Services médicaux", href: "/services" },
-                { label: "Nos médecins", href: "/medecins" },
-                { label: "Actualités", href: "/actualites" },
-                { label: "Contact", href: "/contact" },
-              ].map((l) => (
-                <li key={l.href}>
-                  <Link to={l.href} className="text-white/60 hover:text-[#00D1FF] text-sm transition-colors">{l.label}</Link>
-                </li>
-              ))}
-            </ul>
+            <div className="flex items-center gap-3 mt-6">
+              <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-[#00D1FF]/20 transition-colors">
+                <Facebook className="w-4 h-4 text-white/70" />
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-[#00D1FF]/20 transition-colors">
+                <Linkedin className="w-4 h-4 text-white/70" />
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-[#00D1FF]/20 transition-colors">
+                <Twitter className="w-4 h-4 text-white/70" />
+              </a>
+            </div>
           </div>
 
           {/* Services */}
           <div>
-            <h4 className="font-heading font-semibold text-lg mb-5">Services</h4>
-            <ul className="space-y-3">
-              {["Neurologie Adulte", "Neurologie Pédiatrique", "Rééducation Fonctionnelle", "Médecine Gériatrique", "Kinésithérapie", "Orthophonie"].map((s) => (
-                <li key={s}>
-                  <Link to="/services" className="text-white/60 hover:text-[#00D1FF] text-sm transition-colors">{s}</Link>
-                </li>
+            <h4 className="font-heading font-semibold text-white mb-5">Nos services</h4>
+            <ul className="space-y-2.5">
+              {["Médecine Générale", "Neurologie Adulte", "Neurologie Pédiatrique", "Rééducation Adulte", "Rééducation Pédiatrique", "Rééducation Ostéoarticulaire"].map((s) => (
+                <li key={s}><Link to="/services" className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">{s}</Link></li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Navigation */}
+          <div>
+            <h4 className="font-heading font-semibold text-white mb-5">Liens utiles</h4>
+            <ul className="space-y-2.5">
+              {[
+                { label: "À propos d'INAREF", path: "/a-propos" },
+                { label: "Notre équipe", path: "/medecins" },
+                { label: "Prendre rendez-vous", path: "/rendez-vous" },
+                { label: "Actualités", path: "/actualites" },
+                { label: "Centre de connaissances", path: "/centre-de-connaissances" },
+                { label: "Parcours patient", path: "/parcours-patient" },
+                { label: "FAQ", path: "/faq" },
+                { label: "Contact", path: "/contact" },
+              ].map((item) => (
+                <li key={item.path}><Link to={item.path} className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">{item.label}</Link></li>
               ))}
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h4 className="font-heading font-semibold text-lg mb-5">Contact</h4>
+            <h4 className="font-heading font-semibold text-white mb-5">Contact</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#00D1FF] shrink-0 mt-0.5" />
-                <span className="text-white/60 text-sm">Odza, Yaoundé, Cameroun</span>
+                <MapPin className="w-4 h-4 text-[#00D1FF] shrink-0 mt-0.5" />
+                <span className="text-white/60 text-sm font-body">Odza, Yaoundé<br />Cameroun</span>
               </li>
-              <li>
-                <a href="tel:+237657751413" className="flex items-center gap-3 text-white/60 hover:text-[#00D1FF] text-sm transition-colors">
-                  <Phone className="w-5 h-5 text-[#00D1FF] shrink-0" />
-                  (+237) 657 751 413
-                </a>
+              <li className="flex items-start gap-3">
+                <Phone className="w-4 h-4 text-[#00D1FF] shrink-0 mt-0.5" />
+                <div>
+                  <a href="tel:+237657751413" className="block text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">(+237) 657 751 413</a>
+                  <a href="tel:+237651681474" className="block text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">(+237) 651 681 474</a>
+                </div>
               </li>
-              <li>
-                <a href="tel:+237651681474" className="flex items-center gap-3 text-white/60 hover:text-[#00D1FF] text-sm transition-colors">
-                  <Phone className="w-5 h-5 text-[#00D1FF] shrink-0" />
-                  (+237) 651 681 474
-                </a>
-              </li>
-              <li>
-                <a href="mailto:admissions@inaref.com" className="flex items-center gap-3 text-white/60 hover:text-[#00D1FF] text-sm transition-colors">
-                  <Mail className="w-5 h-5 text-[#00D1FF] shrink-0" />
-                  admissions@inaref.com
-                </a>
+              <li className="flex items-start gap-3">
+                <Mail className="w-4 h-4 text-[#00D1FF] shrink-0 mt-0.5" />
+                <a href="mailto:admissions@inaref.com" className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">admissions@inaref.com</a>
               </li>
             </ul>
-            <div className="flex items-center gap-3 mt-6">
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#00D1FF]/20 transition-colors">
-                <Facebook className="w-4 h-4 text-white/70" />
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#00D1FF]/20 transition-colors">
-                <Linkedin className="w-4 h-4 text-white/70" />
-              </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#00D1FF]/20 transition-colors">
-                <Twitter className="w-4 h-4 text-white/70" />
-              </a>
+            <div className="mt-6 p-4 rounded-xl bg-white/5 border border-white/10">
+              <p className="text-xs text-white/40 font-body uppercase tracking-wider mb-1">Horaires</p>
+              <p className="text-white/70 text-sm font-body">Lun-Ven : 8h00 – 17h00</p>
+              <p className="text-white/70 text-sm font-body">Samedi : 8h00 – 13h00</p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
+      {/* Bottom bar */}
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-white/40 text-xs">© {new Date().getFullYear()} INAREF — Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle. Tous droits réservés.</p>
+          <p className="text-white/40 text-xs font-body">
+            © {new Date().getFullYear()} INAREF — Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle. Tous droits réservés.
+          </p>
           <div className="flex items-center gap-4">
-            <Link to="/mentions-legales" className="text-white/40 hover:text-white/70 text-xs transition-colors">Mentions légales</Link>
-            <Link to="/confidentialite" className="text-white/40 hover:text-white/70 text-xs transition-colors">Confidentialité</Link>
+            <Link to="/faq" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">FAQ</Link>
+            <span className="text-white/20">·</span>
+            <Link to="/contact" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">Contact</Link>
+            <span className="text-white/20">·</span>
+            <Link to="/admin" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">Admin</Link>
           </div>
         </div>
       </div>
