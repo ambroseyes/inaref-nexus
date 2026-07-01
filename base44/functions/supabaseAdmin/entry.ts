@@ -1,13 +1,19 @@
 /**
  * Supabase Admin Proxy — service_role access for all protected operations.
- * Auth: requires valid Base44 session (admin role enforced for write ops).
+ *
+ * Security features (V1):
+ *  - Rate limiting: 5 req / 60s per IP for public inserts (appointment, contact, newsletter)
+ *  - Server-side field validation for all public inserts
+ *  - Admin role check for all write/list admin ops
  *
  * Actions:
- *  - list_appointments, list_contacts, list_newsletter
- *  - update_appointment, update_contact
- *  - insert_appointment, insert_contact, insert_newsletter
- *  - list_services, list_therapists, list_articles
- *  - upsert_service, upsert_therapist, upsert_article, delete_article
+ *  Public inserts: insert_appointment, insert_contact, insert_newsletter
+ *  Public reads:   list_services, list_therapists, list_articles, search
+ *  Admin only:     list_appointments, list_contacts, list_newsletter,
+ *                  update_appointment, update_contact,
+ *                  upsert_service, upsert_therapist, upsert_article,
+ *                  delete_article, delete_newsletter, delete_therapist,
+ *                  dashboard_stats, list_services_admin, list_therapists_admin, list_articles_admin
  */
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.31";
@@ -34,6 +40,81 @@ async function pgREST(path: string, method = "GET", body?: unknown, extraHeaders
   return data;
 }
 
+// ── In-memory rate limiter (resets on cold start — sufficient for V1) ──────────
+// For production, replace with Upstash Redis or Cloudflare rate limiting.
+const rateLimitMap = new Map<string, { count: number; windowStart: number }>();
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip);
+  if (!entry || now - entry.windowStart > RATE_LIMIT_WINDOW_MS) {
+    rateLimitMap.set(ip, { count: 1, windowStart: now });
+    return true; // allowed
+  }
+  if (entry.count >= RATE_LIMIT_MAX) return false; // blocked
+  entry.count++;
+  return true;
+}
+
+function getClientIp(req: Request): string {
+  return req.headers.get("x-forwarded-for")?.split(",")[0].trim()
+    || req.headers.get("x-real-ip")
+    || "unknown";
+}
+
+// ── Server-side field validation ───────────────────────────────────────────────
+type ValidationRule = { required?: boolean; maxLen?: number; pattern?: RegExp };
+type Schema = Record<string, ValidationRule>;
+
+function validatePayload(data: Record<string, unknown>, schema: Schema): string | null {
+  for (const [field, rules] of Object.entries(schema)) {
+    const val = data[field];
+    if (rules.required && (val === undefined || val === null || String(val).trim() === "")) {
+      return `Champ requis manquant : ${field}`;
+    }
+    if (val !== undefined && val !== null) {
+      const str = String(val);
+      if (rules.maxLen && str.length > rules.maxLen) {
+        return `Champ trop long : ${field} (max ${rules.maxLen} caractères)`;
+      }
+      if (rules.pattern && !rules.pattern.test(str)) {
+        return `Format invalide : ${field}`;
+      }
+    }
+  }
+  return null;
+}
+
+const APPOINTMENT_SCHEMA: Schema = {
+  patient_name: { required: true, maxLen: 120 },
+  patient_phone: { required: true, maxLen: 30, pattern: /^[0-9\s\+\-\(\)]{6,30}$/ },
+  service: { required: true, maxLen: 200 },
+  patient_email: { maxLen: 254, pattern: /^$|^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
+  notes: { maxLen: 2000 },
+};
+
+const CONTACT_SCHEMA: Schema = {
+  name: { required: true, maxLen: 120 },
+  email: { maxLen: 254, pattern: /^$|^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
+  phone: { maxLen: 30 },
+  message: { required: true, maxLen: 5000 },
+};
+
+const NEWSLETTER_SCHEMA: Schema = {
+  email: { required: true, maxLen: 254, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
+};
+
+// ── Allowed fields (prevent mass-assignment) ───────────────────────────────────
+function pick(obj: Record<string, unknown>, keys: string[]): Record<string, unknown> {
+  return Object.fromEntries(keys.filter((k) => k in obj).map((k) => [k, obj[k]]));
+}
+
+const APPOINTMENT_FIELDS = ["patient_name", "patient_email", "patient_phone", "civility", "service", "preferred_date", "preferred_time", "notes"];
+const CONTACT_FIELDS = ["name", "email", "phone", "subject", "message", "source"];
+const NEWSLETTER_FIELDS = ["email", "subscribed_at"];
+
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -43,22 +124,42 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}));
     const { action, payload = {}, filters = {} } = body;
 
-    // ── Public inserts (no admin check needed) ─────────────────────────────
-    if (action === "insert_appointment") {
-      const data = await pgREST("appointments", "POST", payload);
-      // TODO: trigger reminder stub — integrate Resend/Twilio later
-      // await triggerReminderStub(data[0]);
-      return Response.json({ data });
-    }
+    // ── Public inserts — rate-limited + validated ──────────────────────────
+    const publicInsertActions = ["insert_appointment", "insert_contact", "insert_newsletter"];
+    if (publicInsertActions.includes(action)) {
+      const ip = getClientIp(req);
+      if (!checkRateLimit(ip)) {
+        return Response.json(
+          { error: "Trop de demandes. Veuillez patienter quelques instants avant de réessayer." },
+          { status: 429 }
+        );
+      }
 
-    if (action === "insert_contact") {
-      const data = await pgREST("contacts", "POST", payload);
-      return Response.json({ data });
-    }
+      if (action === "insert_appointment") {
+        const err = validatePayload(payload, APPOINTMENT_SCHEMA);
+        if (err) return Response.json({ error: err }, { status: 400 });
+        const safe = pick(payload, APPOINTMENT_FIELDS);
+        const data = await pgREST("appointments", "POST", safe);
+        return Response.json({ data });
+      }
 
-    if (action === "insert_newsletter") {
-      const data = await pgREST("newsletter_subscribers", "POST", payload, { "Prefer": "resolution=ignore-duplicates,return=representation" });
-      return Response.json({ data });
+      if (action === "insert_contact") {
+        const err = validatePayload(payload, CONTACT_SCHEMA);
+        if (err) return Response.json({ error: err }, { status: 400 });
+        const safe = pick(payload, CONTACT_FIELDS);
+        const data = await pgREST("contacts", "POST", safe);
+        return Response.json({ data });
+      }
+
+      if (action === "insert_newsletter") {
+        const err = validatePayload(payload, NEWSLETTER_SCHEMA);
+        if (err) return Response.json({ error: err }, { status: 400 });
+        const safe = pick(payload, NEWSLETTER_FIELDS);
+        const data = await pgREST("newsletter_subscribers", "POST", safe, {
+          "Prefer": "resolution=ignore-duplicates,return=representation",
+        });
+        return Response.json({ data });
+      }
     }
 
     // ── Public reads ───────────────────────────────────────────────────────
@@ -73,8 +174,7 @@ Deno.serve(async (req) => {
     }
 
     if (action === "list_articles") {
-      const q = "articles?order=published_at.desc&published_at=not.is.null";
-      const data = await pgREST(q);
+      const data = await pgREST("articles?order=published_at.desc&published_at=not.is.null");
       return Response.json({ data });
     }
 
@@ -96,7 +196,7 @@ Deno.serve(async (req) => {
       return Response.json({ data: result });
     }
 
-    // ── Admin-only operations ──────────────────────────────────────────────
+    // ── Admin-only gate ────────────────────────────────────────────────────
     if (user.role !== "admin") {
       return Response.json({ error: "Forbidden" }, { status: 403 });
     }
@@ -120,13 +220,15 @@ Deno.serve(async (req) => {
 
     if (action === "update_appointment") {
       const { id, ...fields } = payload;
-      const data = await pgREST(`appointments?id=eq.${id}`, "PATCH", fields);
+      const safe = pick(fields, ["status", "admin_notes", "reminder_sent", "confirmed_date", "confirmed_time"]);
+      const data = await pgREST(`appointments?id=eq.${id}`, "PATCH", safe);
       return Response.json({ data });
     }
 
     if (action === "update_contact") {
       const { id, ...fields } = payload;
-      const data = await pgREST(`contacts?id=eq.${id}`, "PATCH", fields);
+      const safe = pick(fields, ["status", "admin_notes", "is_lead"]);
+      const data = await pgREST(`contacts?id=eq.${id}`, "PATCH", safe);
       return Response.json({ data });
     }
 
@@ -155,7 +257,11 @@ Deno.serve(async (req) => {
       return Response.json({ success: true });
     }
 
-    // ── Admin stats helpers ─────────────────────────────────────────────────
+    if (action === "delete_therapist") {
+      await pgREST(`therapists?id=eq.${payload.id}`, "DELETE");
+      return Response.json({ success: true });
+    }
+
     if (action === "dashboard_stats") {
       const [apptCounts, contactCounts, newsletterCount] = await Promise.all([
         pgREST("appointments?select=status"),

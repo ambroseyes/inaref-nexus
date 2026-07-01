@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { adminGetAppointments, adminGetContacts, adminGetNewsletter } from "@/lib/supabaseApi";
-import { Calendar, Users, Mail, Clock, ArrowRight, Info, TrendingUp } from "lucide-react";
+import { Calendar, Users, Mail, Clock, ArrowRight, Info, TrendingUp, ShieldCheck, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from "recharts";
 import moment from "moment";
 import "moment/locale/fr";
@@ -72,6 +72,11 @@ export default function AdminDashboard() {
   const activeNewsletter = newsletter.filter((n) => n.is_active !== false);
   const newThisWeek = newsletter.filter((n) => moment(n.subscribed_at || n.created_at).isAfter(moment().subtract(7, "days")));
   const newContacts = contacts.slice(0, 5);
+
+  const upcomingAppts = appointments
+    .filter((a) => a.preferred_date && moment(a.preferred_date).isSameOrAfter(moment(), "day"))
+    .sort((a, b) => moment(a.preferred_date).diff(moment(b.preferred_date)))
+    .slice(0, 5);
 
   const apptStatusData = buildStatusCounts(appointments);
   const contactStatusData = buildStatusCounts(contacts);
@@ -198,6 +203,35 @@ export default function AdminDashboard() {
         </div>
       </div>
 
+      {/* Upcoming appointments */}
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm">
+        <div className="flex items-center justify-between p-5 border-b border-gray-50">
+          <h2 className="font-heading font-semibold text-synapse-deep">Prochains rendez-vous</h2>
+          <Link to="/admin/rendez-vous" className="text-xs text-[#00D1FF] font-body">Voir tout →</Link>
+        </div>
+        <div className="p-4 space-y-2">
+          {upcomingAppts.length === 0 ? (
+            <p className="text-gray-400 text-sm text-center py-6 font-body">Aucun rendez-vous à venir</p>
+          ) : upcomingAppts.map((apt) => (
+            <div key={apt.id} className="flex items-center gap-3 p-3 rounded-xl bg-gray-50">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 flex flex-col items-center justify-center shrink-0 text-blue-600">
+                <span className="text-xs font-bold leading-none">{moment(apt.preferred_date).format("DD")}</span>
+                <span className="text-[10px] uppercase">{moment(apt.preferred_date).format("MMM")}</span>
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium text-synapse-deep font-body truncate">{apt.patient_name}</p>
+                <p className="text-xs text-gray-400 font-body">{apt.service || "—"}{apt.preferred_time ? ` · ${apt.preferred_time}` : ""}</p>
+              </div>
+              <span className={`text-xs px-2 py-0.5 rounded-full font-body shrink-0 ${
+                apt.status === "Confirmé" ? "bg-green-100 text-green-700"
+                : apt.status === "Annulé" ? "bg-red-100 text-red-700"
+                : "bg-amber-100 text-amber-700"
+              }`}>{apt.status || "Demandé"}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Recent lists */}
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Pending appointments */}
@@ -251,6 +285,43 @@ export default function AdminDashboard() {
             ))}
           </div>
         </div>
+      </div>
+      {/* Security & Ops Audit Panel */}
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div className="flex items-center gap-2 mb-4">
+          <ShieldCheck className="w-5 h-5 text-synapse-deep" aria-hidden="true" />
+          <h2 className="font-heading font-semibold text-synapse-deep">Sécurité & Performance — Checklist V1</h2>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {[
+            { ok: true,  label: "Authentification admin", detail: "Base44 Auth — rôle admin requis sur toutes les routes /admin" },
+            { ok: true,  label: "Rate limiting formulaires", detail: "5 req/60s par IP sur les inserts publics (RDV, Contact, Newsletter)" },
+            { ok: true,  label: "Validation serveur (formulaires)", detail: "Champs requis, longueurs max, patterns email/téléphone vérifiés côté backend" },
+            { ok: true,  label: "Mass-assignment protection", detail: "Seuls les champs autorisés sont transmis à Supabase (whitelist par entité)" },
+            { ok: true,  label: "Clé service_role côté serveur", detail: "SERVICE_ROLE_KEY uniquement en variable d'environnement backend, jamais exposée au client" },
+            { ok: null,  label: "RLS Supabase", detail: "À auditer : tables sensibles (appointments, contacts) doivent être en lecture publique désactivée" },
+            { ok: null,  label: "MFA admin", detail: "Supabase Auth MFA API disponible — à activer en V2 (préparer en Settings > Auth)" },
+            { ok: false, label: "Rate limiting production", detail: "V1 : in-memory (reset au cold start). Remplacer par Upstash Redis ou Cloudflare en production" },
+            { ok: false, label: "Analytics trafic", detail: "Non implémenté (recommandé). Brancher Plausible ou Vercel Analytics — RGPD-friendly, zéro maintenance" },
+          ].map((item, i) => (
+            <div key={i} className={`flex items-start gap-2.5 p-3 rounded-xl border ${
+              item.ok === true ? "bg-green-50 border-green-100"
+              : item.ok === false ? "bg-amber-50 border-amber-100"
+              : "bg-blue-50 border-blue-100"
+            }`}>
+              {item.ok === true && <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />}
+              {item.ok === false && <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />}
+              {item.ok === null && <Info className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />}
+              <div>
+                <p className={`text-xs font-semibold font-body ${item.ok === true ? "text-green-800" : item.ok === false ? "text-amber-800" : "text-blue-800"}`}>{item.label}</p>
+                <p className={`text-xs font-body mt-0.5 ${item.ok === true ? "text-green-700" : item.ok === false ? "text-amber-700" : "text-blue-700"}`}>{item.detail}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="text-xs text-gray-400 font-body mt-4">
+          <strong>RLS SQL à appliquer dans Supabase :</strong> <code className="bg-gray-100 px-1 rounded">ALTER TABLE appointments ENABLE ROW LEVEL SECURITY;</code> — puis policy <code className="bg-gray-100 px-1 rounded">service_role BYPASS RLS</code> pour les opérations backend.
+        </p>
       </div>
     </div>
   );
