@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { getTherapists } from "@/lib/supabaseApi";
+import { base44 } from "@/api/base44Client";
 import { Search, Calendar, User, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
@@ -21,7 +21,9 @@ export default function Doctors() {
   });
 
   useEffect(() => {
-    getTherapists().then((d) => { setDoctors(d || []); setLoading(false); }).catch(() => setLoading(false));
+    base44.entities.Doctor.list("order", 50)
+      .then((d) => { setDoctors(d || []); setLoading(false); })
+      .catch(() => setLoading(false));
   }, []);
 
   // Physician JSON-LD — only real fields, never invented
@@ -42,11 +44,12 @@ export default function Doctors() {
     }),
   } : null;
 
-  const departments = [...new Set(doctors.map((d) => d.specialty_category).filter(Boolean))];
+  const departments = [...new Set(doctors.map((d) => d.department).filter(Boolean))];
 
   const filtered = doctors.filter((d) => {
-    const matchSearch = !search || (d.name || "").toLowerCase().includes(search.toLowerCase()) || (d.specialty_category || "").toLowerCase().includes(search.toLowerCase());
-    const matchDept = !activeDept || d.specialty_category === activeDept;
+    const name = `${d.title ? d.title + " " : ""}${d.full_name || ""}`.toLowerCase();
+    const matchSearch = !search || name.includes(search.toLowerCase()) || (d.specialty || "").toLowerCase().includes(search.toLowerCase()) || (d.department || "").toLowerCase().includes(search.toLowerCase());
+    const matchDept = !activeDept || d.department === activeDept;
     return matchSearch && matchDept;
   });
 
@@ -75,7 +78,7 @@ export default function Doctors() {
           <div className="max-w-7xl mx-auto px-6 py-3 flex items-center gap-2 overflow-x-auto">
             <button onClick={() => setActiveDept(null)} className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors font-body ${!activeDept ? "bg-synapse-deep text-white" : "text-synapse-slate hover:bg-synapse-linen"}`}>Tous</button>
             {departments.map((d) => (
-              <button key={d} onClick={() => setActiveDept(d === activeDept ? null : d)} className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors font-body ${activeDept === d ? "bg-synapse-deep text-white" : "text-synapse-slate hover:bg-synapse-linen"}`}>{d}</button>
+              <button key={d} onClick={() => setActiveDept(d === activeDept ? null : d)} className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors font-body ${activeDept === d ? "bg-synapse-deep text-white" : "text-synapse-slate hover:bg-synapse-linen"}`} title={d}>{d.length > 30 ? d.substring(0, 28) + "…" : d}</button>
             ))}
           </div>
         </section>
@@ -106,7 +109,7 @@ export default function Doctors() {
                       )}
                     </div>
                     <div className="p-6 flex-1 flex flex-col">
-                      <p className="text-[#00D1FF] text-xs font-semibold uppercase tracking-wider font-body">{doc.specialty_category}</p>
+                      <p className="text-[#00D1FF] text-xs font-semibold uppercase tracking-wider font-body">{doc.department}</p>
                       <h3 className="font-heading text-xl font-semibold text-synapse-deep mt-1">{doc.title ? `${doc.title} ` : ""}{doc.full_name || doc.name}</h3>
                       {doc.specialty && <p className="text-sm text-synapse-slate font-body mt-1">{doc.specialty}</p>}
                       <div className="mt-auto pt-4 border-t border-border/40 flex items-center justify-between">
