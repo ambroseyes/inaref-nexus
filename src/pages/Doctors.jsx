@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getTherapists } from "@/lib/supabaseApi";
-import { Search, Calendar, ArrowRight, User, Award, GraduationCap } from "lucide-react";
+import { Search, Calendar, User } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import PageBanner from "@/components/layout/PageBanner";
+import useSEO from "@/hooks/useSEO";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export default function Doctors() {
   const [doctors, setDoctors] = useState([]);
@@ -13,9 +14,33 @@ export default function Doctors() {
   const [search, setSearch] = useState("");
   const [activeDept, setActiveDept] = useState(null);
 
+  useSEO({
+    title: "Médecins & Thérapeutes",
+    description: "Rencontrez l'équipe pluridisciplinaire de l'INAREF : neurologues, médecins rééducateurs, kinésithérapeutes, ergothérapeutes et orthophonistes à Yaoundé.",
+    canonical: "/medecins",
+  });
+
   useEffect(() => {
     getTherapists().then((d) => { setDoctors(d || []); setLoading(false); }).catch(() => setLoading(false));
   }, []);
+
+  // Physician JSON-LD — only real fields, never invented
+  const physicianJsonLd = doctors.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": doctors.map((doc, idx) => {
+      const person = {
+        "@type": "Physician",
+        "position": idx + 1,
+        "name": `${doc.title ? doc.title + " " : ""}${doc.full_name || doc.name}`,
+        "medicalSpecialty": doc.specialty || doc.specialty_category,
+        "worksFor": { "@type": "MedicalOrganization", "name": "INAREF", "url": "https://inaref.com" },
+      };
+      if (doc.photo_url) person["image"] = doc.photo_url;
+      if (doc.bio) person["description"] = doc.bio;
+      return person;
+    }),
+  } : null;
 
   const departments = [...new Set(doctors.map((d) => d.specialty_category).filter(Boolean))];
 
@@ -27,6 +52,10 @@ export default function Doctors() {
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Accueil", url: "/" }, { name: "Médecins & Thérapeutes", url: "/medecins" }]} />
+      {physicianJsonLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(physicianJsonLd) }} />
+      )}
       <PageBanner variant="doctors">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">Notre équipe</span>

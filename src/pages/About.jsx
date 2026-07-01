@@ -2,6 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle, ChevronRight, ArrowRight, Users, Award, BookOpen, Microscope } from "lucide-react";
 import { motion } from "framer-motion";
+import useSEO from "@/hooks/useSEO";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 const IMG1 = "https://centre.inaref.com/wp-content/uploads/2022/12/20221123_124824.jpg";
 const IMG2 = "https://centre.inaref.com/wp-content/uploads/2022/12/20221123_123426.jpg";
@@ -16,13 +18,20 @@ const values = [
 ];
 
 export default function About() {
+  useSEO({
+    title: "À propos — Notre institution",
+    description: "L'INAREF, Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle à Yaoundé : notre mission, notre vision, notre équipe pluridisciplinaire et notre approche de soins.",
+    canonical: "/a-propos",
+  });
+
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Accueil", url: "/" }, { name: "À propos", url: "/a-propos" }]} />
       {/* Breadcrumb */}
       <div className="bg-synapse-linen border-b">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center gap-2 text-sm text-synapse-slate font-body">
           <Link to="/" className="hover:text-synapse-deep">Accueil</Link>
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="w-4 h-4" aria-hidden="true" />
           <span className="text-synapse-deep font-medium">À propos</span>
         </div>
       </div>

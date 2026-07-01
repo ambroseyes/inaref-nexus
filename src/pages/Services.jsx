@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from "react";
 import PageBanner from "@/components/layout/PageBanner";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import GeoDefinitionBlock from "@/components/seo/GeoDefinitionBlock";
+import useSEO from "@/hooks/useSEO";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Search, ChevronRight, ArrowRight, Stethoscope, Brain, Heart, Users, Activity, Bone, FlaskConical } from "lucide-react";
@@ -22,6 +25,12 @@ export default function Services() {
   const [search, setSearch] = useState("");
   const [activeDept, setActiveDept] = useState(null);
 
+  useSEO({
+    title: "Nos services médicaux — Neurologie & Rééducation",
+    description: "Découvrez tous les services médicaux de l'INAREF : neurologie adulte et pédiatrique, rééducation fonctionnelle, kinésithérapie, orthophonie, ergothérapie et services médico-techniques à Yaoundé.",
+    canonical: "/services",
+  });
+
   useEffect(() => {
     base44.entities.MedicalService.list("order", 50).then((d) => { setServices(d); setLoading(false); });
   }, []);
@@ -42,6 +51,8 @@ export default function Services() {
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Accueil", url: "/" }, { name: "Services médicaux", url: "/services" }]} />
+
       {/* Breadcrumb */}
       <div className="bg-synapse-linen border-b">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center gap-2 text-sm text-synapse-slate font-body">
@@ -109,12 +120,13 @@ export default function Services() {
                 const Icon = meta.icon;
                 return (
                   <div key={dept}>
-                    <div className="flex items-center gap-3 mb-8">
-                      <div className={`w-10 h-10 rounded-xl ${meta.color} flex items-center justify-center`}>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className={`w-10 h-10 rounded-xl ${meta.color} flex items-center justify-center`} aria-hidden="true">
                         <Icon className="w-5 h-5" />
                       </div>
                       <h2 className="font-heading text-2xl font-bold text-synapse-deep">{dept}</h2>
                     </div>
+                    <GeoDefinitionBlock department={dept} />
                     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                       {deptServices.map((s, i) => (
                         <motion.div key={s.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}>

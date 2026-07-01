@@ -78,6 +78,24 @@ Deno.serve(async (req) => {
       return Response.json({ data });
     }
 
+    if (action === "search") {
+      const q = encodeURIComponent(`%${payload.query || ""}%`);
+      const cat = payload.category;
+      const [services, therapists, articles] = await Promise.all([
+        pgREST(`services?or=(name.ilike.${q},description.ilike.${q})&limit=10`),
+        pgREST(`therapists?or=(full_name.ilike.${q},specialty.ilike.${q})&limit=10`),
+        pgREST(`articles?or=(title.ilike.${q},excerpt.ilike.${q})&published_at=not.is.null&limit=10`),
+      ]);
+      let result: Record<string, unknown[]> = { services, therapists, articles };
+      if (cat && cat !== "Tous") {
+        if (cat === "Services") result = { services, therapists: [], articles: [] };
+        else if (cat === "Médecins") result = { services: [], therapists, articles: [] };
+        else if (cat === "Articles") result = { services: [], therapists: [], articles };
+        else result = { services: [], therapists: [], articles: [] };
+      }
+      return Response.json({ data: result });
+    }
+
     // ── Admin-only operations ──────────────────────────────────────────────
     if (user.role !== "admin") {
       return Response.json({ error: "Forbidden" }, { status: 403 });
@@ -135,6 +153,16 @@ Deno.serve(async (req) => {
     if (action === "delete_newsletter") {
       await pgREST(`newsletter_subscribers?id=eq.${payload.id}`, "DELETE");
       return Response.json({ success: true });
+    }
+
+    // ── Admin stats helpers ─────────────────────────────────────────────────
+    if (action === "dashboard_stats") {
+      const [apptCounts, contactCounts, newsletterCount] = await Promise.all([
+        pgREST("appointments?select=status"),
+        pgREST("contacts?select=status,created_at"),
+        pgREST("newsletter_subscribers?select=id,subscribed_at"),
+      ]);
+      return Response.json({ data: { appointments: apptCounts, contacts: contactCounts, newsletter: newsletterCount } });
     }
 
     if (action === "list_services_admin") {
