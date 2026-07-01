@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, Mail, ChevronDown, Calendar, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import GlobalSearchBar from "@/components/search/GlobalSearchBar";
 
 const LOGO = "https://centre.inaref.com/wp-content/uploads/2022/12/sans-fond.png";
 
@@ -29,6 +30,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
   const servicesRef = useRef(null);
   const timerRef = useRef(null);
@@ -39,7 +41,13 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => { setMobileOpen(false); }, [location]);
+  useEffect(() => { setMobileOpen(false); setSearchOpen(false); }, [location]);
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === "Escape") setSearchOpen(false); };
+    if (searchOpen) document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [searchOpen]);
 
   const handleServicesEnter = () => {
     clearTimeout(timerRef.current);
@@ -123,9 +131,9 @@ export default function Navbar() {
 
             {/* CTA + mobile toggle */}
             <div className="flex items-center gap-3">
-              <Link to="/recherche" className="hidden lg:flex w-9 h-9 items-center justify-center rounded-xl text-synapse-slate hover:text-synapse-deep hover:bg-synapse-linen transition-colors">
+              <button onClick={() => setSearchOpen(true)} aria-label="Rechercher" className="hidden lg:flex w-9 h-9 items-center justify-center rounded-xl text-synapse-slate hover:text-synapse-deep hover:bg-synapse-linen transition-colors">
                 <Search className="w-4 h-4" />
-              </Link>
+              </button>
               <Link to="/rendez-vous" className="hidden lg:block">
                 <Button size="sm" className="bg-synapse-deep hover:bg-synapse-deep/90 text-white rounded-full px-5 font-body text-sm">
                   <Calendar className="w-4 h-4 mr-1.5" /> Rendez-vous
@@ -137,6 +145,21 @@ export default function Navbar() {
             </div>
           </div>
         </div>
+
+        {/* Search overlay */}
+        <AnimatePresence>
+          {searchOpen && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}
+              className="fixed inset-0 z-[200] bg-synapse-deep/60 backdrop-blur-sm flex items-start justify-center pt-24 px-4"
+              onClick={(e) => { if (e.target === e.currentTarget) setSearchOpen(false); }}>
+              <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.2 }}
+                className="w-full max-w-2xl">
+                <GlobalSearchBar onClose={() => setSearchOpen(false)} />
+                <p className="text-center text-white/50 text-xs font-body mt-3">Appuyez sur Échap pour fermer</p>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Mobile menu */}
         <AnimatePresence>

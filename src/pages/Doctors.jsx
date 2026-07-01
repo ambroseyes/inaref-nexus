@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getTherapists } from "@/lib/supabaseApi";
-import { Search, Calendar, User } from "lucide-react";
+import { Search, Calendar, User, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
 import PageBanner from "@/components/layout/PageBanner";
@@ -97,24 +97,28 @@ export default function Doctors() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {filtered.map((doc, i) => (
                 <motion.div key={doc.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
-                  <div className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all h-full">
+                  <Link to={`/medecins/${doc.id}`} className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all h-full flex flex-col">
                     <div className="aspect-square bg-synapse-linen flex items-center justify-center overflow-hidden">
                       {doc.photo_url ? (
-                        <img src={doc.photo_url} alt={doc.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img src={doc.photo_url} alt={`Photo de ${doc.title ? doc.title + " " : ""}${doc.full_name || doc.name}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                       ) : (
                         <User className="w-20 h-20 text-synapse-slate/20" />
                       )}
                     </div>
-                    <div className="p-6">
+                    <div className="p-6 flex-1 flex flex-col">
                       <p className="text-[#00D1FF] text-xs font-semibold uppercase tracking-wider font-body">{doc.specialty_category}</p>
-                      <h3 className="font-heading text-xl font-semibold text-synapse-deep mt-1">{doc.title ? `${doc.title} ` : ""}{doc.name}</h3>
-                      <div className="mt-4 pt-4 border-t border-border/40">
-                        <Link to="/rendez-vous" className="inline-flex items-center gap-1 text-[#00D1FF] text-sm font-medium hover:gap-2 transition-all font-body">
-                          <Calendar className="w-4 h-4" /> Rendez-vous
+                      <h3 className="font-heading text-xl font-semibold text-synapse-deep mt-1">{doc.title ? `${doc.title} ` : ""}{doc.full_name || doc.name}</h3>
+                      {doc.specialty && <p className="text-sm text-synapse-slate font-body mt-1">{doc.specialty}</p>}
+                      <div className="mt-auto pt-4 border-t border-border/40 flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1 text-[#00D1FF] text-sm font-medium font-body group-hover:gap-2 transition-all">
+                          Voir le profil <ArrowRight className="w-4 h-4" />
+                        </span>
+                        <Link to="/rendez-vous" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 text-synapse-slate text-xs font-body hover:text-[#00D1FF] transition-colors">
+                          <Calendar className="w-3.5 h-3.5" /> RDV
                         </Link>
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 </motion.div>
               ))}
             </div>

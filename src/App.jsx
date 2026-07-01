@@ -26,6 +26,7 @@ import PatientJourney from '@/pages/PatientJourney';
 import SearchResults from '@/pages/SearchResults';
 import TrainingCenter from '@/pages/TrainingCenter';
 import FAQ from '@/pages/FAQ';
+import DoctorProfile from '@/pages/DoctorProfile';
 
 // Auth pages
 import Login from '@/pages/Login';
@@ -83,6 +84,7 @@ const AuthenticatedApp = () => {
         <Route path="/services" element={<Services />} />
         <Route path="/services/:id" element={<ServiceDetail />} />
         <Route path="/medecins" element={<Doctors />} />
+        <Route path="/medecins/:id" element={<DoctorProfile />} />
         <Route path="/rendez-vous" element={<Appointment />} />
         <Route path="/actualites" element={<Articles />} />
         <Route path="/actualites/:id" element={<ArticleDetail />} />

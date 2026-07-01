@@ -33,6 +33,13 @@ export default function SearchResults() {
   const [results, setResults] = useState({ services: [], therapists: [], articles: [] });
   const [loading, setLoading] = useState(false);
 
+  // Debounce live-as-you-type search
+  useEffect(() => {
+    if (!query || query.length < 2) return;
+    const t = setTimeout(() => { runSearch(query, activeCategory); }, 350);
+    return () => clearTimeout(t);
+  }, [query, activeCategory]);
+
   useSEO({
     title: query ? `Recherche : ${query}` : "Recherche",
     description: "Recherchez parmi les services médicaux, praticiens et articles publiés par l'INAREF.",
@@ -178,7 +185,7 @@ export default function SearchResults() {
                   <div className="grid sm:grid-cols-2 gap-3">
                     {therapists.map((d, i) => (
                       <motion.div key={d.id || i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
-                        <Link to="/medecins" className="flex items-center gap-3 p-4 bg-white rounded-xl hover:shadow-md transition-all group">
+                        <Link to={`/medecins/${d.id}`} className="flex items-center gap-3 p-4 bg-white rounded-xl hover:shadow-md transition-all group">
                           {d.photo_url ? (
                             <img src={d.photo_url} alt={`Photo de ${d.full_name}`} loading="lazy" className="w-10 h-10 rounded-full object-cover shrink-0" />
                           ) : (

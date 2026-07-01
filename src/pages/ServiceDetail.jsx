@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { ChevronRight, Calendar, Phone, ArrowLeft, ArrowRight, CheckCircle, HelpCircle, ChevronDown } from "lucide-react";
+import { ChevronRight, Calendar, Phone, ArrowLeft, ArrowRight, CheckCircle, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ReactMarkdown from "react-markdown";
 import PageBanner from "@/components/layout/PageBanner";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import useSEO from "@/hooks/useSEO";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export default function ServiceDetail() {
   const { id } = useParams();
@@ -25,11 +27,32 @@ export default function ServiceDetail() {
     });
   }, [id]);
 
+  useSEO({
+    title: service ? `${service.title} — ${service.department}` : "Service médical",
+    description: service?.description || `Découvrez notre service ${service?.title || ""} au sein du département ${service?.department || ""} de l'INAREF, Yaoundé.`,
+    canonical: service ? `/services/${id}` : "/services",
+  });
+
+  const serviceJsonLd = service ? {
+    "@context": "https://schema.org",
+    "@type": "MedicalProcedure",
+    "name": service.title,
+    "description": service.description,
+    "procedureType": service.department,
+    "performer": { "@type": "MedicalOrganization", "name": "INAREF", "url": "https://inaref.com" },
+  } : null;
+
   if (loading) return <div className="flex items-center justify-center min-h-[60vh]"><div className="w-8 h-8 border-4 border-synapse-linen border-t-synapse-deep rounded-full animate-spin" /></div>;
   if (!service) return <div className="text-center py-20 font-body">Service non trouvé.</div>;
 
   return (
     <>
+      {serviceJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />}
+      <BreadcrumbJsonLd items={[
+        { name: "Accueil", url: "/" },
+        { name: "Services", url: "/services" },
+        { name: service.title, url: `/services/${id}` },
+      ]} />
       {/* Breadcrumb */}
       <div className="bg-synapse-linen border-b">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center gap-2 text-sm text-synapse-slate font-body flex-wrap">
