@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getTherapists } from "@/lib/supabaseApi";
+import { getTherapists, getServicesForTherapist } from "@/lib/supabaseApi";
 import { ChevronRight, Calendar, Phone, Mail, Stethoscope, GraduationCap, User, ArrowLeft, ArrowRight } from "lucide-react";
+import NewsletterWidget from "@/components/newsletter/NewsletterWidget";
 import { Button } from "@/components/ui/button";
 import PageBanner from "@/components/layout/PageBanner";
 import useSEO from "@/hooks/useSEO";
@@ -12,6 +13,7 @@ export default function DoctorProfile() {
   const { id } = useParams();
   const [doctor, setDoctor] = useState(null);
   const [colleagues, setColleagues] = useState([]);
+  const [linkedServices, setLinkedServices] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -24,6 +26,9 @@ export default function DoctorProfile() {
             .filter((d) => d.id !== found.id && d.specialty_category === found.specialty_category)
             .slice(0, 3)
         );
+        getServicesForTherapist(found.id)
+          .then((s) => setLinkedServices(s || []))
+          .catch(() => {});
       }
       setLoading(false);
     }).catch(() => setLoading(false));
@@ -225,18 +230,40 @@ export default function DoctorProfile() {
                 </div>
               </div>
 
-              {/* Department services */}
+              {/* Linked services */}
               <div className="bg-white border border-border/50 rounded-2xl p-6">
-                <h3 className="font-heading font-semibold text-synapse-deep mb-3">Services associés</h3>
-                <Link to="/services" className="flex items-center justify-between py-2 text-sm text-synapse-slate hover:text-[#00D1FF] transition-colors font-body group">
-                  <span>Tous nos services</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/40 group-hover:text-[#00D1FF]" />
-                </Link>
-                <Link to="/rendez-vous" className="flex items-center justify-between py-2 text-sm text-synapse-slate hover:text-[#00D1FF] transition-colors font-body group border-t border-border/30">
-                  <span>Demander une consultation</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/40 group-hover:text-[#00D1FF]" />
-                </Link>
+                <h3 className="font-heading font-semibold text-synapse-deep mb-3 flex items-center gap-2">
+                  <Stethoscope className="w-4 h-4 text-[#00D1FF]" /> Services associés
+                </h3>
+                {linkedServices.length > 0 ? (
+                  <div className="space-y-1">
+                    {linkedServices.map((s) => (
+                      <Link key={s.id} to={`/services/${s.id}`} className="flex items-center justify-between py-2 border-b border-border/30 last:border-0 hover:text-[#00D1FF] transition-colors group">
+                        <span className="text-sm text-synapse-slate group-hover:text-[#00D1FF] font-body leading-tight">{s.name || s.title}</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/40 group-hover:text-[#00D1FF] shrink-0" />
+                      </Link>
+                    ))}
+                    <Link to="/services" className="flex items-center justify-between pt-2 text-xs text-synapse-slate/50 hover:text-[#00D1FF] transition-colors font-body group">
+                      <span>Tous nos services</span>
+                      <ArrowRight className="w-3 h-3 group-hover:text-[#00D1FF]" />
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="space-y-1">
+                    <Link to="/services" className="flex items-center justify-between py-2 text-sm text-synapse-slate hover:text-[#00D1FF] transition-colors font-body group">
+                      <span>Tous nos services</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/40 group-hover:text-[#00D1FF]" />
+                    </Link>
+                    <Link to="/rendez-vous" className="flex items-center justify-between py-2 text-sm text-synapse-slate hover:text-[#00D1FF] transition-colors font-body group border-t border-border/30">
+                      <span>Demander une consultation</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/40 group-hover:text-[#00D1FF]" />
+                    </Link>
+                  </div>
+                )}
               </div>
+
+              {/* Newsletter */}
+              <NewsletterWidget variant="light" />
 
               <Link to="/medecins" className="inline-flex items-center gap-1 text-synapse-slate hover:text-synapse-deep transition-colors font-body text-sm">
                 <ArrowLeft className="w-3.5 h-3.5" /> Retour à l'équipe
