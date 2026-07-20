@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { HelpCircle, ChevronRight } from "lucide-react";
 import PageBanner from "@/components/layout/PageBanner";
@@ -6,6 +6,7 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import useSEO from "@/hooks/useSEO";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { motion } from "framer-motion";
+import { base44 } from "@/api/base44Client";
 
 // ── Static FAQs — AEO/AEO-optimised (clinically factual, general knowledge) ──
 // Pathologies: AVC, Alzheimer, Parkinson, SLA, Guillain-Barré, traumatismes crâniens
@@ -31,18 +32,37 @@ const staticFaqs = [
   { id: "r2", question: "Combien de séances de rééducation sont généralement nécessaires ?", answer: "Le nombre de séances varie considérablement selon la pathologie, la sévérité des séquelles et la réponse individuelle au traitement. Un protocole initial est défini lors de l'évaluation par l'équipe soignante et ajusté régulièrement en fonction de la progression du patient.", category: "Rééducation" },
 ];
 
-const categories = ["Tous", "Général", "Rendez-vous", "Services", "Rééducation", "Neurologie", "Paiement", "Parcours patient"];
+// Canonical order of categories (matches the FAQ entity enum)
+const CATEGORY_ORDER = ["Général", "Rendez-vous", "Services", "Rééducation", "Neurologie", "Paiement", "Parcours patient"];
 
 export default function FAQ() {
   const [activeCategory, setActiveCategory] = useState("Tous");
+  const [dbFaqs, setDbFaqs] = useState([]);
 
-  const filtered = activeCategory === "Tous" ? staticFaqs : staticFaqs.filter((f) => f.category === activeCategory);
+  // Load FAQs managed in the database (Base44 FAQ entity)
+  useEffect(() => {
+    base44.entities.FAQ.list("-order")
+      .then((data) => setDbFaqs(data || []))
+      .catch(() => setDbFaqs([]));
+  }, []);
+
+  // Merge database FAQs with the clinically-validated static set, sorted by order
+  const allFaqs = [
+    ...dbFaqs.map((f) => ({ id: f.id, question: f.question, answer: f.answer, category: f.category, order: f.order ?? 0 })),
+    ...staticFaqs.map((f) => ({ ...f, order: f.order ?? 999 })),
+  ].sort((a, b) => (a.order || 0) - (b.order || 0));
+
+  // Categories derived from the actual data, kept in canonical order
+  const presentCategories = CATEGORY_ORDER.filter((c) => allFaqs.some((f) => f.category === c));
+  const categories = ["Tous", ...presentCategories];
+
+  const filtered = activeCategory === "Tous" ? allFaqs : allFaqs.filter((f) => f.category === activeCategory);
 
   // JSON-LD FAQPage schema for AEO
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": staticFaqs.map((faq) => ({
+    "mainEntity": allFaqs.map((faq) => ({
       "@type": "Question",
       "name": faq.question,
       "acceptedAnswer": { "@type": "Answer", "text": faq.answer },

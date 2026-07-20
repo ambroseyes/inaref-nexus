@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { base44 } from "@/api/base44Client";
+import { insertNewsletter } from "@/lib/supabaseApi";
 import { Mail, ArrowRight, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,12 +17,12 @@ export default function NewsletterSection() {
     if (!email || !email.includes("@")) return;
     setLoading(true);
     try {
-      await base44.entities.Newsletter.create({ email, is_active: true });
+      await insertNewsletter(email);
       setDone(true);
       setEmail("");
       toast({ title: "Inscription confirmée !", description: "Vous recevrez nos prochaines actualités médicales." });
     } catch {
-      toast({ title: "Erreur", description: "Cette adresse est peut-être déjà inscrite.", variant: "destructive" });
+      toast({ title: "Erreur", description: "Une erreur est survenue. Veuillez réessayer.", variant: "destructive" });
     }
     setLoading(false);
   };

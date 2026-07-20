@@ -130,41 +130,68 @@ export default function GlobalSearchBar({ onClose }) {
           )}
 
           {!loading && hasResults && (
-            <div className="max-h-80 overflow-y-auto divide-y divide-border/40">
-              {services.slice(0, 3).map((s) => (
-                <button key={s.id} onClick={() => goTo(`/services/${s.id}`)} className="w-full flex items-center gap-3 px-4 py-3 hover:bg-synapse-linen transition-colors text-left group">
-                  <Stethoscope className="w-4 h-4 text-[#00D1FF] shrink-0" aria-hidden="true" />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-synapse-deep font-body truncate">{s.name || s.title}</p>
-                    <p className="text-xs text-synapse-slate/60 font-body">{s.category || s.department}</p>
+            <div className="max-h-80 overflow-y-auto">
+              {services.length > 0 && (
+                <div>
+                  <p className="px-4 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-synapse-slate/50 font-body flex items-center gap-1.5">
+                    <Stethoscope className="w-3 h-3" /> Services médicaux
+                  </p>
+                  <div className="divide-y divide-border/40">
+                    {services.slice(0, 3).map((s) => (
+                      <button key={s.id} onClick={() => goTo(`/services/${s.id}`)} className="w-full flex items-center gap-3 px-4 py-3 hover:bg-synapse-linen transition-colors text-left group">
+                        <Stethoscope className="w-4 h-4 text-[#00D1FF] shrink-0" aria-hidden="true" />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium text-synapse-deep font-body truncate">{s.name || s.title}</p>
+                          <p className="text-xs text-synapse-slate/60 font-body">{s.category || s.department}</p>
+                        </div>
+                        <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/30 group-hover:text-[#00D1FF] transition-colors shrink-0" />
+                      </button>
+                    ))}
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/30 group-hover:text-[#00D1FF] transition-colors shrink-0" />
-                </button>
-              ))}
-              {therapists.slice(0, 3).map((d) => (
-                <button key={d.id} onClick={() => goTo(`/medecins/${d.id}`)} className="w-full flex items-center gap-3 px-4 py-3 hover:bg-synapse-linen transition-colors text-left group">
-                  {d.photo_url ? (
-                    <img src={d.photo_url} alt="" className="w-7 h-7 rounded-full object-cover shrink-0" />
-                  ) : (
-                    <User className="w-4 h-4 text-[#00D1FF] shrink-0" aria-hidden="true" />
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-synapse-deep font-body truncate">{d.title ? `${d.title} ` : ""}{d.full_name || d.name}</p>
-                    <p className="text-xs text-synapse-slate/60 font-body">{d.specialty || d.specialty_category}</p>
+                </div>
+              )}
+              {therapists.length > 0 && (
+                <div>
+                  <p className="px-4 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-synapse-slate/50 font-body flex items-center gap-1.5">
+                    <User className="w-3 h-3" /> Médecins & Thérapeutes
+                  </p>
+                  <div className="divide-y divide-border/40">
+                    {therapists.slice(0, 3).map((d) => (
+                      <button key={d.id} onClick={() => goTo(`/medecins/${d.id}`)} className="w-full flex items-center gap-3 px-4 py-3 hover:bg-synapse-linen transition-colors text-left group">
+                        {d.photo_url ? (
+                          <img src={d.photo_url} alt="" className="w-7 h-7 rounded-full object-cover shrink-0" />
+                        ) : (
+                          <User className="w-4 h-4 text-[#00D1FF] shrink-0" aria-hidden="true" />
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium text-synapse-deep font-body truncate">{d.title ? `${d.title} ` : ""}{d.full_name || d.name}</p>
+                          <p className="text-xs text-synapse-slate/60 font-body">{d.specialty || d.specialty_category}</p>
+                        </div>
+                        <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/30 group-hover:text-[#00D1FF] transition-colors shrink-0" />
+                      </button>
+                    ))}
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/30 group-hover:text-[#00D1FF] transition-colors shrink-0" />
-                </button>
-              ))}
-              {articles.slice(0, 2).map((a) => (
-                <button key={a.id} onClick={() => goTo(`/actualites/${a.id}`)} className="w-full flex items-center gap-3 px-4 py-3 hover:bg-synapse-linen transition-colors text-left group">
-                  <FileText className="w-4 h-4 text-[#00D1FF] shrink-0" aria-hidden="true" />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-synapse-deep font-body truncate">{a.title}</p>
-                    <p className="text-xs text-synapse-slate/60 font-body">{a.category}</p>
+                </div>
+              )}
+              {articles.length > 0 && (
+                <div>
+                  <p className="px-4 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-synapse-slate/50 font-body flex items-center gap-1.5">
+                    <FileText className="w-3 h-3" /> Articles
+                  </p>
+                  <div className="divide-y divide-border/40">
+                    {articles.slice(0, 2).map((a) => (
+                      <button key={a.id} onClick={() => goTo(`/actualites/${a.id}`)} className="w-full flex items-center gap-3 px-4 py-3 hover:bg-synapse-linen transition-colors text-left group">
+                        <FileText className="w-4 h-4 text-[#00D1FF] shrink-0" aria-hidden="true" />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium text-synapse-deep font-body truncate">{a.title}</p>
+                          <p className="text-xs text-synapse-slate/60 font-body">{a.category}</p>
+                        </div>
+                        <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/30 group-hover:text-[#00D1FF] transition-colors shrink-0" />
+                      </button>
+                    ))}
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/30 group-hover:text-[#00D1FF] transition-colors shrink-0" />
-                </button>
-              ))}
+                </div>
+              )}
             </div>
           )}
 
