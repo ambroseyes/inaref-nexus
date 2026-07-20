@@ -16,6 +16,10 @@
     "comment": {
       "type": "string"
     },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
     "is_approved": {
       "type": "boolean",
       "default": false
