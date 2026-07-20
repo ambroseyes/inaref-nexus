@@ -55,7 +55,7 @@ export default function Footer() {
 
       {/* Main footer */}
       <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid lg:grid-cols-4 gap-12">
+        <div className="grid lg:grid-cols-5 gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
             <img src={LOGO} alt="INAREF" className="h-12 w-auto object-contain brightness-200 mb-5" onError={(e) => e.target.style.display = 'none'} />
@@ -86,27 +86,33 @@ export default function Footer() {
           </div>
 
           {/* Navigation */}
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="font-heading font-semibold text-white mb-5">Liens utiles</h4>
-            <ul className="space-y-2.5">
-              {[
-                 { label: "L'institution", path: "/a-propos" },
-                 { label: "Centre de formation", path: "/centre-de-formation" },
-                 { label: "Notre équipe", path: "/medecins" },
-                 { label: "Prendre rendez-vous", path: "/rendez-vous" },
-                 { label: "Actualités", path: "/actualites" },
-                 { label: "Ressources patients", path: "/patient-resources" },
-                 { label: "Recherche & Publications", path: "/research" },
-                 { label: "Témoignages", path: "/testimonials" },
-                 { label: "Galerie", path: "/gallery" },
-                 { label: "Carrières", path: "/careers" },
-                 { label: "Centre de connaissances", path: "/centre-de-connaissances" },
-                 { label: "FAQ", path: "/faq" },
-                 { label: "Contact", path: "/contact" },
-               ].map((item) => (
-                <li key={item.path}><Link to={item.path} className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">{item.label}</Link></li>
-              ))}
-            </ul>
+            <div className="grid grid-cols-2 gap-x-8 gap-y-2.5">
+              <ul className="space-y-2.5">
+                {[
+                  { label: "L'institution", path: "/a-propos" },
+                  { label: "Centre de formation", path: "/centre-de-formation" },
+                  { label: "Notre équipe", path: "/medecins" },
+                  { label: "Galerie", path: "/gallery" },
+                  { label: "Carrières", path: "/careers" },
+                ].map((item) => (
+                  <li key={item.path}><Link to={item.path} className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">{item.label}</Link></li>
+                ))}
+              </ul>
+              <ul className="space-y-2.5">
+                {[
+                  { label: "Prendre rendez-vous", path: "/rendez-vous" },
+                  { label: "Ressources patients", path: "/patient-resources" },
+                  { label: "Recherche & Publications", path: "/research" },
+                  { label: "Actualités", path: "/actualites" },
+                  { label: "Plan du site", path: "/sitemap" },
+                  { label: "Contact", path: "/contact" },
+                ].map((item) => (
+                  <li key={item.path}><Link to={item.path} className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">{item.label}</Link></li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Contact */}
@@ -154,7 +160,7 @@ export default function Footer() {
             </p>
           </div>
           <div className="flex items-center gap-4">
-            <Link to="/faq" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">FAQ</Link>
+            <Link to="/sitemap" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">Plan du site</Link>
             <span className="text-white/20">·</span>
             <Link to="/contact" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">Contact</Link>
             <span className="text-white/20">·</span>

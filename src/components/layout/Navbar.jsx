@@ -28,11 +28,9 @@ const mainNav = [
     hasDropdown: true,
     dropdownKey: "resources",
     items: [
-      { label: "Centre de connaissances", path: "/centre-de-connaissances" },
       { label: "Parcours patient", path: "/parcours-patient" },
       { label: "Ressources patients", path: "/patient-resources" },
       { label: "Recherche & Publications", path: "/research" },
-      { label: "Témoignages", path: "/testimonials" },
       { label: "Galerie", path: "/gallery" },
       { label: "FAQ", path: "/faq" },
       { label: "Carrières", path: "/careers" },

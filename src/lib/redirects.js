@@ -120,18 +120,22 @@ export const REDIRECT_MAP = {
   "/index.php/2024/12/13/presentation-des-objectifsrecherches-pour-la-formationseminaires-webinaires-2025": "/actualites",
   "/index.php/2024/10/08/journee-mondiale-de-la-maladie-de-duchenne": "/actualites",
 
-  // Knowledge center
-  "/pathologies": "/centre-de-connaissances",
-  "/avc": "/centre-de-connaissances",
-  "/alzheimer": "/centre-de-connaissances",
-  "/parkinson": "/centre-de-connaissances",
-  "/sla": "/centre-de-connaissances",
-  "/guillain-barre": "/centre-de-connaissances",
-  "/paralysie-cerebrale": "/centre-de-connaissances",
-  "/duchnne": "/centre-de-connaissances",
-  "/informations-patients": "/centre-de-connaissances",
-  "/ressources": "/centre-de-connaissances",
-  "/fiches-maladies": "/centre-de-connaissances",
+  // Knowledge center (fusionné avec le Centre de formation)
+  "/centre-de-connaissances": "/centre-de-formation",
+  "/pathologies": "/centre-de-formation",
+  "/avc": "/centre-de-formation",
+  "/alzheimer": "/centre-de-formation",
+  "/parkinson": "/centre-de-formation",
+  "/sla": "/centre-de-formation",
+  "/guillain-barre": "/centre-de-formation",
+  "/paralysie-cerebrale": "/centre-de-formation",
+  "/duchnne": "/centre-de-formation",
+  "/informations-patients": "/centre-de-formation",
+  "/ressources": "/centre-de-formation",
+  "/fiches-maladies": "/centre-de-formation",
+
+  // Témoignages (page supprimée)
+  "/testimonials": "/",
 
   // Patient journey
   "/parcours-de-soins": "/parcours-patient",

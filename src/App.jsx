@@ -19,7 +19,7 @@ import Doctors from '@/pages/Doctors';
 import Appointment from '@/pages/Appointment';
 import Articles from '@/pages/Articles';
 import ArticleDetail from '@/pages/ArticleDetail';
-import KnowledgeCenter from '@/pages/KnowledgeCenter';
+import Sitemap from '@/pages/Sitemap';
 import Contact from '@/pages/Contact';
 import PatientJourney from '@/pages/PatientJourney';
 import SearchResults from '@/pages/SearchResults';
@@ -29,7 +29,6 @@ import DoctorProfile from '@/pages/DoctorProfile';
 import PatientResources from '@/pages/PatientResources';
 import Research from '@/pages/Research';
 import Gallery from '@/pages/Gallery';
-import Testimonials from '@/pages/Testimonials';
 import Careers from '@/pages/Careers';
 
 // Auth pages
@@ -91,7 +90,6 @@ const AuthenticatedApp = () => {
         <Route path="/rendez-vous" element={<Appointment />} />
         <Route path="/actualites" element={<Articles />} />
         <Route path="/actualites/:id" element={<ArticleDetail />} />
-        <Route path="/centre-de-connaissances" element={<KnowledgeCenter />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/parcours-patient" element={<PatientJourney />} />
@@ -100,8 +98,8 @@ const AuthenticatedApp = () => {
         <Route path="/patient-resources" element={<PatientResources />} />
         <Route path="/research" element={<Research />} />
         <Route path="/gallery" element={<Gallery />} />
-        <Route path="/testimonials" element={<Testimonials />} />
         <Route path="/careers" element={<Careers />} />
+        <Route path="/sitemap" element={<Sitemap />} />
       </Route>
 
       {/* Admin login — public */}
