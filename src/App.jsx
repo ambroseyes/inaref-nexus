@@ -13,7 +13,6 @@ import ProtectedRoute from '@/components/ProtectedRoute';
 import SiteLayout from '@/components/layout/SiteLayout';
 import Home from '@/pages/Home';
 import About from '@/pages/About';
-import MedicalCenter from '@/pages/MedicalCenter';
 import Services from '@/pages/Services';
 import ServiceDetail from '@/pages/ServiceDetail';
 import Doctors from '@/pages/Doctors';
@@ -80,7 +79,6 @@ const AuthenticatedApp = () => {
       <Route element={<SiteLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/a-propos" element={<About />} />
-        <Route path="/centre-medical" element={<MedicalCenter />} />
         <Route path="/services" element={<Services />} />
         <Route path="/services/:id" element={<ServiceDetail />} />
         <Route path="/medecins" element={<Doctors />} />

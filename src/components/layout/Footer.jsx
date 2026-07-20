@@ -90,7 +90,7 @@ export default function Footer() {
             <h4 className="font-heading font-semibold text-white mb-5">Liens utiles</h4>
             <ul className="space-y-2.5">
               {[
-                { label: "À propos d'INAREF", path: "/a-propos" },
+                { label: "L'institution", path: "/a-propos" },
                 { label: "Notre équipe", path: "/medecins" },
                 { label: "Prendre rendez-vous", path: "/rendez-vous" },
                 { label: "Actualités", path: "/actualites" },

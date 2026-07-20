@@ -22,14 +22,15 @@ export const REDIRECT_MAP = {
   "/institution": "/a-propos",
   "/inaref": "/a-propos",
 
-  // Medical Center (centre.inaref.com root → centre médical)
-  "/centre-medical-inaref": "/centre-medical",
-  "/centre": "/centre-medical",
-  "/clinique": "/centre-medical",
-  "/notre-centre": "/centre-medical",
-  "/infrastructures": "/centre-medical",
-  "/nos-infrastructures": "/centre-medical",
-  "/plateau-technique": "/centre-medical",
+  // Medical Center → fusionné dans L'Institution (/a-propos)
+  "/centre-medical": "/a-propos",
+  "/centre-medical-inaref": "/a-propos",
+  "/centre": "/a-propos",
+  "/clinique": "/a-propos",
+  "/notre-centre": "/a-propos",
+  "/infrastructures": "/a-propos",
+  "/nos-infrastructures": "/a-propos",
+  "/plateau-technique": "/a-propos",
 
   // Services (generic)
   "/nos-services": "/services",

@@ -18,15 +18,7 @@ const servicesMenu = [
 
 const mainNav = [
   { label: "Accueil", path: "/" },
-  {
-    label: "L'Institution",
-    hasDropdown: true,
-    dropdownKey: "institution",
-    items: [
-      { label: "À propos", path: "/a-propos" },
-      { label: "Centre médical", path: "/centre-medical" },
-    ],
-  },
+  { label: "L'Institution", path: "/a-propos" },
   { label: "Services", path: "/services", hasDropdown: true, dropdownKey: "services", items: servicesMenu },
   { label: "Médecins", path: "/medecins" },
   { label: "Actualités", path: "/actualites" },
