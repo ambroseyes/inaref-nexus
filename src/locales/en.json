@@ -40,6 +40,11 @@
       "gallery": "Gallery",
       "faq": "FAQ",
       "careers": "Careers"
+    },
+    "trainingMenu": {
+      "catalog": "Training catalog",
+      "knowledge": "Knowledge & pathologies",
+      "register": "Register for a training"
     }
   },
   "footer": {

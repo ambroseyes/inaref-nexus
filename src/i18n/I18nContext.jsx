@@ -12,8 +12,13 @@ function detectLocale() {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored && SUPPORTED.includes(stored)) return stored;
   } catch {}
-  const nav = (navigator.language || "fr").toLowerCase();
-  return nav.startsWith("en") ? "en" : "fr";
+  const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "fr"]);
+  for (const lang of langs) {
+    const l = (lang || "").toLowerCase();
+    if (l.startsWith("en")) return "en";
+    if (l.startsWith("fr")) return "fr";
+  }
+  return "fr";
 }
 
 const I18nContext = createContext(null);

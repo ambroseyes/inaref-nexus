@@ -26,7 +26,14 @@ export default function Navbar() {
     { label: t("nav.institution"), path: "/a-propos" },
     { label: t("nav.services"), path: "/services", hasDropdown: true, dropdownKey: "services", items: servicesMenu },
     { label: t("nav.doctors"), path: "/medecins" },
-    { label: t("nav.training"), path: "/centre-de-formation" },
+    {
+      label: t("nav.training"), path: "/centre-de-formation", hasDropdown: true, dropdownKey: "training",
+      items: [
+        { label: t("nav.trainingMenu.catalog"), path: "/centre-de-formation#formations" },
+        { label: t("nav.trainingMenu.knowledge"), path: "/centre-de-formation#connaissances" },
+        { label: t("nav.trainingMenu.register"), path: "/rendez-vous" },
+      ],
+    },
     { label: t("nav.news"), path: "/actualites" },
     {
       label: t("nav.resources"), hasDropdown: true, dropdownKey: "resources",
@@ -145,7 +152,7 @@ export default function Navbar() {
 
             {/* CTA + mobile toggle */}
             <div className="flex items-center gap-3">
-              <LanguageSwitcher className="hidden sm:inline-flex" />
+              <LanguageSwitcher className="inline-flex" />
               <button onClick={() => setSearchOpen(true)} aria-label={t("nav.search")} className="hidden lg:flex w-9 h-9 items-center justify-center rounded-xl text-synapse-slate hover:text-synapse-deep hover:bg-synapse-linen transition-colors">
                 <Search className="w-4 h-4" />
               </button>

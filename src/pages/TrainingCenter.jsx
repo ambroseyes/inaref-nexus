@@ -51,13 +51,11 @@ export default function TrainingCenter() {
           </div>
           <p className="text-white/70 text-lg mt-5 font-body max-w-2xl">{t("training.desc")}</p>
           <div className="flex flex-wrap gap-3 mt-7">
-            <a href="#connaissances" className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 border border-white/20 text-white rounded-full text-sm font-body font-medium hover:bg-white/20 transition-colors"><BookOpen className="w-4 h-4" /> {t("training.knowledgeBtn")}</a>
             <a href="#formations" className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#00D1FF] text-synapse-deep rounded-full text-sm font-body font-semibold hover:bg-[#00D1FF]/90 transition-colors"><GraduationCap className="w-4 h-4" /> {t("training.formationsBtn")}</a>
+            <a href="#connaissances" className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 border border-white/20 text-white rounded-full text-sm font-body font-medium hover:bg-white/20 transition-colors"><BookOpen className="w-4 h-4" /> {t("training.knowledgeBtn")}</a>
           </div>
         </div>
       </PageBanner>
-
-      <KnowledgeTopics />
 
       <section id="formations" className="py-16 lg:py-20 bg-synapse-linen scroll-mt-24">
         <div className="max-w-7xl mx-auto px-6">
@@ -80,6 +78,8 @@ export default function TrainingCenter() {
           )}
         </div>
       </section>
+
+      <KnowledgeTopics />
 
       <section className="py-16 bg-synapse-deep text-white">
         <div className="max-w-3xl mx-auto px-6 text-center">
