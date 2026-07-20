@@ -196,5 +196,664 @@
       "button": "Demander un rendez-vous",
       "tags": ["Prise en charge neurologique", "Rééducation fonctionnelle", "Équipe pluridisciplinaire", "Suivi personnalisé"]
     }
+  },
+  "ui": {
+    "all": "Tous",
+    "home": "Accueil",
+    "callCenter": "Appeler le centre",
+    "callNow": "Appeler maintenant",
+    "sending": "Envoi en cours...",
+    "readMore": "Lire l'article",
+    "viewProfile": "Voir le profil",
+    "rdv": "RDV",
+    "requiredTitle": "Champs requis"
+  },
+  "services": {
+    "seo": {
+      "title": "Nos services médicaux — Neurologie & Rééducation",
+      "description": "Découvrez tous les services médicaux de l'INAREF : neurologie adulte et pédiatrique, rééducation fonctionnelle, kinésithérapie, orthophonie, ergothérapie et services médico-techniques à Yaoundé."
+    },
+    "breadcrumb": "Services",
+    "eyebrow": "Nos spécialités",
+    "title": "Nos services médicaux",
+    "desc": "Une offre complète de soins neurologiques, de rééducation fonctionnelle et de services médico-techniques pour adultes, enfants et personnes âgées.",
+    "searchPlaceholder": "Rechercher un service...",
+    "empty": "Aucun service trouvé.",
+    "emptySoon": "Les services seront disponibles prochainement.",
+    "learnMore": "En savoir plus",
+    "ctaTitle": "Vous avez besoin d'un avis spécialisé ?",
+    "ctaDesc": "Prenez rendez-vous avec l'un de nos spécialistes. Notre équipe vous accompagne dès la première consultation.",
+    "book": "Prendre rendez-vous"
+  },
+  "doctors": {
+    "seo": {
+      "title": "Médecins & Thérapeutes",
+      "description": "Rencontrez l'équipe pluridisciplinaire de l'INAREF : neurologues, médecins rééducateurs, kinésithérapeutes, ergothérapeutes et orthophonistes à Yaoundé."
+    },
+    "breadcrumb": "Médecins & Thérapeutes",
+    "eyebrow": "Notre équipe",
+    "title": "Nos médecins & thérapeutes",
+    "desc": "Une équipe pluridisciplinaire de spécialistes dédiés à votre santé.",
+    "searchPlaceholder": "Rechercher un médecin ou spécialité...",
+    "empty": "Aucun médecin trouvé.",
+    "emptySoon": "L'équipe médicale sera bientôt présentée."
+  },
+  "appointment": {
+    "eyebrow": "Rendez-vous",
+    "title": "Prendre rendez-vous",
+    "desc": "Remplissez le formulaire ci-dessous pour demander un rendez-vous avec nos spécialistes.",
+    "requiredDesc": "Veuillez remplir votre nom, téléphone et le service souhaité.",
+    "errorTitle": "Erreur",
+    "errorDesc": "Une erreur est survenue. Veuillez réessayer.",
+    "sentTitle": "Demande envoyée",
+    "sentDesc": "Votre demande de rendez-vous a été enregistrée. Notre équipe vous contactera dans les plus brefs délais pour confirmer votre rendez-vous.",
+    "callConfirm": "Appeler pour confirmation rapide",
+    "civility": "Civilité",
+    "selectPlaceholder": "Sélectionner",
+    "fullName": "Nom complet *",
+    "fullNamePlaceholder": "Votre nom et prénom",
+    "email": "Email",
+    "phone": "Téléphone *",
+    "phonePlaceholder": "+237 6XX XXX XXX",
+    "service": "Service souhaité *",
+    "servicePlaceholder": "Choisir un service",
+    "therapist": "Praticien souhaité",
+    "therapistOptional": "(optionnel)",
+    "noTherapist": "Aucun praticien confirmé pour ce service — notre équipe vous orientera lors de la confirmation.",
+    "noPref": "Aucune préférence",
+    "date": "Date souhaitée",
+    "timeSlot": "Créneau souhaité",
+    "timeSlotPlaceholder": "Choisir un créneau",
+    "notes": "Notes complémentaires",
+    "notesPlaceholder": "Décrivez brièvement votre situation...",
+    "submit": "Envoyer la demande de rendez-vous",
+    "infoTitle": "Informations pratiques",
+    "infoPhone": "Téléphone",
+    "infoHours": "Horaires",
+    "infoHours1": "Lun-Ven : 8h-17h",
+    "infoHours2": "Sam : 8h-13h",
+    "infoAddress": "Adresse",
+    "infoAddressVal": "Odza, Yaoundé, Cameroun",
+    "emergencyTitle": "Urgences",
+    "emergencyDesc": "En cas d'urgence, contactez-nous directement par téléphone.",
+    "emergencyCall": "Appeler maintenant"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Nous contacter",
+    "desc": "Nous sommes à votre écoute. N'hésitez pas à nous contacter pour toute question.",
+    "requiredDesc": "Veuillez indiquer votre nom et votre message.",
+    "sentTitle": "Message envoyé",
+    "sentDesc": "Nous avons bien reçu votre message et vous répondrons dans les plus brefs délais.",
+    "formTitle": "Envoyez-nous un message",
+    "name": "Nom *",
+    "namePlaceholder": "Votre nom",
+    "email": "Email",
+    "phone": "Téléphone",
+    "subject": "Sujet",
+    "subjectPlaceholder": "Objet de votre message",
+    "message": "Message *",
+    "messagePlaceholder": "Décrivez votre demande...",
+    "submit": "Envoyer le message",
+    "infoAddress": "Adresse",
+    "infoAddressLines": ["Odza, Yaoundé", "Cameroun"],
+    "infoPhone": "Téléphone",
+    "infoEmail": "Email",
+    "infoHours": "Horaires",
+    "infoHours1": "Lun-Ven : 8h00 - 17h00",
+    "infoHours2": "Samedi : 8h00 - 13h00"
+  },
+  "faq": {
+    "seo": {
+      "title": "FAQ — Questions fréquentes",
+      "description": "Retrouvez les réponses aux questions fréquentes sur les services, rendez-vous, pathologies (AVC, Parkinson, Alzheimer, SLA) et le parcours patient à l'INAREF Yaoundé."
+    },
+    "breadcrumb": "FAQ",
+    "support": "Support",
+    "title": "Questions fréquentes",
+    "desc": "Retrouvez les réponses aux questions les plus posées par nos patients.",
+    "all": "Tous",
+    "notFoundTitle": "Vous n'avez pas trouvé votre réponse ?",
+    "notFoundDesc": "Notre équipe est disponible pour répondre à toutes vos questions.",
+    "callNow": "Appeler maintenant",
+    "sendMsg": "Envoyer un message",
+    "linkServicesTitle": "Nos services",
+    "linkServicesDesc": "Voir tous les soins proposés",
+    "linkTeamTitle": "Notre équipe",
+    "linkTeamDesc": "Médecins & thérapeutes",
+    "linkRdvTitle": "Prendre RDV",
+    "linkRdvDesc": "Formulaire en ligne",
+    "categoryLabels": {
+      "Général": "Général",
+      "Rendez-vous": "Rendez-vous",
+      "Services": "Services",
+      "Rééducation": "Rééducation",
+      "Neurologie": "Neurologie",
+      "Paiement": "Paiement",
+      "Parcours patient": "Parcours patient"
+    },
+    "static": [
+      { "id": "s1", "question": "Comment prendre rendez-vous à l'INAREF ?", "answer": "Vous pouvez prendre rendez-vous en ligne via notre formulaire de rendez-vous, par téléphone au (+237) 657 751 413 ou par email à admissions@inaref.com. Notre équipe vous confirmera votre rendez-vous dans les plus brefs délais.", "category": "Rendez-vous" },
+      { "id": "s2", "question": "Quels types de pathologies prenez-vous en charge ?", "answer": "Nous prenons en charge les pathologies neurologiques (AVC, Alzheimer, Parkinson, SLA, Guillain-Barré, traumatismes crâniens), les maladies pédiatriques, les pathologies du vieillissement, les affections ostéoarticulaires et rhumatologiques.", "category": "Services" },
+      { "id": "s3", "question": "Quelles sont vos heures d'ouverture ?", "answer": "Le centre est ouvert du lundi au vendredi de 8h00 à 17h00 et le samedi de 8h00 à 13h00. En cas d'urgence, vous pouvez nous joindre au (+237) 657 751 413.", "category": "Général" },
+      { "id": "s4", "question": "Comment fonctionne le parcours de soins à l'INAREF ?", "answer": "Les patients sont d'abord consultés par nos médecins et thérapeutes séniors qui évaluent la situation pathologique et définissent le protocole de soins. Ils sont ensuite orientés vers les unités spécialisées où thérapeutes et médecins travaillent en collaboration multidisciplinaire.", "category": "Parcours patient" },
+      { "id": "s5", "question": "Proposez-vous des soins pour les enfants ?", "answer": "Oui, nous disposons d'un département complet de neurologie pédiatrique et de rééducation pédiatrique incluant la kinésithérapie pédiatrique, la psychomotricité, l'orthophonie et une unité d'EEG.", "category": "Services" },
+      { "id": "s6", "question": "Quels sont les modes de paiement acceptés ?", "answer": "Nous acceptons le règlement en espèces, par mobile money (MTN MoMo, Orange Money) et par virement bancaire. Pour les assurances, veuillez nous contacter directement pour vérifier votre couverture.", "category": "Paiement" },
+      { "id": "s7", "question": "Où est situé le centre INAREF ?", "answer": "Le centre INAREF est situé à Odza, Yaoundé, Cameroun. Vous pouvez nous contacter pour des indications détaillées ou consulter notre page Contact pour voir la carte.", "category": "Général" },
+      { "id": "s8", "question": "Est-ce que les séances de rééducation sont remboursées ?", "answer": "La prise en charge dépend de votre assurance maladie. Nous vous conseillons de contacter votre assureur avant votre première consultation pour connaître les modalités de remboursement.", "category": "Paiement" },
+      { "id": "n1", "question": "Qu'est-ce qu'un AVC et comment est-il pris en charge ?", "answer": "Un accident vasculaire cérébral (AVC) survient lorsque l'apport sanguin au cerveau est brutalement interrompu (AVC ischémique) ou qu'un vaisseau éclate (AVC hémorragique). La prise en charge rapide est essentielle : chaque minute compte pour limiter les séquelles. La rééducation post-AVC (kinésithérapie, orthophonie, ergothérapie) vise à récupérer les fonctions motrices, cognitives et langagières affectées. [À valider par l'équipe médicale INAREF]", "category": "Neurologie" },
+      { "id": "n2", "question": "La maladie d'Alzheimer est-elle traitable ?", "answer": "La maladie d'Alzheimer est une démence dégénérative progressive pour laquelle il n'existe pas à ce jour de traitement curatif. Les approches thérapeutiques actuelles visent à ralentir la progression, maintenir les fonctions cognitives le plus longtemps possible et améliorer la qualité de vie. La stimulation cognitive, l'accompagnement des aidants et la rééducation fonctionnelle jouent un rôle important. [À valider par l'équipe médicale INAREF]", "category": "Neurologie" },
+      { "id": "n3", "question": "Quelles sont les options de rééducation pour la maladie de Parkinson ?", "answer": "La rééducation de la maladie de Parkinson inclut la kinésithérapie pour améliorer la posture, l'équilibre et la marche, l'orthophonie pour les troubles de la parole et de la déglutition, et l'ergothérapie pour le maintien de l'autonomie quotidienne. Des techniques comme la physiothérapie par amplitude de mouvement (LSVT BIG) et la thérapie vocale intensive (LSVT LOUD) montrent des résultats probants. [À valider par l'équipe médicale INAREF]", "category": "Neurologie" },
+      { "id": "n4", "question": "Qu'est-ce que la SLA (Sclérose Latérale Amyotrophique) ?", "answer": "La sclérose latérale amyotrophique (SLA) est une maladie neurodégénérative grave touchant les neurones moteurs, entraînant une faiblesse musculaire progressive. La prise en charge est pluridisciplinaire et symptomatique : kinésithérapie respiratoire et motrice, orthophonie, suivi nutritionnel et aide aux communications augmentatives. L'accompagnement psychologique de la personne et de sa famille est également fondamental. [À valider par l'équipe médicale INAREF]", "category": "Neurologie" },
+      { "id": "n5", "question": "Qu'est-ce que le syndrome de Guillain-Barré ?", "answer": "Le syndrome de Guillain-Barré est une neuropathie périphérique aiguë auto-immune dans laquelle le système immunitaire attaque les nerfs, provoquant une paralysie ascendante pouvant affecter la respiration. La récupération est souvent possible grâce à une prise en charge rapide (immunothérapie en phase aiguë) suivie d'une rééducation intensive pour restaurer la force musculaire et les fonctions fonctionnelles. [À valider par l'équipe médicale INAREF]", "category": "Neurologie" },
+      { "id": "n6", "question": "Quelle rééducation après un traumatisme crânien ?", "answer": "Après un traumatisme crânien, la rééducation vise à restaurer les fonctions cognitives, motrices et comportementales altérées. Elle intègre neuropsychologie, kinésithérapie, orthophonie et ergothérapie, selon les séquelles spécifiques. Le pronostic dépend de la sévérité du traumatisme, de la précocité de la prise en charge et de la plasticité cérébrale individuelle. [À valider par l'équipe médicale INAREF]", "category": "Neurologie" },
+      { "id": "r1", "question": "Quelle est la différence entre kinésithérapie et ergothérapie ?", "answer": "La kinésithérapie s'intéresse principalement à la récupération motrice, à la force musculaire, à la marche et à la mobilité articulaire. L'ergothérapie quant à elle vise à restaurer les capacités à effectuer les activités de la vie quotidienne (s'habiller, cuisiner, écrire) et à adapter l'environnement de vie du patient. Ces deux disciplines sont souvent complémentaires dans un programme de rééducation.", "category": "Rééducation" },
+      { "id": "r2", "question": "Combien de séances de rééducation sont généralement nécessaires ?", "answer": "Le nombre de séances varie considérablement selon la pathologie, la sévérité des séquelles et la réponse individuelle au traitement. Un protocole initial est défini lors de l'évaluation par l'équipe soignante et ajusté régulièrement en fonction de la progression du patient.", "category": "Rééducation" }
+    ]
+  },
+  "articles": {
+    "eyebrow": "Blog & Actualités",
+    "title": "Actualités & Articles",
+    "desc": "Suivez les dernières nouvelles, événements et publications scientifiques d'INAREF.",
+    "searchPlaceholder": "Rechercher un article...",
+    "empty": "Aucun article trouvé.",
+    "readMore": "Lire l'article"
+  },
+  "serviceDetail": {
+    "notFound": "Service non trouvé.",
+    "book": "Prendre rendez-vous",
+    "call": "Appeler",
+    "conditionsTitle": "Pathologies prises en charge",
+    "sidebarBookTitle": "Prendre rendez-vous",
+    "sidebarBookDesc": "Consultez l'un de nos spécialistes pour une prise en charge personnalisée.",
+    "requestRdv": "Demander un RDV",
+    "contactTitle": "Contact",
+    "relatedTitle": "Services connexes",
+    "backToServices": "Retour aux services",
+    "faqTitle": "Questions fréquentes",
+    "faqSoon": "Les questions fréquentes seront bientôt disponibles.",
+    "seeAllFaq": "Voir toutes les questions fréquentes",
+    "seoDefault": "Service médical",
+    "seoDescFallback": "Découvrez notre service {title} au sein du département {dept} de l'INAREF, Yaoundé.",
+    "breadcrumb": "Services"
+  },
+  "doctorProfile": {
+    "notFound": "Médecin introuvable.",
+    "backToTeam": "Retour à l'équipe",
+    "book": "Prendre rendez-vous",
+    "call": "Appeler",
+    "presentation": "Présentation",
+    "qualifications": "Formations & Titres",
+    "field": "Domaine d'activité",
+    "specialty": "Spécialité",
+    "department": "Département",
+    "unit": "Unité",
+    "sidebarBookTitle": "Prendre rendez-vous",
+    "sidebarBookDesc": "Consultez {title} pour une prise en charge personnalisée.",
+    "sidebarBookDefault": "ce praticien",
+    "requestRdv": "Demander un RDV",
+    "contactTitle": "Contact INAREF",
+    "linkedServices": "Services associés",
+    "allServices": "Tous nos services",
+    "requestConsult": "Demander une consultation",
+    "colleaguesTitle": "Autres spécialistes du même département",
+    "seoDefault": "Médecin",
+    "seoDesc": "{name}, spécialiste en {specialty} à l'INAREF, Yaoundé.",
+    "breadcrumb": "Médecins & Thérapeutes"
+  },
+  "articleDetail": {
+    "notFound": "Article non trouvé.",
+    "tags": "Tags :",
+    "backToNews": "Retour aux actualités",
+    "relatedTitle": "Articles similaires",
+    "breadcrumb": "Actualités"
+  },
+  "patientJourney": {
+    "eyebrow": "Information patients",
+    "title": "Votre parcours de soins",
+    "desc": "De la première prise de contact à la réadaptation complète, nous vous accompagnons à chaque étape avec une approche personnalisée et pluridisciplinaire.",
+    "breadcrumb": "Parcours patient",
+    "stepLabel": "Étape",
+    "steps": [
+      { "title": "Prise de contact", "desc": "Contactez-nous par téléphone, email ou via notre formulaire en ligne. Notre équipe d'accueil vous orientera vers le service adapté à votre situation.", "detail": "Notre secrétariat médical est disponible du lundi au vendredi de 8h à 17h et le samedi de 8h à 13h." },
+      { "title": "Consultation initiale", "desc": "Vous êtes reçu par un médecin ou thérapeute sénior qui évalue votre situation pathologique, vos besoins thérapeutiques et définit le protocole de soins personnalisé.", "detail": "Apportez vos bilans médicaux antérieurs, ordonnances, résultats d'imagerie et tout document médical utile." },
+      { "title": "Diagnostic & Protocole", "desc": "Notre équipe pluridisciplinaire — neurologues, médecins rééducateurs, thérapeutes — se concerte pour établir un plan de traitement global et cohérent.", "detail": "Cette approche multidisciplinaire est la clé de notre efficacité thérapeutique." },
+      { "title": "Rééducation & Soins", "desc": "Les thérapeutes appliquent et supervisent les protocoles dans nos unités spécialisées. Kinésithérapie, ergothérapie, orthophonie, psychomotricité selon votre besoin.", "detail": "Les technologies avancées et les techniques validées mondialement sont intégrées aux soins." },
+      { "title": "Réadaptation & Autonomie", "desc": "L'objectif est d'accompagner chaque patient vers une autonomie la plus complète possible, avec une réinsertion socio-professionnelle adaptée.", "detail": "Un suivi régulier et des ajustements de protocole sont effectués tout au long du parcours." },
+      { "title": "Suivi à long terme", "desc": "Des consultations de suivi permettent d'évaluer les progrès, d'ajuster le traitement et de prévenir les rechutes. L'accompagnement des familles est inclus.", "detail": "Nous travaillons en réseau avec d'autres spécialistes pour garantir la continuité des soins." }
+    ],
+    "whatToBringTitle": "Que faut-il apporter ?",
+    "whatToBring": ["Pièce d'identité (CNI, passeport)", "Ordonnances médicales en cours", "Résultats d'analyses biologiques récents", "Imagerie médicale (IRM, scanner, radiographies)", "Carnet de santé ou dossier médical", "Attestation d'assurance maladie le cas échéant", "Contacts de vos médecins traitants"],
+    "readyTitle": "Prêt à commencer ?",
+    "bookTitle": "Prendre rendez-vous",
+    "bookDesc": "Réservez votre première consultation en ligne. Notre équipe vous contactera pour confirmer.",
+    "bookCta": "Demander un rendez-vous",
+    "emergencyTitle": "Urgences & Questions",
+    "emergencyDesc": "En cas d'urgence ou pour toute question, contactez directement notre équipe."
+  },
+  "search": {
+    "seoTitleDefault": "Recherche",
+    "seoQuery": "Recherche : {query}",
+    "seoDesc": "Recherchez parmi les services médicaux, praticiens et articles publiés par l'INAREF.",
+    "breadcrumb": "Recherche",
+    "title": "Recherche intelligente",
+    "placeholder": "Service, médecin, pathologie, article...",
+    "searchButton": "Rechercher",
+    "categories": { "Tous": "Tous", "Services": "Services", "Médecins": "Médecins", "Articles": "Articles" },
+    "enterKeyword": "Entrez un mot-clé pour commencer votre recherche",
+    "resultsCount": "{total} résultat(s) pour",
+    "conditionsHeading": "Pathologies & Traitements",
+    "servicesHeading": "Services médicaux",
+    "doctorsHeading": "Médecins & Thérapeutes",
+    "articlesHeading": "Articles",
+    "noResults": "Aucun résultat trouvé pour \"{query}\"",
+    "noResultsHint": "Essayez d'autres mots-clés ou consultez nos rubriques.",
+    "allServices": "Tous les services",
+    "ourTeam": "Notre équipe",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "staticConditions": [
+      { "title": "AVC - Accident Vasculaire Cérébral", "type": "Pathologie" },
+      { "title": "Maladie d'Alzheimer", "type": "Pathologie" },
+      { "title": "Maladie de Parkinson", "type": "Pathologie" },
+      { "title": "Sclérose Latérale Amyotrophique (SLA)", "type": "Pathologie" },
+      { "title": "Syndrome de Guillain-Barré", "type": "Pathologie" },
+      { "title": "Traumatismes crâniens", "type": "Pathologie" },
+      { "title": "Kinésithérapie neurologique", "type": "Thérapie" },
+      { "title": "Ergothérapie", "type": "Thérapie" },
+      { "title": "Orthophonie", "type": "Thérapie" },
+      { "title": "Neuromodulation", "type": "Technique" },
+      { "title": "Neurophysiologie", "type": "Technique" },
+      { "title": "Psychomotricité", "type": "Thérapie" }
+    ]
+  },
+  "about": {
+    "seo": {
+      "title": "L'Institution — À propos & Centre médical",
+      "description": "L'INAREF, Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle à Yaoundé : notre mission, notre vision, notre centre médical spécialisé et nos infrastructures."
+    },
+    "breadcrumb": "L'institution",
+    "hero": {
+      "eyebrow": "Yaoundé, Cameroun",
+      "title": "L'Institution INAREF",
+      "desc": "Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle — un centre d'excellence dédié à la prise en charge des pathologies neurologiques et du handicap, à Odza, Yaoundé.",
+      "cta1": "Prendre rendez-vous",
+      "cta2": "Voir les services"
+    },
+    "preamble": {
+      "eyebrow": "Préambule",
+      "title": "Un défi de santé publique majeur en Afrique subsaharienne",
+      "p1": "L'institut de neurosciences appliquées et de rééducation fonctionnelle propose une approche originale en regroupant sur un même site un centre de prise en charge spécialisé dans la prévention et la prise en charge du handicap et un institut de formation aux sciences de la rééducation fonctionnelle, aux neurosciences rééducatives et aux sciences du vieillissement.",
+      "p2": "L'évolution des sociétés au Cameroun et en Afrique subsaharienne est marquée par la recrudescence de pathologies neurologiques, de troubles liés au vieillissement et d'autres pathologies handicapantes qui impactent profondément le quotidien de nos sociétés.",
+      "p3": "C'est pour répondre à ce besoin pressant que l'INAREF a été fondé : apporter une réponse clinique spécialisée, moderne et humaine aux patients et à leurs familles."
+    },
+    "medical": {
+      "eyebrow": "Notre centre médical",
+      "title": "Une prise en charge spécialisée et pluridisciplinaire",
+      "p1": "Notre centre est spécialisé dans la prise en charge des pathologies infantiles, adultes et des personnes âgées nécessitant des soins spécialisés, de rééducation, de réadaptation et de réinsertion socio-professionnelle. Notre expertise est particulièrement orientée vers la prise en charge des maladies neurologiques et de leurs conséquences handicapantes telles que les AVC, la maladie d'Alzheimer, la maladie de Parkinson, la sclérose latérale amyotrophique (SLA), le syndrome de Guillain-Barré, les traumatismes crâniens ou vertébro-médullaires.",
+      "p2": "Nos autres axes de travail concernent le handicap lié aux pathologies du vieillissement, ostéoarticulaires et rhumatologiques, ainsi que les problématiques liées à l'alimentation, à l'hygiène de vie et aux activités physiques adaptées.",
+      "bullets": ["Prise en charge neurologique adulte et pédiatrique", "Rééducation fonctionnelle pluridisciplinaire", "Réadaptation et réinsertion socio-professionnelle", "Services médico-techniques spécialisés"]
+    },
+    "method": {
+      "eyebrow": "Méthodologie",
+      "title": "Notre approche de soins",
+      "desc": "Notre particularité est de regrouper sur un même site neurologues, médecins rééducateurs et autres médecins spécialistes, travaillant en étroite collaboration avec des thérapeutes paramédicaux. L'approche est essentiellement multidisciplinaire.",
+      "values": [
+        { "title": "Approche pluridisciplinaire", "desc": "Neurologues, médecins rééducateurs et thérapeutes paramédicaux travaillent en étroite collaboration pour une prise en charge globale." },
+        { "title": "Excellence clinique", "desc": "Nous intégrons les techniques et technologies avancées qui ont fait leurs preuves à l'échelle mondiale dans la prise en charge de nos patients." },
+        { "title": "Éducation & Formation", "desc": "L'INAREF s'engage dans la formation continue des professionnels de santé et dans la sensibilisation du grand public aux maladies neurologiques." },
+        { "title": "Innovation & Recherche", "desc": "Nous suivons les avancées de la recherche en neurosciences pour intégrer les meilleures pratiques dans nos protocoles de soins." }
+      ]
+    },
+    "infra": {
+      "eyebrow": "Infrastructure",
+      "title": "Services médico-techniques",
+      "facilities": [
+        { "title": "Laboratoire d'Analyse Médicale", "desc": "Analyses biologiques spécialisées pour le diagnostic et le suivi des pathologies neurologiques et musculaires." },
+        { "title": "Imagerie Médicale", "desc": "Équipements d'imagerie pour le diagnostic précis des pathologies cérébrales, médullaires et ostéoarticulaires." },
+        { "title": "Neurophysiologie & EEG", "desc": "Unité d'électroencéphalographie pour l'exploration fonctionnelle du système nerveux et le diagnostic des épilepsies." },
+        { "title": "Salles de Rééducation", "desc": "Espaces équipés et adaptés pour la kinésithérapie, l'ergothérapie, la psychomotricité et la mécanothérapie." }
+      ]
+    },
+    "mission": {
+      "eyebrow": "Notre mission",
+      "title": "Transformer des vies par la rééducation",
+      "p1": "L'INAREF a pour mission d'offrir à chaque patient une prise en charge spécialisée de qualité, en combinant l'expertise médicale, les techniques de rééducation les plus avancées et une approche humaine centrée sur l'autonomie du patient.",
+      "p2": "Nous voulons être le centre de référence en Afrique Centrale pour la prise en charge des maladies neurologiques et le handicap fonctionnel, contribuant ainsi à améliorer la qualité de vie de milliers de patients."
+    },
+    "vision": {
+      "eyebrow": "Notre vision",
+      "title": "Le premier centre neurologique de référence d'Afrique Centrale",
+      "p1": "Notre vision est de devenir l'institution de référence en neurosciences appliquées et rééducation fonctionnelle en Afrique subsaharienne, reconnue pour la qualité de ses soins, l'excellence de sa recherche et l'impact social de son action.",
+      "cta": "Prendre rendez-vous"
+    }
+  },
+  "training": {
+    "seo": { "title": "Centre de Connaissances & Formation — INAREF", "description": "Ressources médicales sur les pathologies neurologiques et thérapies de rééducation, et catalogue des cursus, séminaires et webinaires de l'INAREF." },
+    "breadcrumb": "Connaissances & Formation",
+    "title": "Centre de Connaissances & Formation",
+    "desc": "Informations médicales fiables sur les pathologies neurologiques et thérapies de rééducation, et catalogue de nos cursus, séminaires et webinaires pour professionnels de santé.",
+    "knowledgeBtn": "Connaissances",
+    "formationsBtn": "Formations",
+    "formationsTitle": "Cursus & Formations",
+    "searchPlaceholder": "Rechercher une formation...",
+    "allCats": "Toutes catégories",
+    "allFormats": "Tous formats",
+    "empty": "Aucune formation ne correspond à votre recherche.",
+    "ctaTitle": "Une question sur une formation ou une pathologie ?",
+    "ctaDesc": "Contactez notre équipe pour échanger sur nos cursus ou obtenir des informations médicales personnalisées.",
+    "contactBtn": "Contacter l'équipe",
+    "bookBtn": "Prendre rendez-vous"
+  },
+  "patientResources": {
+    "seo": { "title": "Ressources patients — Guides & formulaires | INAREF", "description": "Documents à télécharger, formulaire d'admission et guides de préparation pour votre prise en charge à l'INAREF." },
+    "breadcrumb": "Ressources patients",
+    "title": "Ressources patients",
+    "desc": "Documents, formulaires et guides pour préparer sereinement votre prise en charge à l'INAREF.",
+    "guidesEyebrow": "Guides de préparation",
+    "guidesTitle": "Préparez votre rendez-vous",
+    "guides": [
+      { "title": "Avant votre consultation", "desc": "Apportez vos documents médicaux, ordonnances, résultats d'examens et la liste de vos traitements en cours.", "items": ["Carte d'identité / carnet de santé", "Ordonnances et comptes-rendus antérieurs", "Imagerie médicale (IRM, scanner, EEG)", "Liste des médicaments en cours"] },
+      { "title": "Le jour du rendez-vous", "desc": "Présentez-vous 15 minutes en avance à l'accueil pour finaliser votre dossier d'admission.", "items": ["Arrivée 15 min avant l'heure prévue", "Présentation à l'accueil — Odza, Yaoundé", "Prévoir une personne accompagnante si besoin", "Tenue confortable pour la rééducation"] },
+      { "title": "Préparation à la rééducation", "desc": "Préparez votre parcours de soins avec nos recommandations pratiques pour optimiser vos séances.", "items": ["Vêtements amples et chaussures plates", "Gourde d'eau et collation légère", "Carnet de suivi des progrès", "Coordonnées de votre médecin traitant"] }
+    ],
+    "formEyebrow": "Formulaire d'admission",
+    "formTitle": "Demande d'admission patient",
+    "formDesc": "Complétez ce formulaire pour amorcer votre prise en charge. Notre équipe vous recontactera.",
+    "nameLabel": "Nom complet *",
+    "phoneLabel": "Téléphone *",
+    "emailLabel": "Email",
+    "reasonLabel": "Motif de la demande",
+    "reasonPlaceholder": "Décrivez brièvement votre situation ou le service souhaité...",
+    "submit": "Envoyer ma demande",
+    "saving": "Envoi...",
+    "requiredMsg": "Nom et téléphone requis",
+    "successTitle": "Demande envoyée",
+    "successDesc": "Notre équipe vous recontactera pour finaliser votre admission.",
+    "errorTitle": "Erreur",
+    "errorDesc": "Veuillez réessayer.",
+    "docsEyebrow": "Documents",
+    "docsTitle": "Documents à télécharger",
+    "docsDesc": "Demandez l'accès à nos documents d'information et formulaires officiels.",
+    "documents": [
+      { "title": "Fiche d'admission patient", "desc": "Formulaire à compléter avant votre arrivée au centre." },
+      { "title": "Livret d'accueil", "desc": "Présentation du centre, des services et du parcours patient." },
+      { "title": "Guide de préparation à la consultation neurologique", "desc": "Checklist des documents et informations à préparer." },
+      { "title": "Consentement éclairé — soins de rééducation", "desc": "Document d'information sur les protocoles de soins." }
+    ],
+    "requestBtn": "Demander"
+  },
+  "research": {
+    "seo": { "title": "Recherche & Publications | INAREF", "description": "Contributions scientifiques, essais cliniques et publications de l'INAREF en neurosciences appliquées et rééducation fonctionnelle." },
+    "breadcrumb": "Recherche & Publications",
+    "title": "Recherche & Publications",
+    "desc": "Nos contributions scientifiques, essais cliniques et publications en neurosciences appliquées et rééducation fonctionnelle.",
+    "axesEyebrow": "Nos axes",
+    "axesTitle": "Axes de recherche",
+    "axes": [
+      { "title": "Neurorééducation fonctionnelle", "desc": "Évaluation et optimisation des protocoles de rééducation pour les pathologies neurologiques (AVC, Parkinson, SLA, Guillain-Barré)." },
+      { "title": "Neurosciences cliniques", "desc": "Exploration du système nerveux (EEG, neurophysiologie) et diagnostic des affections neurodégénératives." },
+      { "title": "Handicap & vieillissement", "desc": "Étude des conséquences fonctionnelles du vieillissement et des pathologies ostéoarticulaires en Afrique subsaharienne." },
+      { "title": "Sensibilisation & éducation", "desc": "Recherche appliquée en santé publique : sensibilisation aux maladies neurologiques et formation des professionnels." }
+    ],
+    "trialsEyebrow": "Essais cliniques",
+    "trialsTitle": "Études en cours",
+    "trials": [
+      { "title": "Protocole de rééducation pluridisciplinaire post-AVC", "phase": "Phase observationnelle", "status": "En cours", "desc": "Évaluation des gains fonctionnels chez les patients victimes d'AVC suivis en ambulatoire au centre INAREF." },
+      { "title": "Suivi neurophysiologique de l'épilepsie pédiatrique", "phase": "Cohorte longitudinale", "status": "Recrutement", "desc": "Étude des profils EEG et de la réponse thérapeutique chez l'enfant épileptique à Yaoundé." },
+      { "title": "Qualité de vie des patients atteints de dystrophie musculaire de Duchenne", "phase": "Étude transversale", "status": "Analyse", "desc": "Évaluation de l'impact social, scolaire et familial de la maladie de Duchenne au Cameroun." }
+    ],
+    "pubEyebrow": "Publications",
+    "pubTitle": "Publications académiques",
+    "publications": [
+      { "authors": "Équipe INAREF", "year": "2024", "title": "Prise en charge pluridisciplinaire de la dystrophie musculaire de Duchenne en Afrique subsaharienne : retours d'expérience.", "journal": "Revue de neurorééducation" },
+      { "authors": "Équipe INAREF", "year": "2024", "title": "Séminaires et webinaires INAREF 2025 : structuration des objectifs de formation en neurosciences appliquées.", "journal": "Cahiers de l'INAREF" },
+      { "authors": "Équipe INAREF", "year": "2023", "title": "Neuromodulation et rééducation fonctionnelle : état des lieux et perspectives en Afrique Centrale.", "journal": "Journal de neurologie clinique" }
+    ],
+    "collaborateBtn": "Collaborer avec notre équipe"
+  },
+  "gallery": {
+    "seo": { "title": "Galerie — Nos locaux & équipements | INAREF", "description": "Visite virtuelle du centre INAREF : équipements médicaux modernes, salles de rééducation et espaces patients." },
+    "breadcrumb": "Galerie",
+    "title": "Galerie",
+    "desc": "Découvrez nos espaces thérapeutiques modernes, conçus pour votre confort et l'excellence des soins."
+  },
+  "careers": {
+    "seo": { "title": "Carrières — Rejoignez l'INAREF", "description": "Postes cliniques et administratifs ouverts à l'INAREF. Rejoignez un centre d'excellence en neurosciences et rééducation à Yaoundé." },
+    "breadcrumb": "Carrières",
+    "title": "Carrières",
+    "desc": "Rejoignez un centre d'excellence en neurosciences et rééducation fonctionnelle. Plusieurs postes cliniques et administratifs sont à pourvoir.",
+    "whyEyebrow": "Pourquoi nous rejoindre",
+    "whyTitle": "Travailler à l'INAREF",
+    "benefits": [
+      { "title": "Soins de qualité", "desc": "Accès aux soins INAREF pour vous et votre famille." },
+      { "title": "Formation continue", "desc": "Séminaires, webinaires et certifications à l'INAREF et à l'international." },
+      { "title": "Esprit d'équipe", "desc": "Une approche pluridisciplinaire et collaborative au quotidien." }
+    ],
+    "openEyebrow": "Postes ouverts",
+    "openTitle": "Offres d'emploi",
+    "jobs": [
+      { "title": "Neurologue adulte", "type": "CDI", "dept": "Neurologie Adulte", "location": "Yaoundé", "desc": "Consultations, suivi des pathologies neurologiques et encadrement de l'équipe pluridisciplinaire." },
+      { "title": "Kinésithérapeute rééducateur", "type": "CDI", "dept": "Rééducation Adulte", "location": "Yaoundé", "desc": "Prise en charge fonctionnelle des patients neurologiques et ostéoarticulaires." },
+      { "title": "Ergothérapeute", "type": "CDI", "dept": "Rééducation Adulte", "location": "Yaoundé", "desc": "Réadaptation et réinsertion socio-professionnelle des patients en perte d'autonomie." },
+      { "title": "Psychomotricien(ne)", "type": "CDI", "dept": "Rééducation Pédiatrique", "location": "Yaoundé", "desc": "Accompagnement des enfants présentant des troubles du développement neurologique." },
+      { "title": "Secrétaire médical(e)", "type": "CDI", "dept": "Administration", "location": "Yaoundé", "desc": "Accueil des patients, gestion des rendez-vous et coordination des dossiers médicaux." },
+      { "title": "Technicien(ne) de laboratoire", "type": "CDD", "dept": "Services Médico-Techniques", "location": "Yaoundé", "desc": "Analyses biologiques spécialisées pour le diagnostic et le suivi neurologique." }
+    ],
+    "applyBtn": "Postuler",
+    "spontTitle": "Candidature spontanée",
+    "spontDesc": "Vous ne trouvez pas le poste vous correspondant ? Envoyez-nous votre candidature.",
+    "spontBtn": "Envoyer ma candidature"
+  },
+  "sitemap": {
+    "seo": { "title": "Plan du site — INAREF", "description": "Toutes les pages du site INAREF réunies sur une seule page pour une navigation rapide et claire." },
+    "breadcrumb": "Plan du site",
+    "title": "Plan du site",
+    "desc": "Toutes les pages de l'INAREF réunies pour une navigation rapide et claire.",
+    "groups": [
+      { "title": "Le centre", "links": [ { "label": "Accueil", "path": "/" }, { "label": "L'Institution", "path": "/a-propos" }, { "label": "Notre équipe", "path": "/medecins" }, { "label": "Galerie", "path": "/gallery" }, { "label": "Carrières", "path": "/careers" }, { "label": "Contact", "path": "/contact" } ] },
+      { "title": "Soins & services", "links": [ { "label": "Nos services", "path": "/services" }, { "label": "Prendre rendez-vous", "path": "/rendez-vous" }, { "label": "Parcours patient", "path": "/parcours-patient" }, { "label": "Ressources patients", "path": "/patient-resources" } ] },
+      { "title": "Connaissances & formation", "links": [ { "label": "Centre de connaissances & formation", "path": "/centre-de-formation" }, { "label": "Recherche & Publications", "path": "/research" }, { "label": "Actualités", "path": "/actualites" } ] },
+      { "title": "Aide & informations", "links": [ { "label": "FAQ", "path": "/faq" }, { "label": "Plan du site", "path": "/sitemap" } ] }
+    ]
+  },
+  "knowledge": {
+    "title": "Pathologies & Thérapies",
+    "searchPlaceholder": "Rechercher une pathologie, une thérapie...",
+    "empty": "Aucun résultat pour votre recherche.",
+    "expand": "En savoir plus",
+    "collapse": "Réduire",
+    "categories": { "Tous": "Tous", "Neurologie": "Neurologie", "Pédiatrie": "Pédiatrie", "Thérapie": "Thérapie", "Technique": "Technique" },
+    "topics": [
+      { "id": "avc", "category": "Neurologie", "title": "AVC — Accident Vasculaire Cérébral", "short": "Obstruction ou rupture d'un vaisseau cérébral entraînant une urgence neurologique.", "content": "L'AVC survient lorsqu'un vaisseau sanguin du cerveau est obstrué (AVC ischémique, 85% des cas) ou se rompt (AVC hémorragique). Il prive les neurones d'oxygène, causant leur mort rapide. La règle FAST : Visage affaissé, Bras faible, Speech trouble, Temps — appelez les secours immédiatement. La rééducation précoce et intensive est essentielle pour récupérer les fonctions perdues.", "tags": ["urgence", "hémiplégie", "aphasie", "rééducation"] },
+      { "id": "alzheimer", "category": "Neurologie", "title": "Maladie d'Alzheimer", "short": "Maladie neurodégénérative progressive affectant la mémoire et les fonctions cognitives.", "content": "La maladie d'Alzheimer représente 60-80% des cas de démence. Elle se caractérise par l'accumulation de plaques amyloïdes et de dégénérescences neurofibrillaires. Les signes : pertes de mémoire répétées, difficultés au quotidien, changements de personnalité. Prise en charge : stimulation cognitive, ergothérapie, suivi nutritionnel, accompagnement familial.", "tags": ["démence", "mémoire", "personnes âgées", "cognition"] },
+      { "id": "parkinson", "category": "Neurologie", "title": "Maladie de Parkinson", "short": "Trouble du mouvement causé par la dégénérescence des neurones dopaminergiques.", "content": "La maladie de Parkinson est une maladie neurodégénérative chronique caractérisée par des tremblements au repos, une rigidité musculaire, une lenteur des mouvements (bradykinésie) et des troubles de l'équilibre. La rééducation fonctionnelle — kinésithérapie, ergothérapie, orthophonie — associée au traitement médicamenteux, améliore significativement la qualité de vie.", "tags": ["tremblements", "rigidité", "neuromodulation", "dopamine"] },
+      { "id": "duchenne", "category": "Pédiatrie", "title": "Dystrophie musculaire de Duchenne", "short": "Maladie musculaire héréditaire touchant les garçons, à évolution progressive.", "content": "La Dystrophie musculaire de Duchenne est l'une des maladies musculaires congénitales les plus fréquentes. Transmission héréditaire liée à l'X, touchant quasi essentiellement les garçons. Premiers signes : marche sur la pointe des pieds, hypertrophie des mollets (3-6 ans). À ce jour, aucun traitement curatif. La rééducation pluridisciplinaire (kinésithérapie, ergothérapie, orthophonie) maintient les capacités du patient.", "tags": ["maladies rares", "hérédité", "rééducation", "pédiatrie"] },
+      { "id": "sla", "category": "Neurologie", "title": "Sclérose Latérale Amyotrophique (SLA)", "short": "Maladie neurodégénérative des motoneurones entraînant une paralysie progressive.", "content": "La SLA (ou maladie de Lou Gehrig) est une maladie neurodégénérative qui détruit progressivement les motoneurones. Elle entraîne une faiblesse musculaire progressive, des fasciculations, et finalement une paralysie. La prise en charge associe neurologie, rééducation fonctionnelle, kinésithérapie respiratoire, orthophonie et accompagnement psychologique.", "tags": ["motoneurones", "paralysie", "respiratoire", "soins palliatifs"] },
+      { "id": "guillain-barre", "category": "Neurologie", "title": "Syndrome de Guillain-Barré", "short": "Neuropathie inflammatoire aiguë provoquant une faiblesse musculaire ascendante.", "content": "Le syndrome de Guillain-Barré est une neuropathie auto-immune aiguë caractérisée par une faiblesse musculaire d'installation rapide, débutant aux membres inférieurs et remontant vers le haut. Il peut mettre en jeu le pronostic vital si les muscles respiratoires sont atteints. La récupération est généralement possible avec une rééducation fonctionnelle intensive.", "tags": ["auto-immune", "neuropathie", "urgence", "récupération"] },
+      { "id": "paralysie-cerebrale", "category": "Pédiatrie", "title": "Paralysie Cérébrale", "short": "Ensemble de troubles du mouvement et de la posture dus à des lésions cérébrales précoces.", "content": "La paralysie cérébrale regroupe des troubles du développement du mouvement attribuables à des lésions cérébrales survenues pendant la grossesse, à la naissance ou dans les premières années. Elle se manifeste par des difficultés motrices, parfois associées à des troubles cognitifs, sensoriels ou épileptiques. La prise en charge pluridisciplinaire précoce est déterminante.", "tags": ["pédiatrie", "motricité", "spasticité", "développement"] },
+      { "id": "kinesiotherapie", "category": "Thérapie", "title": "Kinésithérapie neurologique", "short": "Rééducation motrice spécialisée pour les pathologies du système nerveux.", "content": "La kinésithérapie neurologique utilise des techniques spécifiques pour rééduquer les patients après une atteinte du système nerveux (AVC, traumatisme crânien, SLA, Parkinson). Elle vise à restaurer ou compenser les fonctions motrices perdues, améliorer l'équilibre et prévenir les complications (contractures, escarres, déformations).", "tags": ["rééducation", "motricité", "équilibre", "autonomie"] },
+      { "id": "ergotherapie", "category": "Thérapie", "title": "Ergothérapie", "short": "Thérapie visant à restaurer l'autonomie dans les activités de la vie quotidienne.", "content": "L'ergothérapie est une profession de santé qui aide les personnes à retrouver leur autonomie dans les activités de la vie quotidienne suite à un handicap, une maladie ou un accident. L'ergothérapeute analyse les difficultés fonctionnelles, propose des adaptations de l'environnement et enseigne de nouvelles stratégies pour accomplir les activités du quotidien.", "tags": ["autonomie", "vie quotidienne", "adaptation", "handicap"] },
+      { "id": "orthophonie", "category": "Thérapie", "title": "Orthophonie", "short": "Rééducation des troubles du langage, de la parole, de la voix et de la déglutition.", "content": "L'orthophonie prend en charge les troubles de la communication chez l'enfant (retard de langage, bégaiement, troubles du spectre autistique) et chez l'adulte (aphasie post-AVC, dysphonie, troubles de la déglutition). Le bilan orthophonique permet d'identifier les difficultés et d'établir un programme de rééducation personnalisé.", "tags": ["langage", "aphasie", "déglutition", "communication"] },
+      { "id": "neuromodulation", "category": "Technique", "title": "Neuromodulation", "short": "Technique thérapeutique utilisant la stimulation électrique ou magnétique du système nerveux.", "content": "La neuromodulation regroupe plusieurs techniques qui utilisent des stimulations électriques ou magnétiques pour modifier l'activité du système nerveux. Ces approches peuvent être utilisées pour traiter des douleurs chroniques, certaines formes d'épilepsie, la dépression résistante ou les troubles du mouvement. L'INAREF dispose d'équipements de neuromodulation modernes.", "tags": ["stimulation cérébrale", "douleur chronique", "innovation", "TMS"] },
+      { "id": "psychomotricite", "category": "Thérapie", "title": "Psychomotricité", "short": "Thérapie par le corps et le mouvement pour enfants et adultes.", "content": "La psychomotricité est une thérapie qui travaille sur la relation entre le corps, les émotions et la cognition. Chez l'enfant, elle est indiquée pour les troubles du développement, les difficultés d'attention, les troubles du comportement ou la maladresse. Chez l'adulte, elle accompagne les personnes âgées, les patients neurologiques et les personnes en situation de handicap.", "tags": ["développement", "tonus", "coordination", "enfants"] }
+    ]
+  },
+  "auth": {
+    "login": { "title": "Bienvenue", "subtitle": "Connectez-vous à votre compte", "continueGoogle": "Continuer avec Google", "or": "ou", "email": "Email", "password": "Mot de passe", "forgot": "Mot de passe oublié ?", "loginBtn": "Se connecter", "loggingIn": "Connexion...", "noAccount": "Pas encore de compte ?", "createOne": "Créer un compte", "invalidCreds": "Email ou mot de passe invalide" },
+    "register": { "title": "Créez votre compte", "subtitle": "Inscrivez-vous pour commencer", "email": "Email", "password": "Mot de passe", "confirm": "Confirmer le mot de passe", "mismatch": "Les mots de passe ne correspondent pas", "registerFailed": "Échec de l'inscription", "createBtn": "Créer le compte", "creating": "Création du compte...", "haveAccount": "Vous avez déjà un compte ?", "login": "Se connecter", "otpTitle": "Vérifiez votre email", "otpSubtitle": "Un code a été envoyé à {email}", "verifyBtn": "Vérifier", "verifying": "Vérification...", "invalidCode": "Code de vérification invalide", "didntReceive": "Vous n'avez pas reçu le code ?", "resend": "Renvoyer", "codeSentTitle": "Code envoyé", "codeSentDesc": "Vérifiez votre email pour le nouveau code." },
+    "forgot": { "title": "Réinitialiser le mot de passe", "subtitle": "Nous vous enverrons un lien pour le réinitialiser", "back": "Retour à la connexion", "sent": "Si un compte existe pour cet email, vous recevrez un lien de réinitialisation sous peu.", "emailLabel": "Adresse email", "sendBtn": "Envoyer le lien", "sending": "Envoi..." },
+    "reset": { "invalidTitle": "Lien invalide", "invalidSubtitle": "Ce lien de réinitialisation est manquant ou invalide", "requestNew": "Demander un nouveau lien", "invalidBody": "Le lien utilisé semble incomplet. Veuillez demander un nouvel email de réinitialisation.", "title": "Nouveau mot de passe", "subtitle": "Saisissez votre nouveau mot de passe ci-dessous", "newPass": "Nouveau mot de passe", "confirm": "Confirmer le mot de passe", "mismatch": "Les mots de passe ne correspondent pas", "resetBtn": "Réinitialiser le mot de passe", "resetting": "Réinitialisation...", "failed": "Échec de la réinitialisation" }
+  },
+  "searchBar": {
+    "placeholder": "Service, médecin, pathologie, article…",
+    "ariaLabel": "Rechercher sur INAREF",
+    "clear": "Effacer",
+    "noResults": "Aucun résultat pour « {query} »",
+    "servicesHeading": "Services médicaux",
+    "doctorsHeading": "Médecins & Thérapeutes",
+    "articlesHeading": "Articles",
+    "seeAll": "Voir tous les résultats pour « {query} »",
+    "categories": { "Tous": "Tous", "Services": "Services", "Médecins": "Médecins", "Articles": "Articles" }
+  },
+  "newsletterWidget": {
+    "invalid": "Veuillez saisir une adresse email valide.",
+    "error": "Une erreur est survenue. Veuillez réessayer.",
+    "doneTitle": "Inscription confirmée !",
+    "doneDesc": "Vous recevrez nos dernières actualités médicales.",
+    "title": "Restez informé",
+    "desc": "Recevez nos actualités médicales, événements et conseils de santé directement dans votre boîte mail.",
+    "placeholder": "Votre adresse email",
+    "subscribe": "S'inscrire",
+    "subscribing": "Inscription…",
+    "note": "Pas de spam. Désabonnement à tout moment."
+  },
+  "departments": {
+    "Médecine Générale": "Médecine Générale",
+    "Neurologie Adulte": "Neurologie Adulte",
+    "Neurologie Pédiatrique": "Neurologie Pédiatrique",
+    "Rééducation Adulte et Médecine Gériatrique": "Rééducation Adulte et Médecine Gériatrique",
+    "Rééducation Pédiatrique": "Rééducation Pédiatrique",
+    "Rééducation Ostéoarticulaire": "Rééducation Ostéoarticulaire",
+    "Services Médico-Techniques": "Services Médico-Techniques"
+  },
+  "galleryCmp": {
+    "eyebrow": "Visite virtuelle",
+    "title": "Nos locaux & équipements",
+    "desc": "Découvrez nos espaces thérapeutiques modernes conçus pour votre confort et l'excellence des soins.",
+    "categories": { "Tous": "Tous", "Locaux": "Locaux", "Équipements": "Équipements" },
+    "labels": ["Salle de consultation", "Espace de rééducation", "Plateau technique", "Salle de kinésithérapie", "Matériel spécialisé", "Accueil et espaces patients", "Bloc neurophysiologie", "Salle d'imagerie", "Couloirs et circulation"]
+  },
+  "contactMap": {
+    "eyebrow": "Nous trouver",
+    "title": "Informations pratiques",
+    "addressTitle": "Adresse",
+    "addressLines": ["Odza, Yaoundé", "Cameroun"],
+    "phoneTitle": "Téléphone",
+    "phoneLines": ["(+237) 657 751 413", "(+237) 651 681 474"],
+    "hoursTitle": "Horaires d'ouverture",
+    "hoursLines": ["Lundi – Vendredi : 8h00 – 17h00", "Samedi : 8h00 – 13h00", "Dimanche : Fermé"],
+    "bookBtn": "Prendre rendez-vous"
+  },
+  "servicePractitioners": {
+    "title": "Nos praticiens pour ce service",
+    "toConfirm": "à confirmer",
+    "head": "Chef de service",
+    "bookRdv": "Prendre RDV"
+  },
+  "patientReviews": {
+    "title": "Avis patients",
+    "count": "{n} avis",
+    "leave": "Laisser un avis",
+    "cancel": "Annuler",
+    "formTitle": "Partagez votre expérience",
+    "nameLabel": "Votre nom *",
+    "namePlaceholder": "Prénom ou initiales",
+    "ratingLabel": "Note *",
+    "commentLabel": "Votre avis *",
+    "commentPlaceholder": "Décrivez votre expérience avec ce service...",
+    "note": "Votre avis sera publié après validation par notre équipe médicale.",
+    "submit": "Soumettre l'avis",
+    "submitting": "Envoi...",
+    "missingTitle": "Champs manquants",
+    "missingDesc": "Merci de remplir tous les champs et de donner une note.",
+    "thanksTitle": "Merci pour votre avis !",
+    "thanksDesc": "Votre témoignage sera affiché après validation par notre équipe.",
+    "noReviews": "Aucun avis pour ce service pour le moment.",
+    "beFirst": "Soyez le premier à partager votre expérience."
+  },
+  "trainingCard": {
+    "audience": "Public : ",
+    "priceOnDemand": "Sur demande",
+    "register": "S'inscrire"
+  },
+  "geo": {
+    "disclaimer": "[À valider par l'équipe médicale INAREF]",
+    "definitions": {
+      "Neurologie Adulte": "La neurologie adulte est la branche médicale dédiée au diagnostic et au traitement des maladies du système nerveux chez l'adulte, incluant les AVC, la maladie de Parkinson, la sclérose en plaques et les épilepsies. La prise en charge est pluridisciplinaire, associant médecins neurologues, rééducateurs et soignants paramédicaux. Une intervention précoce améliore significativement les perspectives de récupération fonctionnelle.",
+      "Neurologie Pédiatrique": "La neurologie pédiatrique s'intéresse aux troubles du développement neurologique et aux maladies du système nerveux chez l'enfant, comme les paralysies cérébrales, les épilepsies pédiatriques ou les troubles du spectre de l'autisme. L'approche thérapeutique intègre la rééducation multidisciplinaire, le soutien familial et la collaboration avec des équipes spécialisées. Un dépistage précoce est essentiel pour optimiser le développement de l'enfant.",
+      "Rééducation Adulte et Médecine Gériatrique": "La rééducation fonctionnelle adulte vise à restaurer les capacités motrices, cognitives et fonctionnelles après une maladie, un accident ou une chirurgie. Chez le sujet âgé, la médecine gériatrique y associe une approche globale tenant compte des comorbidités et du maintien de l'autonomie. Les programmes de rééducation personnalisés combinent kinésithérapie, ergothérapie et orthophonie selon les besoins du patient.",
+      "Rééducation Pédiatrique": "La rééducation pédiatrique accompagne les enfants présentant des retards moteurs, des paralysies cérébrales, des dyspraxies ou des troubles de la communication. Elle repose sur des techniques adaptées à chaque stade de développement, incluant la psychomotricité, la kinésithérapie et l'orthophonie. L'implication active des parents est un facteur clé de succès dans les programmes de rééducation pédiatrique.",
+      "Rééducation Ostéoarticulaire": "La rééducation ostéoarticulaire prend en charge les pathologies de l'appareil locomoteur, notamment les traumatismes musculosquelettiques, les atteintes rhumatologiques et les suites opératoires orthopédiques. Elle vise à rétablir la mobilité articulaire, la force musculaire et la coordination gestuelle. Les techniques utilisées incluent la kinésithérapie manuelle, la physiothérapie et les exercices thérapeutiques progressifs.",
+      "Services Médico-Techniques": "Les services médico-techniques regroupent les examens complémentaires et bilans diagnostiques permettant d'orienter les décisions thérapeutiques : électroencéphalogramme (EEG), électromyogramme (EMG), bilans neuropsychologiques et explorations fonctionnelles. Ces examens sont réalisés par des techniciens et médecins spécialisés et constituent le socle d'un diagnostic précis. Leur interprétation en équipe pluridisciplinaire garantit une prise en charge adaptée.",
+      "Médecine Générale": "La médecine générale est le point d'entrée du parcours de soins, assurant l'évaluation globale de la santé du patient, le dépistage des pathologies et la coordination avec les spécialistes. Elle joue un rôle central dans le suivi des maladies chroniques et la prévention. Dans le contexte d'un centre spécialisé, le médecin généraliste facilite l'orientation vers les unités spécialisées adaptées."
+    }
+  },
+  "specialtyNavBar": {
+    "label": "Spécialités",
+    "articlesOn": "Articles sur {dept} →",
+    "deptShort": {
+      "Médecine Générale": "Méd. Générale",
+      "Neurologie Adulte": "Neuro. Adulte",
+      "Neurologie Pédiatrique": "Neuro. Pédia.",
+      "Rééducation Adulte et Médecine Gériatrique": "Rééd. Adulte",
+      "Rééducation Pédiatrique": "Rééd. Pédia.",
+      "Rééducation Ostéoarticulaire": "Rééd. Ostéo.",
+      "Services Médico-Techniques": "Médico-Tech."
+    }
+  },
+  "admin": {
+    "nav": { "dashboard": "Tableau de bord", "appointments": "Rendez-vous", "contacts": "Contacts & CRM", "articles": "Articles", "doctors": "Médecins", "newsletter": "Newsletter", "adminLabel": "Administration", "viewSite": "Voir le site", "logout": "Déconnexion" },
+    "login": { "title": "Administration INAREF", "subtitle": "Accès réservé au personnel autorisé", "email": "Email", "password": "Mot de passe", "submit": "Se connecter", "submitting": "Connexion...", "error": "Identifiants incorrects.", "note": "Pas d'inscription publique — accès sur invitation uniquement." },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "welcome": "Bienvenue sur l'administration INAREF — {date}",
+      "loading": "Chargement",
+      "recommendation": "Recommandation :",
+      "recommendationBody": " Pour un suivi fiable du trafic global (visites, sources, pages vues), connectez un outil dédié comme",
+      "recommendationEnd": "Ces solutions sont plus fiables qu'un tracking maison et respectueuses du RGPD.",
+      "kpi": { "appointments": "Rendez-vous", "contacts": "Contacts", "subscribers": "Abonnés newsletter", "recent": "Demandes récentes", "pending": "{n} en attente", "newContacts": "{n} nouveaux", "thisWeek": "+{n} cette semaine", "last7": "7 derniers jours" },
+      "noData": "Aucune donnée",
+      "chartApptStatus": "Rendez-vous par statut",
+      "chartApptTrend": "Nouvelles demandes — 7 derniers jours",
+      "chartContactStatus": "Contacts CRM par statut",
+      "chartNewsletterTrend": "Inscriptions newsletter — 7 derniers jours",
+      "seriesAppt": "Demandes",
+      "seriesSub": "Inscriptions",
+      "upcoming": "Prochains rendez-vous",
+      "seeAll": "Voir tout →",
+      "noUpcoming": "Aucun rendez-vous à venir",
+      "pendingAppts": "Rendez-vous en attente",
+      "noPending": "Aucun rendez-vous en attente",
+      "pendingBadge": "En attente",
+      "recentContacts": "Contacts récents",
+      "noContacts": "Aucun contact récent",
+      "securityTitle": "Sécurité & Performance — Checklist V1",
+      "checklist": [
+        { "ok": true, "label": "Authentification admin", "detail": "Base44 Auth — rôle admin requis sur toutes les routes /admin" },
+        { "ok": true, "label": "Rate limiting formulaires", "detail": "5 req/60s par IP sur les inserts publics (RDV, Contact, Newsletter)" },
+        { "ok": true, "label": "Validation serveur (formulaires)", "detail": "Champs requis, longueurs max, patterns email/téléphone vérifiés côté backend" },
+        { "ok": true, "label": "Mass-assignment protection", "detail": "Seuls les champs autorisés sont transmis à Supabase (whitelist par entité)" },
+        { "ok": true, "label": "Clé service_role côté serveur", "detail": "SERVICE_ROLE_KEY uniquement en variable d'environnement backend, jamais exposée au client" },
+        { "ok": null, "label": "RLS Supabase", "detail": "À auditer : tables sensibles (appointments, contacts) doivent être en lecture publique désactivée" },
+        { "ok": null, "label": "MFA admin", "detail": "Supabase Auth MFA API disponible — à activer en V2 (préparer en Settings > Auth)" },
+        { "ok": false, "label": "Rate limiting production", "detail": "V1 : in-memory (reset au cold start). Remplacer par Upstash Redis ou Cloudflare en production" },
+        { "ok": false, "label": "Analytics trafic", "detail": "Non implémenté (recommandé). Brancher Plausible ou Vercel Analytics — RGPD-friendly, zéro maintenance" }
+      ],
+      "rlsNote": "RLS SQL à appliquer dans Supabase :",
+      "statusLabels": { "Demandé": "Demandé", "Trié": "Trié", "Confirmé": "Confirmé", "Suivi": "Suivi", "Annulé": "Annulé", "pending": "En attente", "confirmed": "Confirmé", "cancelled": "Annulé", "Nouveau": "Nouveau", "Contacté": "Contacté", "En cours": "En cours", "Résolu": "Résolu", "Archivé": "Archivé", "Inconnu": "Inconnu" }
+    },
+    "appointments": {
+      "title": "Rendez-vous", "total": "{n} demande(s) total", "searchPlaceholder": "Rechercher...", "statusPlaceholder": "Statut", "allStatuses": "Tous les statuts",
+      "patient": "Patient", "desiredDate": "Date souhaitée", "received": "Reçu le", "notes": "Notes :", "email": "Email :", "statusUpdated": "Statut mis à jour", "empty": "Aucun rendez-vous trouvé",
+      "statusLabels": { "pending": "En attente", "confirmed": "Confirmé", "cancelled": "Annulé", "completed": "Terminé" }
+    },
+    "contacts": {
+      "title": "Contacts & CRM", "total": "{n} contact(s)", "searchPlaceholder": "Rechercher...", "all": "Tous", "lastContact": "Dernier contact : {date}", "addNote": "Ajouter note", "edit": "Modifier", "notePlaceholder": "Ajouter une note...", "statusUpdated": "Statut mis à jour", "noteSaved": "Note enregistrée", "empty": "Aucun contact trouvé",
+      "statusLabels": { "lead": "Lead", "contacted": "Contacté", "converted": "Converti", "lost": "Perdu", "pending": "En attente", "in-progress": "En cours", "resolved": "Résolu" }
+    },
+    "newsletter": {
+      "title": "Newsletter", "total": "{n} abonné(s)", "export": "Exporter CSV", "totalLabel": "Total abonnés", "activeLabel": "Actifs", "monthLabel": "Ce mois", "searchPlaceholder": "Rechercher un email...", "headerEmail": "Email", "headerDate": "Date", "headerStatus": "Statut", "activeBadge": "Actif", "empty": "Aucun abonné", "confirmDelete": "Supprimer cet abonné ?", "deleted": "Abonné supprimé"
+    },
+    "articles": {
+      "title": "Articles", "summary": "{n} article(s) · {p} publié(s) · {d} brouillon(s)", "newBtn": "Nouvel article", "stats": { "total": "Total", "published": "Publiés", "drafts": "Brouillons", "featured": "À la une" },
+      "searchPlaceholder": "Rechercher par titre...", "allCats": "Toutes catégories", "statusLabels": { "Tous": "Tous", "Publié": "Publié", "Brouillon": "Brouillon", "À la une": "À la une" },
+      "publishedBadge": "Publié", "draftBadge": "Brouillon", "featuredBadge": "À la une", "empty": "Aucun article ne correspond aux filtres.",
+      "titleNew": "Nouvel article", "titleEdit": "Modifier l'article", "titleLabel": "Titre *", "categoryLabel": "Catégorie *", "choose": "Choisir", "publishDate": "Date de publication", "author": "Auteur", "coverImage": "Image à la une", "upload": "Téléverser", "change": "Changer", "uploading": "Upload...", "removeImg": "Retirer l'image", "orUrl": "ou collez une URL d'image", "excerpt": "Extrait", "content": "Contenu (Markdown)", "preview": "Aperçu", "editBack": "← Éditer", "previewEmpty": "*Rien à afficher*", "tagsLabel": "Tags (séparés par des virgules)", "publishedCheck": "Publié", "featuredCheck": "À la une", "save": "Enregistrer", "saving": "Enregistrement...", "required": "Titre et catégorie requis", "created": "Article créé", "updated": "Article mis à jour", "deleted": "Article supprimé", "confirmDelete": "Supprimer cet article ?", "imageAdded": "Image ajoutée", "uploadFailed": "Échec de l'upload", "error": "Erreur", "toggleFeatured": "Mettre à la une", "togglePublish": "Publier / dépublier"
+    },
+    "doctors": {
+      "title": "Médecins & Thérapeutes", "total": "{n} professionnel(s)", "addBtn": "Ajouter", "searchPlaceholder": "Rechercher...", "empty": "Aucun médecin ajouté",
+      "titleEdit": "Modifier", "titleAdd": "Ajouter un médecin", "titleLabel": "Titre (Dr., Prof.)", "nameLabel": "Nom complet *", "specialtyLabel": "Spécialité *", "deptLabel": "Département", "choose": "Choisir", "bioLabel": "Biographie", "photoUrlLabel": "URL Photo", "emailLabel": "Email", "phoneLabel": "Téléphone", "featuredCheck": "Mettre en avant", "orderLabel": "Ordre", "save": "Enregistrer", "saving": "Enregistrement...", "required": "Nom et spécialité requis", "updated": "Médecin mis à jour", "added": "Médecin ajouté", "confirmDelete": "Supprimer ce médecin ?"
+    }
   }
 }

@@ -196,5 +196,664 @@
       "button": "Request an appointment",
       "tags": ["Neurological care", "Functional rehabilitation", "Multidisciplinary team", "Personalized follow-up"]
     }
+  },
+  "ui": {
+    "all": "All",
+    "home": "Home",
+    "callCenter": "Call the center",
+    "callNow": "Call now",
+    "sending": "Sending...",
+    "readMore": "Read article",
+    "viewProfile": "View profile",
+    "rdv": "Appt",
+    "requiredTitle": "Required fields"
+  },
+  "services": {
+    "seo": {
+      "title": "Our medical services — Neurology & Rehabilitation",
+      "description": "Discover all INAREF medical services: adult and pediatric neurology, functional rehabilitation, physiotherapy, speech therapy, occupational therapy and medico-technical services in Yaoundé."
+    },
+    "breadcrumb": "Services",
+    "eyebrow": "Our specialties",
+    "title": "Our medical services",
+    "desc": "A comprehensive range of neurological care, functional rehabilitation and medico-technical services for adults, children and the elderly.",
+    "searchPlaceholder": "Search a service...",
+    "empty": "No service found.",
+    "emptySoon": "Services will be available soon.",
+    "learnMore": "Learn more",
+    "ctaTitle": "Need a specialist opinion?",
+    "ctaDesc": "Book an appointment with one of our specialists. Our team supports you from the first consultation.",
+    "book": "Book appointment"
+  },
+  "doctors": {
+    "seo": {
+      "title": "Doctors & Therapists",
+      "description": "Meet the multidisciplinary INAREF team: neurologists, rehabilitation physicians, physiotherapists, occupational therapists and speech therapists in Yaoundé."
+    },
+    "breadcrumb": "Doctors & Therapists",
+    "eyebrow": "Our team",
+    "title": "Our doctors & therapists",
+    "desc": "A multidisciplinary team of specialists dedicated to your health.",
+    "searchPlaceholder": "Search a doctor or specialty...",
+    "empty": "No doctor found.",
+    "emptySoon": "The medical team will be presented soon."
+  },
+  "appointment": {
+    "eyebrow": "Appointment",
+    "title": "Book an appointment",
+    "desc": "Fill out the form below to request an appointment with our specialists.",
+    "requiredDesc": "Please fill in your name, phone and the desired service.",
+    "errorTitle": "Error",
+    "errorDesc": "An error occurred. Please try again.",
+    "sentTitle": "Request sent",
+    "sentDesc": "Your appointment request has been recorded. Our team will contact you shortly to confirm your appointment.",
+    "callConfirm": "Call for quick confirmation",
+    "civility": "Title",
+    "selectPlaceholder": "Select",
+    "fullName": "Full name *",
+    "fullNamePlaceholder": "Your first and last name",
+    "email": "Email",
+    "phone": "Phone *",
+    "phonePlaceholder": "+237 6XX XXX XXX",
+    "service": "Desired service *",
+    "servicePlaceholder": "Choose a service",
+    "therapist": "Desired practitioner",
+    "therapistOptional": "(optional)",
+    "noTherapist": "No confirmed practitioner for this service — our team will guide you during confirmation.",
+    "noPref": "No preference",
+    "date": "Desired date",
+    "timeSlot": "Desired time slot",
+    "timeSlotPlaceholder": "Choose a slot",
+    "notes": "Additional notes",
+    "notesPlaceholder": "Briefly describe your situation...",
+    "submit": "Send appointment request",
+    "infoTitle": "Practical information",
+    "infoPhone": "Phone",
+    "infoHours": "Opening hours",
+    "infoHours1": "Mon-Fri: 8am-5pm",
+    "infoHours2": "Sat: 8am-1pm",
+    "infoAddress": "Address",
+    "infoAddressVal": "Odza, Yaoundé, Cameroon",
+    "emergencyTitle": "Emergencies",
+    "emergencyDesc": "In case of emergency, contact us directly by phone.",
+    "emergencyCall": "Call now"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Contact us",
+    "desc": "We are here to listen. Do not hesitate to contact us with any question.",
+    "requiredDesc": "Please provide your name and your message.",
+    "sentTitle": "Message sent",
+    "sentDesc": "We have received your message and will reply as soon as possible.",
+    "formTitle": "Send us a message",
+    "name": "Name *",
+    "namePlaceholder": "Your name",
+    "email": "Email",
+    "phone": "Phone",
+    "subject": "Subject",
+    "subjectPlaceholder": "Subject of your message",
+    "message": "Message *",
+    "messagePlaceholder": "Describe your request...",
+    "submit": "Send message",
+    "infoAddress": "Address",
+    "infoAddressLines": ["Odza, Yaoundé", "Cameroon"],
+    "infoPhone": "Phone",
+    "infoEmail": "Email",
+    "infoHours": "Opening hours",
+    "infoHours1": "Mon-Fri: 8:00am - 5:00pm",
+    "infoHours2": "Saturday: 8:00am - 1:00pm"
+  },
+  "faq": {
+    "seo": {
+      "title": "FAQ — Frequently asked questions",
+      "description": "Find answers to frequent questions about services, appointments, conditions (stroke, Parkinson, Alzheimer, ALS) and the patient journey at INAREF Yaoundé."
+    },
+    "breadcrumb": "FAQ",
+    "support": "Support",
+    "title": "Frequently asked questions",
+    "desc": "Find answers to the most frequently asked questions from our patients.",
+    "all": "All",
+    "notFoundTitle": "Didn't find your answer?",
+    "notFoundDesc": "Our team is available to answer all your questions.",
+    "callNow": "Call now",
+    "sendMsg": "Send a message",
+    "linkServicesTitle": "Our services",
+    "linkServicesDesc": "See all proposed care",
+    "linkTeamTitle": "Our team",
+    "linkTeamDesc": "Doctors & therapists",
+    "linkRdvTitle": "Book appt",
+    "linkRdvDesc": "Online form",
+    "categoryLabels": {
+      "Général": "General",
+      "Rendez-vous": "Appointment",
+      "Services": "Services",
+      "Rééducation": "Rehabilitation",
+      "Neurologie": "Neurology",
+      "Paiement": "Payment",
+      "Parcours patient": "Patient journey"
+    },
+    "static": [
+      { "id": "s1", "question": "How to book an appointment at INAREF?", "answer": "You can book an appointment online via our appointment form, by phone at (+237) 657 751 413 or by email at admissions@inaref.com. Our team will confirm your appointment as soon as possible.", "category": "Rendez-vous" },
+      { "id": "s2", "question": "What types of conditions do you treat?", "answer": "We treat neurological conditions (stroke, Alzheimer, Parkinson, ALS, Guillain-Barré, head trauma), pediatric diseases, aging-related conditions, and osteoarticular and rheumatological disorders.", "category": "Services" },
+      { "id": "s3", "question": "What are your opening hours?", "answer": "The center is open Monday to Friday from 8:00am to 5:00pm and Saturday from 8:00am to 1:00pm. In case of emergency, you can reach us at (+237) 657 751 413.", "category": "Général" },
+      { "id": "s4", "question": "How does the care pathway work at INAREF?", "answer": "Patients are first seen by our senior physicians and therapists who assess the condition and define the care protocol. They are then oriented to specialized units where therapists and physicians work in multidisciplinary collaboration.", "category": "Parcours patient" },
+      { "id": "s5", "question": "Do you offer care for children?", "answer": "Yes, we have a full pediatric neurology and pediatric rehabilitation department including pediatric physiotherapy, psychomotricity, speech therapy and an EEG unit.", "category": "Services" },
+      { "id": "s6", "question": "What payment methods are accepted?", "answer": "We accept cash, mobile money (MTN MoMo, Orange Money) and bank transfer. For insurance, please contact us directly to verify your coverage.", "category": "Paiement" },
+      { "id": "s7", "question": "Where is the INAREF center located?", "answer": "The INAREF center is located in Odza, Yaoundé, Cameroon. You can contact us for detailed directions or check our Contact page to see the map.", "category": "Général" },
+      { "id": "s8", "question": "Are rehabilitation sessions reimbursed?", "answer": "Coverage depends on your health insurance. We recommend contacting your insurer before your first consultation to learn about reimbursement terms.", "category": "Paiement" },
+      { "id": "n1", "question": "What is a stroke and how is it managed?", "answer": "A stroke (cerebrovascular accident) occurs when the blood supply to the brain is suddenly interrupted (ischemic stroke) or a vessel bursts (hemorrhagic stroke). Rapid management is essential: every minute counts to limit sequelae. Post-stroke rehabilitation (physiotherapy, speech therapy, occupational therapy) aims to recover affected motor, cognitive and language functions. [To be validated by the INAREF medical team]", "category": "Neurologie" },
+      { "id": "n2", "question": "Is Alzheimer's disease treatable?", "answer": "Alzheimer's disease is a progressive degenerative dementia for which there is currently no curative treatment. Current therapeutic approaches aim to slow progression, maintain cognitive functions as long as possible and improve quality of life. Cognitive stimulation, caregiver support and functional rehabilitation play an important role. [To be validated by the INAREF medical team]", "category": "Neurologie" },
+      { "id": "n3", "question": "What rehabilitation options exist for Parkinson's disease?", "answer": "Rehabilitation for Parkinson's disease includes physiotherapy to improve posture, balance and gait, speech therapy for speech and swallowing disorders, and occupational therapy to maintain daily autonomy. Techniques such as range-of-motion physiotherapy (LSVT BIG) and intensive voice therapy (LSVT LOUD) show significant results. [To be validated by the INAREF medical team]", "category": "Neurologie" },
+      { "id": "n4", "question": "What is ALS (Amyotrophic Lateral Sclerosis)?", "answer": "Amyotrophic lateral sclerosis (ALS) is a serious neurodegenerative disease affecting motor neurons, causing progressive muscle weakness. Management is multidisciplinary and symptomatic: respiratory and motor physiotherapy, speech therapy, nutritional monitoring and augmentative communication support. Psychological support for the person and their family is also fundamental. [To be validated by the INAREF medical team]", "category": "Neurologie" },
+      { "id": "n5", "question": "What is Guillain-Barré syndrome?", "answer": "Guillain-Barré syndrome is an acute autoimmune peripheral neuropathy in which the immune system attacks the nerves, causing ascending paralysis that can affect breathing. Recovery is often possible thanks to rapid management (immunotherapy in the acute phase) followed by intensive rehabilitation to restore muscle strength and functional abilities. [To be validated by the INAREF medical team]", "category": "Neurologie" },
+      { "id": "n6", "question": "What rehabilitation after a head trauma?", "answer": "After a head trauma, rehabilitation aims to restore altered cognitive, motor and behavioral functions. It integrates neuropsychology, physiotherapy, speech therapy and occupational therapy, depending on specific sequelae. The prognosis depends on the severity of the trauma, the precocity of care and individual brain plasticity. [To be validated by the INAREF medical team]", "category": "Neurologie" },
+      { "id": "r1", "question": "What is the difference between physiotherapy and occupational therapy?", "answer": "Physiotherapy focuses mainly on motor recovery, muscle strength, gait and joint mobility. Occupational therapy aims to restore the ability to perform activities of daily living (dressing, cooking, writing) and to adapt the patient's living environment. These two disciplines are often complementary in a rehabilitation program.", "category": "Rééducation" },
+      { "id": "r2", "question": "How many rehabilitation sessions are generally needed?", "answer": "The number of sessions varies considerably depending on the condition, the severity of sequelae and the individual response to treatment. An initial protocol is defined during the assessment by the care team and adjusted regularly based on the patient's progress.", "category": "Rééducation" }
+    ]
+  },
+  "articles": {
+    "eyebrow": "Blog & News",
+    "title": "News & Articles",
+    "desc": "Follow the latest news, events and scientific publications from INAREF.",
+    "searchPlaceholder": "Search an article...",
+    "empty": "No article found.",
+    "readMore": "Read article"
+  },
+  "serviceDetail": {
+    "notFound": "Service not found.",
+    "book": "Book appointment",
+    "call": "Call",
+    "conditionsTitle": "Conditions treated",
+    "sidebarBookTitle": "Book appointment",
+    "sidebarBookDesc": "Consult one of our specialists for personalized care.",
+    "requestRdv": "Request appt",
+    "contactTitle": "Contact",
+    "relatedTitle": "Related services",
+    "backToServices": "Back to services",
+    "faqTitle": "Frequently asked questions",
+    "faqSoon": "Frequently asked questions will be available soon.",
+    "seeAllFaq": "See all frequently asked questions",
+    "seoDefault": "Medical service",
+    "seoDescFallback": "Discover our {title} service within the {dept} department of INAREF, Yaoundé.",
+    "breadcrumb": "Services"
+  },
+  "doctorProfile": {
+    "notFound": "Doctor not found.",
+    "backToTeam": "Back to the team",
+    "book": "Book appointment",
+    "call": "Call",
+    "presentation": "Presentation",
+    "qualifications": "Education & Credentials",
+    "field": "Field of activity",
+    "specialty": "Specialty",
+    "department": "Department",
+    "unit": "Unit",
+    "sidebarBookTitle": "Book appointment",
+    "sidebarBookDesc": "Consult {title} for personalized care.",
+    "sidebarBookDefault": "this practitioner",
+    "requestRdv": "Request appt",
+    "contactTitle": "Contact INAREF",
+    "linkedServices": "Associated services",
+    "allServices": "All our services",
+    "requestConsult": "Request a consultation",
+    "colleaguesTitle": "Other specialists in the same department",
+    "seoDefault": "Doctor",
+    "seoDesc": "{name}, specialist in {specialty} at INAREF, Yaoundé.",
+    "breadcrumb": "Doctors & Therapists"
+  },
+  "articleDetail": {
+    "notFound": "Article not found.",
+    "tags": "Tags:",
+    "backToNews": "Back to news",
+    "relatedTitle": "Related articles",
+    "breadcrumb": "News"
+  },
+  "patientJourney": {
+    "eyebrow": "Patient information",
+    "title": "Your care journey",
+    "desc": "From the first contact to full rehabilitation, we support you at every step with a personalized and multidisciplinary approach.",
+    "breadcrumb": "Patient journey",
+    "stepLabel": "Step",
+    "steps": [
+      { "title": "First contact", "desc": "Contact us by phone, email or via our online form. Our reception team will guide you to the service suited to your situation.", "detail": "Our medical secretariat is available Monday to Friday from 8am to 5pm and Saturday from 8am to 1pm." },
+      { "title": "Initial consultation", "desc": "You are seen by a senior physician or therapist who assesses your condition, your therapeutic needs and defines the personalized care protocol.", "detail": "Bring your previous medical assessments, prescriptions, imaging results and any useful medical documents." },
+      { "title": "Diagnosis & Protocol", "desc": "Our multidisciplinary team — neurologists, rehabilitation physicians, therapists — coordinates to establish a comprehensive and coherent treatment plan.", "detail": "This multidisciplinary approach is the key to our therapeutic effectiveness." },
+      { "title": "Rehabilitation & Care", "desc": "Therapists apply and supervise the protocols in our specialized units. Physiotherapy, occupational therapy, speech therapy, psychomotricity according to your needs.", "detail": "Advanced technologies and globally validated techniques are integrated into the care." },
+      { "title": "Recovery & Autonomy", "desc": "The goal is to support each patient towards the fullest possible autonomy, with adapted socio-professional reintegration.", "detail": "Regular follow-up and protocol adjustments are made throughout the journey." },
+      { "title": "Long-term follow-up", "desc": "Follow-up consultations help assess progress, adjust treatment and prevent relapses. Family support is included.", "detail": "We work in a network with other specialists to ensure continuity of care." }
+    ],
+    "whatToBringTitle": "What to bring?",
+    "whatToBring": ["ID document (national ID, passport)", "Current medical prescriptions", "Recent lab test results", "Medical imaging (MRI, scan, x-rays)", "Health record or medical file", "Health insurance certificate if applicable", "Your treating physicians' contacts"],
+    "readyTitle": "Ready to start?",
+    "bookTitle": "Book appointment",
+    "bookDesc": "Book your first consultation online. Our team will contact you to confirm.",
+    "bookCta": "Request an appointment",
+    "emergencyTitle": "Emergencies & Questions",
+    "emergencyDesc": "In case of emergency or any question, contact our team directly."
+  },
+  "search": {
+    "seoTitleDefault": "Search",
+    "seoQuery": "Search: {query}",
+    "seoDesc": "Search among the medical services, practitioners and articles published by INAREF.",
+    "breadcrumb": "Search",
+    "title": "Smart search",
+    "placeholder": "Service, doctor, condition, article...",
+    "searchButton": "Search",
+    "categories": { "Tous": "All", "Services": "Services", "Médecins": "Doctors", "Articles": "Articles" },
+    "enterKeyword": "Enter a keyword to start your search",
+    "resultsCount": "{total} result(s) for",
+    "conditionsHeading": "Conditions & Treatments",
+    "servicesHeading": "Medical services",
+    "doctorsHeading": "Doctors & Therapists",
+    "articlesHeading": "Articles",
+    "noResults": "No results found for \"{query}\"",
+    "noResultsHint": "Try other keywords or browse our sections.",
+    "allServices": "All services",
+    "ourTeam": "Our team",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "staticConditions": [
+      { "title": "Stroke - Cerebrovascular Accident", "type": "Condition" },
+      { "title": "Alzheimer's disease", "type": "Condition" },
+      { "title": "Parkinson's disease", "type": "Condition" },
+      { "title": "Amyotrophic Lateral Sclerosis (ALS)", "type": "Condition" },
+      { "title": "Guillain-Barré syndrome", "type": "Condition" },
+      { "title": "Head trauma", "type": "Condition" },
+      { "title": "Neurological physiotherapy", "type": "Therapy" },
+      { "title": "Occupational therapy", "type": "Therapy" },
+      { "title": "Speech therapy", "type": "Therapy" },
+      { "title": "Neuromodulation", "type": "Technique" },
+      { "title": "Neurophysiology", "type": "Technique" },
+      { "title": "Psychomotricity", "type": "Therapy" }
+    ]
+  },
+  "about": {
+    "seo": {
+      "title": "The Institution — About & Medical center",
+      "description": "INAREF, Institute of Applied Neurosciences and Functional Rehabilitation in Yaoundé: our mission, our vision, our specialized medical center and our facilities."
+    },
+    "breadcrumb": "The institution",
+    "hero": {
+      "eyebrow": "Yaoundé, Cameroon",
+      "title": "The INAREF Institution",
+      "desc": "Institute of Applied Neurosciences and Functional Rehabilitation — a center of excellence dedicated to the management of neurological conditions and disability, in Odza, Yaoundé.",
+      "cta1": "Book appointment",
+      "cta2": "See services"
+    },
+    "preamble": {
+      "eyebrow": "Preamble",
+      "title": "A major public health challenge in sub-Saharan Africa",
+      "p1": "The institute of applied neurosciences and functional rehabilitation offers an original approach by bringing together on one site a specialized care center for the prevention and management of disability and a training institute for functional rehabilitation sciences, educational neurosciences and aging sciences.",
+      "p2": "The evolution of societies in Cameroon and sub-Saharan Africa is marked by the resurgence of neurological conditions, aging-related disorders and other disabling conditions that deeply impact our societies' daily life.",
+      "p3": "It is to meet this pressing need that INAREF was founded: to provide a specialized, modern and humane clinical response to patients and their families."
+    },
+    "medical": {
+      "eyebrow": "Our medical center",
+      "title": "Specialized and multidisciplinary care",
+      "p1": "Our center specializes in the management of pediatric, adult and elderly conditions requiring specialized care, rehabilitation, recovery and socio-professional reintegration. Our expertise is particularly focused on neurological diseases and their disabling consequences such as stroke, Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis (ALS), Guillain-Barré syndrome, cranial or spinal cord trauma.",
+      "p2": "Our other areas of work concern disability related to aging, osteoarticular and rheumatological conditions, as well as issues related to nutrition, lifestyle and adapted physical activity.",
+      "bullets": ["Adult and pediatric neurological care", "Multidisciplinary functional rehabilitation", "Recovery and socio-professional reintegration", "Specialized medico-technical services"]
+    },
+    "method": {
+      "eyebrow": "Methodology",
+      "title": "Our care approach",
+      "desc": "Our distinctive feature is to bring together on one site neurologists, rehabilitation physicians and other specialist physicians, working closely with paramedical therapists. The approach is essentially multidisciplinary.",
+      "values": [
+        { "title": "Multidisciplinary approach", "desc": "Neurologists, rehabilitation physicians and paramedical therapists work closely together for comprehensive care." },
+        { "title": "Clinical excellence", "desc": "We integrate advanced techniques and technologies proven worldwide in the care of our patients." },
+        { "title": "Education & Training", "desc": "INAREF is committed to the continuing education of health professionals and to raising public awareness of neurological diseases." },
+        { "title": "Innovation & Research", "desc": "We follow research advances in neurosciences to integrate best practices into our care protocols." }
+      ]
+    },
+    "infra": {
+      "eyebrow": "Infrastructure",
+      "title": "Medico-technical services",
+      "facilities": [
+        { "title": "Medical Analysis Laboratory", "desc": "Specialized biological analyses for the diagnosis and monitoring of neurological and muscular conditions." },
+        { "title": "Medical Imaging", "desc": "Imaging equipment for accurate diagnosis of brain, spinal and osteoarticular conditions." },
+        { "title": "Neurophysiology & EEG", "desc": "Electroencephalography unit for functional exploration of the nervous system and diagnosis of epilepsy." },
+        { "title": "Rehabilitation Rooms", "desc": "Equipped and adapted spaces for physiotherapy, occupational therapy, psychomotricity and mechanotherapy." }
+      ]
+    },
+    "mission": {
+      "eyebrow": "Our mission",
+      "title": "Transforming lives through rehabilitation",
+      "p1": "INAREF's mission is to offer each patient quality specialized care, combining medical expertise, the most advanced rehabilitation techniques and a humane approach centered on patient autonomy.",
+      "p2": "We want to be the reference center in Central Africa for the management of neurological diseases and functional disability, thereby helping to improve the quality of life of thousands of patients."
+    },
+    "vision": {
+      "eyebrow": "Our vision",
+      "title": "The leading neurological reference center in Central Africa",
+      "p1": "Our vision is to become the reference institution in applied neurosciences and functional rehabilitation in sub-Saharan Africa, recognized for the quality of its care, the excellence of its research and the social impact of its action.",
+      "cta": "Book appointment"
+    }
+  },
+  "training": {
+    "seo": { "title": "Knowledge & Training Center — INAREF", "description": "Medical resources on neurological conditions and rehabilitation therapies, and a catalog of INAREF courses, seminars and webinars." },
+    "breadcrumb": "Knowledge & Training",
+    "title": "Knowledge & Training Center",
+    "desc": "Reliable medical information on neurological conditions and rehabilitation therapies, and a catalog of our courses, seminars and webinars for health professionals.",
+    "knowledgeBtn": "Knowledge",
+    "formationsBtn": "Training",
+    "formationsTitle": "Courses & Training",
+    "searchPlaceholder": "Search a training...",
+    "allCats": "All categories",
+    "allFormats": "All formats",
+    "empty": "No training matches your search.",
+    "ctaTitle": "A question about a training or a condition?",
+    "ctaDesc": "Contact our team to discuss our courses or get personalized medical information.",
+    "contactBtn": "Contact the team",
+    "bookBtn": "Book appointment"
+  },
+  "patientResources": {
+    "seo": { "title": "Patient resources — Guides & forms | INAREF", "description": "Documents to download, admission form and preparation guides for your care at INAREF." },
+    "breadcrumb": "Patient resources",
+    "title": "Patient resources",
+    "desc": "Documents, forms and guides to calmly prepare your care at INAREF.",
+    "guidesEyebrow": "Preparation guides",
+    "guidesTitle": "Prepare your appointment",
+    "guides": [
+      { "title": "Before your consultation", "desc": "Bring your medical documents, prescriptions, test results and the list of your current treatments.", "items": ["ID card / health record", "Prescriptions and previous reports", "Medical imaging (MRI, scan, EEG)", "List of current medications"] },
+      { "title": "On the day of the appointment", "desc": "Arrive 15 minutes early at reception to finalize your admission file.", "items": ["Arrive 15 min before the scheduled time", "Check in at reception — Odza, Yaoundé", "Bring a companion if needed", "Comfortable clothing for rehabilitation"] },
+      { "title": "Preparing for rehabilitation", "desc": "Prepare your care journey with our practical recommendations to optimize your sessions.", "items": ["Loose clothing and flat shoes", "Water bottle and light snack", "Progress tracking notebook", "Your treating physician's contact details"] }
+    ],
+    "formEyebrow": "Admission form",
+    "formTitle": "Patient admission request",
+    "formDesc": "Complete this form to start your care. Our team will contact you.",
+    "nameLabel": "Full name *",
+    "phoneLabel": "Phone *",
+    "emailLabel": "Email",
+    "reasonLabel": "Reason for request",
+    "reasonPlaceholder": "Briefly describe your situation or the desired service...",
+    "submit": "Send my request",
+    "saving": "Sending...",
+    "requiredMsg": "Name and phone required",
+    "successTitle": "Request sent",
+    "successDesc": "Our team will contact you to finalize your admission.",
+    "errorTitle": "Error",
+    "errorDesc": "Please try again.",
+    "docsEyebrow": "Documents",
+    "docsTitle": "Documents to download",
+    "docsDesc": "Request access to our information documents and official forms.",
+    "documents": [
+      { "title": "Patient admission form", "desc": "Form to complete before your arrival at the center." },
+      { "title": "Welcome booklet", "desc": "Presentation of the center, services and patient journey." },
+      { "title": "Neurological consultation preparation guide", "desc": "Checklist of documents and information to prepare." },
+      { "title": "Informed consent — rehabilitation care", "desc": "Information document on care protocols." }
+    ],
+    "requestBtn": "Request"
+  },
+  "research": {
+    "seo": { "title": "Research & Publications | INAREF", "description": "Scientific contributions, clinical trials and publications from INAREF in applied neurosciences and functional rehabilitation." },
+    "breadcrumb": "Research & Publications",
+    "title": "Research & Publications",
+    "desc": "Our scientific contributions, clinical trials and publications in applied neurosciences and functional rehabilitation.",
+    "axesEyebrow": "Our axes",
+    "axesTitle": "Research axes",
+    "axes": [
+      { "title": "Functional neuro-rehabilitation", "desc": "Assessment and optimization of rehabilitation protocols for neurological conditions (stroke, Parkinson, ALS, Guillain-Barré)." },
+      { "title": "Clinical neurosciences", "desc": "Exploration of the nervous system (EEG, neurophysiology) and diagnosis of neurodegenerative disorders." },
+      { "title": "Disability & aging", "desc": "Study of the functional consequences of aging and osteoarticular conditions in sub-Saharan Africa." },
+      { "title": "Awareness & education", "desc": "Applied public health research: awareness of neurological diseases and professional training." }
+    ],
+    "trialsEyebrow": "Clinical trials",
+    "trialsTitle": "Ongoing studies",
+    "trials": [
+      { "title": "Multidisciplinary post-stroke rehabilitation protocol", "phase": "Observational phase", "status": "Ongoing", "desc": "Assessment of functional gains in stroke patients followed as outpatients at the INAREF center." },
+      { "title": "Neurophysiological follow-up of pediatric epilepsy", "phase": "Longitudinal cohort", "status": "Recruiting", "desc": "Study of EEG profiles and therapeutic response in epileptic children in Yaoundé." },
+      { "title": "Quality of life of patients with Duchenne muscular dystrophy", "phase": "Cross-sectional study", "status": "Analysis", "desc": "Assessment of the social, school and family impact of Duchenne disease in Cameroon." }
+    ],
+    "pubEyebrow": "Publications",
+    "pubTitle": "Academic publications",
+    "publications": [
+      { "authors": "INAREF Team", "year": "2024", "title": "Multidisciplinary management of Duchenne muscular dystrophy in sub-Saharan Africa: lessons learned.", "journal": "Journal of neuro-rehabilitation" },
+      { "authors": "INAREF Team", "year": "2024", "title": "INAREF 2025 seminars and webinars: structuring training objectives in applied neurosciences.", "journal": "INAREF Notebooks" },
+      { "authors": "INAREF Team", "year": "2023", "title": "Neuromodulation and functional rehabilitation: state of the art and perspectives in Central Africa.", "journal": "Journal of clinical neurology" }
+    ],
+    "collaborateBtn": "Collaborate with our team"
+  },
+  "gallery": {
+    "seo": { "title": "Gallery — Our facilities & equipment | INAREF", "description": "Virtual tour of the INAREF center: modern medical equipment, rehabilitation rooms and patient spaces." },
+    "breadcrumb": "Gallery",
+    "title": "Gallery",
+    "desc": "Discover our modern therapeutic spaces, designed for your comfort and care excellence."
+  },
+  "careers": {
+    "seo": { "title": "Careers — Join INAREF", "description": "Clinical and administrative positions open at INAREF. Join a center of excellence in neurosciences and rehabilitation in Yaoundé." },
+    "breadcrumb": "Careers",
+    "title": "Careers",
+    "desc": "Join a center of excellence in neurosciences and functional rehabilitation. Several clinical and administrative positions are to be filled.",
+    "whyEyebrow": "Why join us",
+    "whyTitle": "Working at INAREF",
+    "benefits": [
+      { "title": "Quality care", "desc": "Access to INAREF care for you and your family." },
+      { "title": "Continuing education", "desc": "Seminars, webinars and certifications at INAREF and internationally." },
+      { "title": "Team spirit", "desc": "A multidisciplinary and collaborative approach every day." }
+    ],
+    "openEyebrow": "Open positions",
+    "openTitle": "Job offers",
+    "jobs": [
+      { "title": "Adult neurologist", "type": "Permanent", "dept": "Adult Neurology", "location": "Yaoundé", "desc": "Consultations, follow-up of neurological conditions and supervision of the multidisciplinary team." },
+      { "title": "Rehabilitation physiotherapist", "type": "Permanent", "dept": "Adult Rehabilitation", "location": "Yaoundé", "desc": "Functional care of neurological and osteoarticular patients." },
+      { "title": "Occupational therapist", "type": "Permanent", "dept": "Adult Rehabilitation", "location": "Yaoundé", "desc": "Recovery and socio-professional reintegration of patients with loss of autonomy." },
+      { "title": "Psychomotricity therapist", "type": "Permanent", "dept": "Pediatric Rehabilitation", "location": "Yaoundé", "desc": "Support for children with neurological development disorders." },
+      { "title": "Medical secretary", "type": "Permanent", "dept": "Administration", "location": "Yaoundé", "desc": "Patient reception, appointment management and coordination of medical files." },
+      { "title": "Laboratory technician", "type": "Fixed-term", "dept": "Medico-Technical Services", "location": "Yaoundé", "desc": "Specialized biological analyses for neurological diagnosis and monitoring." }
+    ],
+    "applyBtn": "Apply",
+    "spontTitle": "Spontaneous application",
+    "spontDesc": "Can't find a matching position? Send us your application.",
+    "spontBtn": "Send my application"
+  },
+  "sitemap": {
+    "seo": { "title": "Sitemap — INAREF", "description": "All INAREF website pages gathered on a single page for quick and clear navigation." },
+    "breadcrumb": "Sitemap",
+    "title": "Sitemap",
+    "desc": "All INAREF pages gathered for quick and clear navigation.",
+    "groups": [
+      { "title": "The center", "links": [ { "label": "Home", "path": "/" }, { "label": "The Institution", "path": "/a-propos" }, { "label": "Our team", "path": "/medecins" }, { "label": "Gallery", "path": "/gallery" }, { "label": "Careers", "path": "/careers" }, { "label": "Contact", "path": "/contact" } ] },
+      { "title": "Care & services", "links": [ { "label": "Our services", "path": "/services" }, { "label": "Book appointment", "path": "/rendez-vous" }, { "label": "Patient journey", "path": "/parcours-patient" }, { "label": "Patient resources", "path": "/patient-resources" } ] },
+      { "title": "Knowledge & training", "links": [ { "label": "Knowledge & training center", "path": "/centre-de-formation" }, { "label": "Research & Publications", "path": "/research" }, { "label": "News", "path": "/actualites" } ] },
+      { "title": "Help & information", "links": [ { "label": "FAQ", "path": "/faq" }, { "label": "Sitemap", "path": "/sitemap" } ] }
+    ]
+  },
+  "knowledge": {
+    "title": "Conditions & Therapies",
+    "searchPlaceholder": "Search a condition, a therapy...",
+    "empty": "No result for your search.",
+    "expand": "Learn more",
+    "collapse": "Collapse",
+    "categories": { "Tous": "All", "Neurologie": "Neurology", "Pédiatrie": "Pediatrics", "Thérapie": "Therapy", "Technique": "Technique" },
+    "topics": [
+      { "id": "avc", "category": "Neurologie", "title": "Stroke — Cerebrovascular Accident", "short": "Blockage or rupture of a brain vessel causing a neurological emergency.", "content": "Stroke occurs when a brain blood vessel is blocked (ischemic stroke, 85% of cases) or ruptures (hemorrhagic stroke). It deprives neurons of oxygen, causing rapid cell death. The FAST rule: Face drooping, Arm weak, Speech difficulty, Time — call emergency services immediately. Early and intensive rehabilitation is essential to recover lost functions.", "tags": ["emergency", "hemiplegia", "aphasia", "rehabilitation"] },
+      { "id": "alzheimer", "category": "Neurologie", "title": "Alzheimer's disease", "short": "Progressive neurodegenerative disease affecting memory and cognitive functions.", "content": "Alzheimer's disease accounts for 60-80% of dementia cases. It is characterized by the accumulation of amyloid plaques and neurofibrillary tangles. Signs: repeated memory loss, daily difficulties, personality changes. Management: cognitive stimulation, occupational therapy, nutritional monitoring, family support.", "tags": ["dementia", "memory", "elderly", "cognition"] },
+      { "id": "parkinson", "category": "Neurologie", "title": "Parkinson's disease", "short": "Movement disorder caused by degeneration of dopaminergic neurons.", "content": "Parkinson's disease is a chronic neurodegenerative disease characterized by resting tremors, muscle rigidity, slowness of movement (bradykinesia) and balance disorders. Functional rehabilitation — physiotherapy, occupational therapy, speech therapy — combined with medication, significantly improves quality of life.", "tags": ["tremors", "rigidity", "neuromodulation", "dopamine"] },
+      { "id": "duchenne", "category": "Pédiatrie", "title": "Duchenne muscular dystrophy", "short": "Inherited muscle disease affecting boys, with progressive evolution.", "content": "Duchenne muscular dystrophy is one of the most common congenital muscle diseases. X-linked hereditary transmission, affecting almost exclusively boys. First signs: toe walking, calf hypertrophy (3-6 years). To date, no curative treatment. Multidisciplinary rehabilitation (physiotherapy, occupational therapy, speech therapy) maintains the patient's capacities.", "tags": ["rare diseases", "heredity", "rehabilitation", "pediatrics"] },
+      { "id": "sla", "category": "Neurologie", "title": "Amyotrophic Lateral Sclerosis (ALS)", "short": "Neurodegenerative disease of motor neurons causing progressive paralysis.", "content": "ALS (or Lou Gehrig's disease) is a neurodegenerative disease that progressively destroys motor neurons. It causes progressive muscle weakness, fasciculations, and eventually paralysis. Management combines neurology, functional rehabilitation, respiratory physiotherapy, speech therapy and psychological support.", "tags": ["motor neurons", "paralysis", "respiratory", "palliative care"] },
+      { "id": "guillain-barre", "category": "Neurologie", "title": "Guillain-Barré syndrome", "short": "Acute inflammatory neuropathy causing ascending muscle weakness.", "content": "Guillain-Barré syndrome is an acute autoimmune neuropathy characterized by rapidly onset muscle weakness, starting in the lower limbs and ascending. It can be life-threatening if respiratory muscles are affected. Recovery is generally possible with intensive functional rehabilitation.", "tags": ["autoimmune", "neuropathy", "emergency", "recovery"] },
+      { "id": "paralysie-cerebrale", "category": "Pédiatrie", "title": "Cerebral palsy", "short": "A group of movement and posture disorders due to early brain lesions.", "content": "Cerebral palsy groups movement development disorders attributable to brain lesions occurring during pregnancy, at birth or in the first years. It manifests as motor difficulties, sometimes associated with cognitive, sensory or epileptic disorders. Early multidisciplinary management is decisive.", "tags": ["pediatrics", "motor skills", "spasticity", "development"] },
+      { "id": "kinesiotherapie", "category": "Thérapie", "title": "Neurological physiotherapy", "short": "Specialized motor rehabilitation for nervous system conditions.", "content": "Neurological physiotherapy uses specific techniques to rehabilitate patients after nervous system damage (stroke, head trauma, ALS, Parkinson). It aims to restore or compensate lost motor functions, improve balance and prevent complications (contractures, pressure sores, deformities).", "tags": ["rehabilitation", "motor skills", "balance", "autonomy"] },
+      { "id": "ergotherapie", "category": "Thérapie", "title": "Occupational therapy", "short": "Therapy aiming to restore autonomy in activities of daily living.", "content": "Occupational therapy is a health profession that helps people regain autonomy in activities of daily living following a disability, illness or accident. The occupational therapist analyzes functional difficulties, proposes environmental adaptations and teaches new strategies to accomplish daily activities.", "tags": ["autonomy", "daily living", "adaptation", "disability"] },
+      { "id": "orthophonie", "category": "Thérapie", "title": "Speech therapy", "short": "Rehabilitation of language, speech, voice and swallowing disorders.", "content": "Speech therapy manages communication disorders in children (language delay, stuttering, autism spectrum disorders) and adults (post-stroke aphasia, dysphonia, swallowing disorders). The speech assessment identifies difficulties and establishes a personalized rehabilitation program.", "tags": ["language", "aphasia", "swallowing", "communication"] },
+      { "id": "neuromodulation", "category": "Technique", "title": "Neuromodulation", "short": "Therapeutic technique using electrical or magnetic stimulation of the nervous system.", "content": "Neuromodulation groups several techniques that use electrical or magnetic stimulation to modify nervous system activity. These approaches can be used to treat chronic pain, certain forms of epilepsy, resistant depression or movement disorders. INAREF has modern neuromodulation equipment.", "tags": ["brain stimulation", "chronic pain", "innovation", "TMS"] },
+      { "id": "psychomotricite", "category": "Thérapie", "title": "Psychomotricity", "short": "Body and movement therapy for children and adults.", "content": "Psychomotricity is a therapy that works on the relationship between body, emotions and cognition. In children, it is indicated for developmental disorders, attention difficulties, behavioral disorders or clumsiness. In adults, it supports elderly people, neurological patients and people with disabilities.", "tags": ["development", "muscle tone", "coordination", "children"] }
+    ]
+  },
+  "auth": {
+    "login": { "title": "Welcome back", "subtitle": "Log in to your account", "continueGoogle": "Continue with Google", "or": "or", "email": "Email", "password": "Password", "forgot": "Forgot password?", "loginBtn": "Log in", "loggingIn": "Logging in...", "noAccount": "Don't have an account?", "createOne": "Create one", "invalidCreds": "Invalid email or password" },
+    "register": { "title": "Create your account", "subtitle": "Sign up to get started", "email": "Email", "password": "Password", "confirm": "Confirm Password", "mismatch": "Passwords do not match", "registerFailed": "Registration failed", "createBtn": "Create account", "creating": "Creating account...", "haveAccount": "Already have an account?", "login": "Log in", "otpTitle": "Verify your email", "otpSubtitle": "We sent a code to {email}", "verifyBtn": "Verify", "verifying": "Verifying...", "invalidCode": "Invalid verification code", "didntReceive": "Didn't receive the code?", "resend": "Resend", "codeSentTitle": "Code sent", "codeSentDesc": "Check your email for the new code." },
+    "forgot": { "title": "Reset password", "subtitle": "We'll send you a link to reset it", "back": "Back to log in", "sent": "If an account exists with that email, you'll receive a password reset link shortly.", "emailLabel": "Email address", "sendBtn": "Send reset link", "sending": "Sending..." },
+    "reset": { "invalidTitle": "Invalid reset link", "invalidSubtitle": "This password reset link is missing or invalid", "requestNew": "Request a new link", "invalidBody": "The link you used appears to be incomplete. Please request a new password reset email.", "title": "New password", "subtitle": "Enter your new password below", "newPass": "New Password", "confirm": "Confirm Password", "mismatch": "Passwords do not match", "resetBtn": "Reset password", "resetting": "Resetting...", "failed": "Failed to reset password" }
+  },
+  "searchBar": {
+    "placeholder": "Service, doctor, condition, article…",
+    "ariaLabel": "Search INAREF",
+    "clear": "Clear",
+    "noResults": "No results for \"{query}\"",
+    "servicesHeading": "Medical services",
+    "doctorsHeading": "Doctors & Therapists",
+    "articlesHeading": "Articles",
+    "seeAll": "See all results for \"{query}\"",
+    "categories": { "Tous": "All", "Services": "Services", "Médecins": "Doctors", "Articles": "Articles" }
+  },
+  "newsletterWidget": {
+    "invalid": "Please enter a valid email address.",
+    "error": "An error occurred. Please try again.",
+    "doneTitle": "Subscription confirmed!",
+    "doneDesc": "You will receive our latest medical news.",
+    "title": "Stay informed",
+    "desc": "Receive our medical news, events and health tips directly in your inbox.",
+    "placeholder": "Your email address",
+    "subscribe": "Subscribe",
+    "subscribing": "Subscribing…",
+    "note": "No spam. Unsubscribe at any time."
+  },
+  "departments": {
+    "Médecine Générale": "General Medicine",
+    "Neurologie Adulte": "Adult Neurology",
+    "Neurologie Pédiatrique": "Pediatric Neurology",
+    "Rééducation Adulte et Médecine Gériatrique": "Adult Rehabilitation & Geriatric Medicine",
+    "Rééducation Pédiatrique": "Pediatric Rehabilitation",
+    "Rééducation Ostéoarticulaire": "Osteoarticular Rehabilitation",
+    "Services Médico-Techniques": "Medico-Technical Services"
+  },
+  "galleryCmp": {
+    "eyebrow": "Virtual tour",
+    "title": "Our facilities & equipment",
+    "desc": "Discover our modern therapeutic spaces designed for your comfort and care excellence.",
+    "categories": { "Tous": "All", "Locaux": "Facilities", "Équipements": "Equipment" },
+    "labels": ["Consultation room", "Rehabilitation space", "Technical platform", "Physiotherapy room", "Specialized equipment", "Reception and patient areas", "Neurophysiology unit", "Imaging room", "Corridors and circulation"]
+  },
+  "contactMap": {
+    "eyebrow": "Find us",
+    "title": "Practical information",
+    "addressTitle": "Address",
+    "addressLines": ["Odza, Yaoundé", "Cameroon"],
+    "phoneTitle": "Phone",
+    "phoneLines": ["(+237) 657 751 413", "(+237) 651 681 474"],
+    "hoursTitle": "Opening hours",
+    "hoursLines": ["Monday – Friday: 8:00am – 5:00pm", "Saturday: 8:00am – 1:00pm", "Sunday: Closed"],
+    "bookBtn": "Book appointment"
+  },
+  "servicePractitioners": {
+    "title": "Our practitioners for this service",
+    "toConfirm": "to confirm",
+    "head": "Head of service",
+    "bookRdv": "Book appt"
+  },
+  "patientReviews": {
+    "title": "Patient reviews",
+    "count": "{n} reviews",
+    "leave": "Leave a review",
+    "cancel": "Cancel",
+    "formTitle": "Share your experience",
+    "nameLabel": "Your name *",
+    "namePlaceholder": "First name or initials",
+    "ratingLabel": "Rating *",
+    "commentLabel": "Your review *",
+    "commentPlaceholder": "Describe your experience with this service...",
+    "note": "Your review will be published after validation by our medical team.",
+    "submit": "Submit review",
+    "submitting": "Sending...",
+    "missingTitle": "Missing fields",
+    "missingDesc": "Please fill in all fields and give a rating.",
+    "thanksTitle": "Thank you for your review!",
+    "thanksDesc": "Your testimonial will be displayed after validation by our team.",
+    "noReviews": "No reviews for this service yet.",
+    "beFirst": "Be the first to share your experience."
+  },
+  "trainingCard": {
+    "audience": "Audience: ",
+    "priceOnDemand": "On request",
+    "register": "Register"
+  },
+  "geo": {
+    "disclaimer": "[To be validated by the INAREF medical team]",
+    "definitions": {
+      "Neurologie Adulte": "Adult neurology is the medical branch dedicated to the diagnosis and treatment of adult nervous system diseases, including stroke, Parkinson's disease, multiple sclerosis and epilepsies. Management is multidisciplinary, combining neurologists, rehabilitation physicians and paramedical staff. Early intervention significantly improves functional recovery prospects.",
+      "Neurologie Pédiatrique": "Pediatric neurology deals with neurodevelopmental disorders and nervous system diseases in children, such as cerebral palsies, pediatric epilepsies or autism spectrum disorders. The therapeutic approach integrates multidisciplinary rehabilitation, family support and collaboration with specialized teams. Early screening is essential to optimize the child's development.",
+      "Rééducation Adulte et Médecine Gériatrique": "Adult functional rehabilitation aims to restore motor, cognitive and functional capacities after an illness, accident or surgery. In the elderly, geriatric medicine adds a global approach taking into account comorbidities and maintaining autonomy. Personalized rehabilitation programs combine physiotherapy, occupational therapy and speech therapy according to the patient's needs.",
+      "Rééducation Pédiatrique": "Pediatric rehabilitation supports children with motor delays, cerebral palsies, dyspraxias or communication disorders. It relies on techniques adapted to each developmental stage, including psychomotricity, physiotherapy and speech therapy. Active parental involvement is a key success factor in pediatric rehabilitation programs.",
+      "Rééducation Ostéoarticulaire": "Osteoarticular rehabilitation manages musculoskeletal conditions, including musculoskeletal injuries, rheumatological conditions and post-orthopedic surgery. It aims to restore joint mobility, muscle strength and gestural coordination. Techniques used include manual physiotherapy, physical therapy and progressive therapeutic exercises.",
+      "Services Médico-Techniques": "Medico-technical services group complementary examinations and diagnostic assessments guiding therapeutic decisions: electroencephalogram (EEG), electromyogram (EMG), neuropsychological assessments and functional explorations. These examinations are performed by specialized technicians and physicians and form the basis of accurate diagnosis. Their interpretation by a multidisciplinary team ensures adapted care.",
+      "Médecine Générale": "General medicine is the entry point of the care pathway, ensuring the overall assessment of the patient's health, disease screening and coordination with specialists. It plays a central role in the monitoring of chronic diseases and prevention. In a specialized center context, the general practitioner facilitates orientation to adapted specialized units."
+    }
+  },
+  "specialtyNavBar": {
+    "label": "Specialties",
+    "articlesOn": "Articles on {dept} →",
+    "deptShort": {
+      "Médecine Générale": "Gen. Med.",
+      "Neurologie Adulte": "Adult Neuro.",
+      "Neurologie Pédiatrique": "Ped. Neuro.",
+      "Rééducation Adulte et Médecine Gériatrique": "Adult Rehab",
+      "Rééducation Pédiatrique": "Ped. Rehab",
+      "Rééducation Ostéoarticulaire": "Osteo. Rehab",
+      "Services Médico-Techniques": "Med.-Tech."
+    }
+  },
+  "admin": {
+    "nav": { "dashboard": "Dashboard", "appointments": "Appointments", "contacts": "Contacts & CRM", "articles": "Articles", "doctors": "Doctors", "newsletter": "Newsletter", "adminLabel": "Administration", "viewSite": "View site", "logout": "Log out" },
+    "login": { "title": "INAREF Administration", "subtitle": "Access restricted to authorized staff", "email": "Email", "password": "Password", "submit": "Log in", "submitting": "Logging in...", "error": "Invalid credentials.", "note": "No public registration — access by invitation only." },
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welcome to INAREF administration — {date}",
+      "loading": "Loading",
+      "recommendation": "Recommendation:",
+      "recommendationBody": " For reliable global traffic tracking (visits, sources, page views), connect a dedicated tool such as",
+      "recommendationEnd": "These solutions are more reliable than in-house tracking and GDPR-compliant.",
+      "kpi": { "appointments": "Appointments", "contacts": "Contacts", "subscribers": "Newsletter subscribers", "recent": "Recent requests", "pending": "{n} pending", "newContacts": "{n} new", "thisWeek": "+{n} this week", "last7": "Last 7 days" },
+      "noData": "No data",
+      "chartApptStatus": "Appointments by status",
+      "chartApptTrend": "New requests — last 7 days",
+      "chartContactStatus": "CRM contacts by status",
+      "chartNewsletterTrend": "Newsletter signups — last 7 days",
+      "seriesAppt": "Requests",
+      "seriesSub": "Signups",
+      "upcoming": "Upcoming appointments",
+      "seeAll": "See all →",
+      "noUpcoming": "No upcoming appointments",
+      "pendingAppts": "Pending appointments",
+      "noPending": "No pending appointments",
+      "pendingBadge": "Pending",
+      "recentContacts": "Recent contacts",
+      "noContacts": "No recent contacts",
+      "securityTitle": "Security & Performance — V1 Checklist",
+      "checklist": [
+        { "ok": true, "label": "Admin authentication", "detail": "Base44 Auth — admin role required on all /admin routes" },
+        { "ok": true, "label": "Form rate limiting", "detail": "5 req/60s per IP on public inserts (Appointment, Contact, Newsletter)" },
+        { "ok": true, "label": "Server-side validation (forms)", "detail": "Required fields, max lengths, email/phone patterns checked on the backend" },
+        { "ok": true, "label": "Mass-assignment protection", "detail": "Only allowed fields are sent to Supabase (whitelist per entity)" },
+        { "ok": true, "label": "Server-side service_role key", "detail": "SERVICE_ROLE_KEY only in backend environment variable, never exposed to the client" },
+        { "ok": null, "label": "Supabase RLS", "detail": "To audit: sensitive tables (appointments, contacts) must have public read disabled" },
+        { "ok": null, "label": "Admin MFA", "detail": "Supabase Auth MFA API available — enable in V2 (prepare in Settings > Auth)" },
+        { "ok": false, "label": "Production rate limiting", "detail": "V1: in-memory (resets on cold start). Replace with Upstash Redis or Cloudflare in production" },
+        { "ok": false, "label": "Traffic analytics", "detail": "Not implemented (recommended). Connect Plausible or Vercel Analytics — GDPR-friendly, zero maintenance" }
+      ],
+      "rlsNote": "RLS SQL to apply in Supabase:",
+      "statusLabels": { "Demandé": "Requested", "Trié": "Triage", "Confirmé": "Confirmed", "Suivi": "Follow-up", "Annulé": "Cancelled", "pending": "Pending", "confirmed": "Confirmed", "cancelled": "Cancelled", "Nouveau": "New", "Contacté": "Contacted", "En cours": "In progress", "Résolu": "Resolved", "Archivé": "Archived", "Inconnu": "Unknown" }
+    },
+    "appointments": {
+      "title": "Appointments", "total": "{n} request(s) total", "searchPlaceholder": "Search...", "statusPlaceholder": "Status", "allStatuses": "All statuses",
+      "patient": "Patient", "desiredDate": "Desired date", "received": "Received on", "notes": "Notes:", "email": "Email:", "statusUpdated": "Status updated", "empty": "No appointment found",
+      "statusLabels": { "pending": "Pending", "confirmed": "Confirmed", "cancelled": "Cancelled", "completed": "Completed" }
+    },
+    "contacts": {
+      "title": "Contacts & CRM", "total": "{n} contact(s)", "searchPlaceholder": "Search...", "all": "All", "lastContact": "Last contact: {date}", "addNote": "Add note", "edit": "Edit", "notePlaceholder": "Add a note...", "statusUpdated": "Status updated", "noteSaved": "Note saved", "empty": "No contact found",
+      "statusLabels": { "lead": "Lead", "contacted": "Contacted", "converted": "Converted", "lost": "Lost", "pending": "Pending", "in-progress": "In progress", "resolved": "Resolved" }
+    },
+    "newsletter": {
+      "title": "Newsletter", "total": "{n} subscriber(s)", "export": "Export CSV", "totalLabel": "Total subscribers", "activeLabel": "Active", "monthLabel": "This month", "searchPlaceholder": "Search an email...", "headerEmail": "Email", "headerDate": "Date", "headerStatus": "Status", "activeBadge": "Active", "empty": "No subscriber", "confirmDelete": "Delete this subscriber?", "deleted": "Subscriber deleted"
+    },
+    "articles": {
+      "title": "Articles", "summary": "{n} article(s) · {p} published · {d} draft(s)", "newBtn": "New article", "stats": { "total": "Total", "published": "Published", "drafts": "Drafts", "featured": "Featured" },
+      "searchPlaceholder": "Search by title...", "allCats": "All categories", "statusLabels": { "Tous": "All", "Publié": "Published", "Brouillon": "Draft", "À la une": "Featured" },
+      "publishedBadge": "Published", "draftBadge": "Draft", "featuredBadge": "Featured", "empty": "No article matches the filters.",
+      "titleNew": "New article", "titleEdit": "Edit article", "titleLabel": "Title *", "categoryLabel": "Category *", "choose": "Choose", "publishDate": "Publish date", "author": "Author", "coverImage": "Cover image", "upload": "Upload", "change": "Change", "uploading": "Uploading...", "removeImg": "Remove image", "orUrl": "or paste an image URL", "excerpt": "Excerpt", "content": "Content (Markdown)", "preview": "Preview", "editBack": "← Edit", "previewEmpty": "*Nothing to display*", "tagsLabel": "Tags (comma-separated)", "publishedCheck": "Published", "featuredCheck": "Featured", "save": "Save", "saving": "Saving...", "required": "Title and category required", "created": "Article created", "updated": "Article updated", "deleted": "Article deleted", "confirmDelete": "Delete this article?", "imageAdded": "Image added", "uploadFailed": "Upload failed", "error": "Error", "toggleFeatured": "Feature", "togglePublish": "Publish / unpublish"
+    },
+    "doctors": {
+      "title": "Doctors & Therapists", "total": "{n} professional(s)", "addBtn": "Add", "searchPlaceholder": "Search...", "empty": "No doctor added",
+      "titleEdit": "Edit", "titleAdd": "Add a doctor", "titleLabel": "Title (Dr., Prof.)", "nameLabel": "Full name *", "specialtyLabel": "Specialty *", "deptLabel": "Department", "choose": "Choose", "bioLabel": "Biography", "photoUrlLabel": "Photo URL", "emailLabel": "Email", "phoneLabel": "Phone", "featuredCheck": "Feature", "orderLabel": "Order", "save": "Save", "saving": "Saving...", "required": "Name and specialty required", "updated": "Doctor updated", "added": "Doctor added", "confirmDelete": "Delete this doctor?"
+    }
   }
 }
