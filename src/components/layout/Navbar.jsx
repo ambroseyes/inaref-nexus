@@ -21,7 +21,23 @@ const mainNav = [
   { label: "L'Institution", path: "/a-propos" },
   { label: "Services", path: "/services", hasDropdown: true, dropdownKey: "services", items: servicesMenu },
   { label: "Médecins", path: "/medecins" },
+  { label: "Formation", path: "/centre-de-formation" },
   { label: "Actualités", path: "/actualites" },
+  {
+    label: "Ressources",
+    hasDropdown: true,
+    dropdownKey: "resources",
+    items: [
+      { label: "Centre de connaissances", path: "/centre-de-connaissances" },
+      { label: "Parcours patient", path: "/parcours-patient" },
+      { label: "Ressources patients", path: "/patient-resources" },
+      { label: "Recherche & Publications", path: "/research" },
+      { label: "Témoignages", path: "/testimonials" },
+      { label: "Galerie", path: "/gallery" },
+      { label: "FAQ", path: "/faq" },
+      { label: "Carrières", path: "/careers" },
+    ],
+  },
   { label: "Contact", path: "/contact" },
 ];
 

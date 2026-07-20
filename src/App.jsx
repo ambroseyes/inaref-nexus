@@ -26,6 +26,11 @@ import SearchResults from '@/pages/SearchResults';
 import TrainingCenter from '@/pages/TrainingCenter';
 import FAQ from '@/pages/FAQ';
 import DoctorProfile from '@/pages/DoctorProfile';
+import PatientResources from '@/pages/PatientResources';
+import Research from '@/pages/Research';
+import Gallery from '@/pages/Gallery';
+import Testimonials from '@/pages/Testimonials';
+import Careers from '@/pages/Careers';
 
 // Auth pages
 import Login from '@/pages/Login';
@@ -92,6 +97,11 @@ const AuthenticatedApp = () => {
         <Route path="/parcours-patient" element={<PatientJourney />} />
         <Route path="/recherche" element={<SearchResults />} />
         <Route path="/centre-de-formation" element={<TrainingCenter />} />
+        <Route path="/patient-resources" element={<PatientResources />} />
+        <Route path="/research" element={<Research />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/testimonials" element={<Testimonials />} />
+        <Route path="/careers" element={<Careers />} />
       </Route>
 
       {/* Admin login — public */}

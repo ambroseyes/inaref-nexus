@@ -90,15 +90,20 @@ export default function Footer() {
             <h4 className="font-heading font-semibold text-white mb-5">Liens utiles</h4>
             <ul className="space-y-2.5">
               {[
-                { label: "L'institution", path: "/a-propos" },
-                { label: "Notre équipe", path: "/medecins" },
-                { label: "Prendre rendez-vous", path: "/rendez-vous" },
-                { label: "Actualités", path: "/actualites" },
-                { label: "Centre de connaissances", path: "/centre-de-connaissances" },
-                { label: "Parcours patient", path: "/parcours-patient" },
-                { label: "FAQ", path: "/faq" },
-                { label: "Contact", path: "/contact" },
-              ].map((item) => (
+                 { label: "L'institution", path: "/a-propos" },
+                 { label: "Centre de formation", path: "/centre-de-formation" },
+                 { label: "Notre équipe", path: "/medecins" },
+                 { label: "Prendre rendez-vous", path: "/rendez-vous" },
+                 { label: "Actualités", path: "/actualites" },
+                 { label: "Ressources patients", path: "/patient-resources" },
+                 { label: "Recherche & Publications", path: "/research" },
+                 { label: "Témoignages", path: "/testimonials" },
+                 { label: "Galerie", path: "/gallery" },
+                 { label: "Carrières", path: "/careers" },
+                 { label: "Centre de connaissances", path: "/centre-de-connaissances" },
+                 { label: "FAQ", path: "/faq" },
+                 { label: "Contact", path: "/contact" },
+               ].map((item) => (
                 <li key={item.path}><Link to={item.path} className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">{item.label}</Link></li>
               ))}
             </ul>
