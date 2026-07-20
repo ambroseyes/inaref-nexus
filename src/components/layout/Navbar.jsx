@@ -85,12 +85,8 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-3">
+            <Link to="/" className="flex items-center">
               <img src={LOGO} alt="INAREF" className="h-10 lg:h-12 w-auto object-contain" onError={(e) => { e.target.style.display = 'none'; }} />
-              <div className="hidden sm:block">
-                <p className="font-heading font-bold text-synapse-deep text-sm leading-tight">INAREF</p>
-                <p className="text-synapse-slate text-xs font-body leading-tight">Neurosciences & Rééducation</p>
-              </div>
             </Link>
 
             {/* Desktop nav */}
