@@ -36,10 +36,10 @@ export default function AboutPreview() {
           <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
             <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">Notre institution</span>
             <h2 className="font-heading text-3xl lg:text-5xl font-bold text-synapse-deep mt-3 leading-tight">
-              L'INAREF — Institut de Neurosciences & Rééducation
+              Centre de Référence en Neuro Réhabilitation — Afrique Centrale
             </h2>
             <p className="text-synapse-slate text-lg mt-6 leading-relaxed font-body">
-              L'institut de neurosciences appliquées et de rééducation fonctionnelle propose une approche originale en regroupant sur un même site un centre de prise en charge spécialisé dans la prévention et la prise en charge du handicap et un institut de formation aux sciences de la rééducation fonctionnelle, aux neurosciences rééducatives et aux sciences du vieillissement.
+              L'INAREF est un institut <strong className="text-synapse-deep">multidisciplinaire spécialisé dans le handicap neurologique</strong>, centre de référence en neuro réhabilitation en Afrique Centrale. Il propose une approche originale en regroupant sur un même site un centre de prise en charge spécialisé dans la prévention et la prise en charge du handicap neurologique et un institut de formation aux sciences de la rééducation fonctionnelle, aux neurosciences rééducatives et aux sciences du vieillissement.
             </p>
             <p className="text-synapse-slate mt-4 leading-relaxed font-body">
               Notre expertise est particulièrement orientée vers la prise en charge des maladies neurologiques et de leurs conséquences handicapantes telles que les <strong className="text-synapse-deep">AVC, la maladie d'Alzheimer, la maladie de Parkinson, la sclérose latérale amyotrophique, le syndrome de Guillain-Barré</strong>, les traumatismes crâniens ou vertébro-médullaires.

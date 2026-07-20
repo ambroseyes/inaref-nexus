@@ -4,7 +4,7 @@ import { Brain, Heart, Users, Activity, Bone, Stethoscope, ArrowRight } from "lu
 import { motion } from "framer-motion";
 
 const departments = [
-  { icon: Stethoscope, title: "Médecine Générale", desc: "Consultations externes, soins infirmiers et soins ambulatoires.", path: "/services", color: "from-blue-500/10 to-blue-600/5", iconBg: "bg-blue-50 text-blue-600" },
+  { icon: Activity, title: "Rééducation des Douleurs Neuropathiques", desc: "Prise en charge spécialisée des douleurs neuropathiques chroniques.", path: "/services", color: "from-cyan-500/10 to-cyan-600/5", iconBg: "bg-cyan-50 text-cyan-600" },
   { icon: Brain, title: "Neurologie Adulte", desc: "Consultation, neuromodulation, échographie vasculaire, neurophysiologie, diététique.", path: "/services", color: "from-violet-500/10 to-violet-600/5", iconBg: "bg-violet-50 text-violet-600" },
   { icon: Heart, title: "Neurologie Pédiatrique", desc: "Consultation pédiatrique spécialisée et unité d'EEG.", path: "/services", color: "from-pink-500/10 to-pink-600/5", iconBg: "bg-pink-50 text-pink-600" },
   { icon: Users, title: "Rééducation Adulte & Gériatrie", desc: "Kinésithérapie, massothérapie, ergothérapie, mémoire et cognition.", path: "/services", color: "from-emerald-500/10 to-emerald-600/5", iconBg: "bg-emerald-50 text-emerald-600" },

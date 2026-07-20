@@ -33,9 +33,9 @@ export default function HeroSection() {
 
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.05]">
               Institut de<br />
-              <span className="text-[#00D1FF]">Neurosciences</span>
+              <span className="text-[#00D1FF]">Neuro Sciences</span>
               <br />
-              <span className="text-3xl sm:text-4xl lg:text-5xl text-white/85">& Rééducation Fonctionnelle</span>
+              <span className="text-3xl sm:text-4xl lg:text-5xl text-white/85">Appliquées et de Rééducation Fonctionnelle</span>
             </h1>
 
             <p className="text-white/70 text-lg lg:text-xl max-w-lg mt-8 leading-relaxed font-body">
@@ -110,7 +110,7 @@ export default function HeroSection() {
               className="mt-4 bg-white/5 border border-white/10 rounded-2xl p-6">
               <p className="text-white/50 text-xs font-body uppercase tracking-wider mb-3">Services phares</p>
               <div className="flex flex-wrap gap-2">
-                {["Neurologie Adulte", "Rééducation Pédiatrique", "Neuromodulation", "Ergothérapie", "Orthophonie"].map((s) => (
+                {["Neurologie pédiatrique", "Neuro réhabilitation", "Rééducation Neurolocomotrice", "Réhabilitation Neuropsychologique"].map((s) => (
                   <Link key={s} to="/services" className="text-xs bg-white/10 text-white/70 px-3 py-1 rounded-full hover:bg-[#00D1FF]/20 hover:text-white transition-colors font-body">{s}</Link>
                 ))}
               </div>
