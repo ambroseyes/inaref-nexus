@@ -4,8 +4,10 @@ import { ArrowRight, Calendar as CalIcon } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
 import moment from "moment";
+import { useI18n } from "@/i18n/I18nContext";
 
 export default function NewsPreview() {
+  const { t } = useI18n();
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -13,16 +15,20 @@ export default function NewsPreview() {
     base44.entities.Article.list("-created_date", 3).then((data) => { setArticles(data); setLoading(false); });
   }, []);
 
+  const header = (
+    <>
+      <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("home.news.eyebrow")}</span>
+      <h2 className="font-heading text-3xl lg:text-5xl font-bold text-synapse-deep mt-3">{t("home.news.title")}</h2>
+    </>
+  );
+
   if (loading) {
     return (
       <section className="py-20 lg:py-28 bg-synapse-linen">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">Actualités</span>
-            <h2 className="font-heading text-3xl lg:text-5xl font-bold text-synapse-deep mt-3">Dernières nouvelles</h2>
-          </div>
+          <div className="text-center mb-16">{header}</div>
           <div className="grid md:grid-cols-3 gap-8">
-            {[1,2,3].map((i) => (
+            {[1, 2, 3].map((i) => (
               <div key={i} className="bg-white rounded-2xl h-96 animate-pulse" />
             ))}
           </div>
@@ -35,9 +41,8 @@ export default function NewsPreview() {
     return (
       <section className="py-20 lg:py-28 bg-synapse-linen">
         <div className="max-w-7xl mx-auto px-6 text-center">
-          <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">Actualités</span>
-          <h2 className="font-heading text-3xl lg:text-5xl font-bold text-synapse-deep mt-3">Dernières nouvelles</h2>
-          <p className="text-synapse-slate mt-4 font-body">Les articles seront bientôt disponibles.</p>
+          {header}
+          <p className="text-synapse-slate mt-4 font-body">{t("home.news.empty")}</p>
         </div>
       </section>
     );
@@ -47,12 +52,9 @@ export default function NewsPreview() {
     <section className="py-20 lg:py-28 bg-synapse-linen">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-16">
-          <div>
-            <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">Actualités</span>
-            <h2 className="font-heading text-3xl lg:text-5xl font-bold text-synapse-deep mt-3">Dernières nouvelles</h2>
-          </div>
+          <div>{header}</div>
           <Link to="/actualites" className="inline-flex items-center gap-2 text-synapse-deep font-semibold hover:text-[#00D1FF] transition-colors font-body">
-            Toutes les actualités <ArrowRight className="w-5 h-5" />
+            {t("home.news.seeAll")} <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
 

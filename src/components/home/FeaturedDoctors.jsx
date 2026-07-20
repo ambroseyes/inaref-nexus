@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { User, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { useI18n } from "@/i18n/I18nContext";
 
 export default function FeaturedDoctors() {
+  const { t } = useI18n();
   const [doctors, setDoctors] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -25,14 +27,12 @@ export default function FeaturedDoctors() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-14">
           <div>
-            <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">Notre équipe</span>
-            <h2 className="font-heading text-3xl lg:text-5xl font-bold text-synapse-deep mt-3">Nos spécialistes</h2>
-            <p className="text-synapse-slate text-lg mt-4 max-w-xl font-body">
-              Une équipe de médecins et thérapeutes experts dédiés à votre santé neurologique et fonctionnelle.
-            </p>
+            <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("home.doctors.eyebrow")}</span>
+            <h2 className="font-heading text-3xl lg:text-5xl font-bold text-synapse-deep mt-3">{t("home.doctors.title")}</h2>
+            <p className="text-synapse-slate text-lg mt-4 max-w-xl font-body">{t("home.doctors.desc")}</p>
           </div>
           <Link to="/medecins" className="inline-flex items-center gap-2 text-synapse-deep font-semibold hover:text-[#00D1FF] transition-colors font-body shrink-0">
-            Voir toute l'équipe <ArrowRight className="w-5 h-5" />
+            {t("home.doctors.seeAll")} <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
 

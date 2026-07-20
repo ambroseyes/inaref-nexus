@@ -1,5 +1,6 @@
 import React from "react";
 import useSEO from "@/hooks/useSEO";
+import { useI18n } from "@/i18n/I18nContext";
 import HeroSection from "@/components/home/HeroSection";
 import ServicesPreview from "@/components/home/ServicesPreview";
 import AboutPreview from "@/components/home/AboutPreview";
@@ -46,9 +47,10 @@ const orgJsonLd = {
 };
 
 export default function Home() {
+  const { t } = useI18n();
   useSEO({
-    title: "INAREF — Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle",
-    description: "Centre de référence en neurosciences et rééducation fonctionnelle à Yaoundé, Cameroun. Neurologie adulte & pédiatrique, rééducation, kinésithérapie. RDV : (+237) 657 751 413.",
+    title: t("home.seo.title"),
+    description: t("home.seo.description"),
     canonical: "/",
     jsonLd: orgJsonLd,
   });

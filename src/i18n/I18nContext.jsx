@@ -1,0 +1,55 @@
+import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import fr from "@/locales/fr.json";
+import en from "@/locales/en.json";
+
+const translations = { fr, en };
+const STORAGE_KEY = "inaref_lang";
+const SUPPORTED = ["fr", "en"];
+
+function detectLocale() {
+  if (typeof window === "undefined") return "fr";
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored && SUPPORTED.includes(stored)) return stored;
+  } catch {}
+  const nav = (navigator.language || "fr").toLowerCase();
+  return nav.startsWith("en") ? "en" : "fr";
+}
+
+const I18nContext = createContext(null);
+
+function resolve(dict, key) {
+  if (!dict || !key) return undefined;
+  return key.split(".").reduce((acc, part) => (acc == null ? acc : acc[part]), dict);
+}
+
+function interpolate(str, params) {
+  if (!params) return str;
+  return str.replace(/\{(\w+)\}/g, (_, k) => (params[k] != null ? String(params[k]) : `{${k}}`));
+}
+
+export function I18nProvider({ children }) {
+  const [locale, setLocaleState] = useState(() => detectLocale());
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    try { localStorage.setItem(STORAGE_KEY, locale); } catch {}
+  }, [locale]);
+
+  const setLocale = useCallback((l) => { if (SUPPORTED.includes(l)) setLocaleState(l); }, []);
+
+  const t = useCallback((key, params) => {
+    const val = resolve(translations[locale], key);
+    if (val == null) return key;
+    if (typeof val === "string") return interpolate(val, params);
+    return val;
+  }, [locale]);
+
+  return <I18nContext.Provider value={{ locale, setLocale, t }}>{children}</I18nContext.Provider>;
+}
+
+export function useI18n() {
+  const ctx = useContext(I18nContext);
+  if (!ctx) return { locale: "fr", setLocale: () => {}, t: (k) => k };
+  return ctx;
+}

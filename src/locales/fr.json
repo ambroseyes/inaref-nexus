@@ -1,0 +1,200 @@
+{
+  "common": {
+    "bookAppointment": "Prendre rendez-vous",
+    "learnMore": "En savoir plus",
+    "loading": "Chargement...",
+    "search": "Rechercher"
+  },
+  "nav": {
+    "home": "Accueil",
+    "institution": "L'Institution",
+    "services": "Services",
+    "doctors": "Médecins",
+    "training": "Formation",
+    "news": "Actualités",
+    "resources": "Ressources",
+    "contact": "Contact",
+    "appointment": "Rendez-vous",
+    "search": "Rechercher",
+    "searchHint": "Appuyez sur Échap pour fermer",
+    "topbar": {
+      "hours": "Lun-Ven : 8h-17h | Sam : 8h-13h",
+      "location": "Odza, Yaoundé, Cameroun"
+    },
+    "servicesMenu": {
+      "seeAll": "Voir tous les services →",
+      "book": "Prendre rendez-vous",
+      "depts": {
+        "general": { "label": "Médecine Générale", "items": ["Consultations externes", "Soins infirmiers", "Soins ambulatoires"] },
+        "neuroAdult": { "label": "Neurologie Adulte", "items": ["Consultation", "Neuromodulation", "Échographie vasculaire", "Neurophysiologie", "Diététique & neuronutrition"] },
+        "neuroPedia": { "label": "Neurologie Pédiatrique", "items": ["Consultation pédiatrique", "Unité d'EEG"] },
+        "reeducAdult": { "label": "Rééducation Adulte & Gériatrie", "items": ["Kinésithérapie adulte", "Massothérapie", "Ergothérapie", "Mémoire & cognition"] },
+        "reeducPedia": { "label": "Rééducation Pédiatrique", "items": ["Kinésithérapie pédiatrique", "Psychomotricité", "Orthophonie"] },
+        "reeducOsteo": { "label": "Rééducation Ostéoarticulaire", "items": ["Kinésithérapie adulte", "Mécanothérapie"] }
+      }
+    },
+    "resourcesMenu": {
+      "patientJourney": "Parcours patient",
+      "patientResources": "Ressources patients",
+      "research": "Recherche & Publications",
+      "gallery": "Galerie",
+      "faq": "FAQ",
+      "careers": "Carrières"
+    }
+  },
+  "footer": {
+    "newsletter": {
+      "title": "Restez informé",
+      "desc": "Actualités, événements et avancées médicales directement dans votre boîte mail.",
+      "placeholder": "Votre adresse email",
+      "successTitle": "Inscription confirmée",
+      "successDesc": "Vous recevrez nos dernières actualités.",
+      "errorTitle": "Erreur",
+      "errorDesc": "Une erreur est survenue. Veuillez réessayer.",
+      "invalid": "Email invalide",
+      "invalidDesc": "Veuillez saisir une adresse email valide."
+    },
+    "brand": {
+      "desc": "Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle. Centre de référence en neurosciences et rééducation en Afrique Centrale."
+    },
+    "servicesTitle": "Nos services",
+    "services": ["Médecine Générale", "Neurologie Adulte", "Neurologie Pédiatrique", "Rééducation Adulte", "Rééducation Pédiatrique", "Rééducation Ostéoarticulaire"],
+    "linksTitle": "Liens utiles",
+    "links": {
+      "institution": "L'institution",
+      "training": "Centre de formation",
+      "team": "Notre équipe",
+      "appointment": "Prendre rendez-vous",
+      "news": "Actualités",
+      "patientResources": "Ressources patients",
+      "research": "Recherche & Publications",
+      "gallery": "Galerie",
+      "careers": "Carrières",
+      "knowledge": "Centre de connaissances",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "sitemap": "Plan du site"
+    },
+    "contactTitle": "Contact",
+    "contact": {
+      "address": "Odza, Yaoundé",
+      "country": "Cameroun",
+      "hoursLabel": "Horaires",
+      "hours1": "Lun-Ven : 8h00 – 17h00",
+      "hours2": "Samedi : 8h00 – 13h00"
+    },
+    "bottom": {
+      "copyright": "© {year} INAREF — Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle. Tous droits réservés.",
+      "madeBy": "Site réalisé par",
+      "sitemap": "Plan du site",
+      "contact": "Contact",
+      "admin": "Admin"
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "INAREF — Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle",
+      "description": "Centre de référence en neurosciences et rééducation fonctionnelle à Yaoundé, Cameroun. Neurologie adulte & pédiatrique, rééducation, kinésithérapie. RDV : (+237) 657 751 413."
+    },
+    "hero": {
+      "badge": "Centre de référence en neurosciences — Afrique Centrale",
+      "title1": "Institut",
+      "title2": "Neuro Sciences",
+      "title3": "Appliquées et de Rééducation Fonctionnelle",
+      "desc": "Spécialisé dans la prise en charge des pathologies neurologiques, la rééducation et la réadaptation. Une approche pluridisciplinaire pour votre autonomie.",
+      "cta1": "Prendre rendez-vous",
+      "cta2": "Nos spécialités",
+      "searchPlaceholder": "Rechercher un service, un médecin...",
+      "emergenciesLabel": "Urgences & Contact",
+      "features": [
+        { "label": "Soins prodigués", "desc": "Prises en charge" },
+        { "label": "Spécialistes", "desc": "Équipe dédiée" },
+        { "label": "Satisfaction", "desc": "Qualité des soins" },
+        { "label": "Départements", "desc": "Services médicaux" }
+      ],
+      "featuredLabel": "Services phares",
+      "featuredList": ["Neurologie pédiatrique", "Neuro réhabilitation", "Rééducation Neurolocomotrice", "Réhabilitation Neuropsychologique"]
+    },
+    "stats": [
+      { "value": "268", "label": "Soins prodigués", "sub": "Prises en charge spécialisées" },
+      { "value": "99%", "label": "Taux de satisfaction", "sub": "Patients satisfaits" },
+      { "value": "17", "label": "Spécialistes", "sub": "Équipe pluridisciplinaire" },
+      { "value": "7", "label": "Départements", "sub": "Services médicaux spécialisés" }
+    ],
+    "services": {
+      "eyebrow": "Nos spécialités",
+      "title": "Services médicaux",
+      "desc": "Une offre pluridisciplinaire complète pour la prise en charge neurologique, la rééducation fonctionnelle et la réadaptation.",
+      "seeAll": "Tous les services",
+      "learnMore": "En savoir plus",
+      "depts": [
+        { "title": "Rééducation des Douleurs Neuropathiques", "desc": "Prise en charge spécialisée des douleurs neuropathiques chroniques." },
+        { "title": "Neurologie Adulte", "desc": "Consultation, neuromodulation, échographie vasculaire, neurophysiologie, diététique." },
+        { "title": "Neurologie Pédiatrique", "desc": "Consultation pédiatrique spécialisée et unité d'EEG." },
+        { "title": "Rééducation Adulte & Gériatrie", "desc": "Kinésithérapie, massothérapie, ergothérapie, mémoire et cognition." },
+        { "title": "Rééducation Pédiatrique", "desc": "Kinésithérapie, psychomotricité et orthophonie pour enfants." },
+        { "title": "Rééducation Ostéoarticulaire", "desc": "Kinésithérapie adulte et mécanothérapie pour les pathologies articulaires." }
+      ]
+    },
+    "about": {
+      "eyebrow": "Notre institution",
+      "title": "Centre de Référence en Neuro Réhabilitation — Afrique Centrale",
+      "p1": "L'INAREF est un institut multidisciplinaire spécialisé dans le handicap neurologique, centre de référence en neuro réhabilitation en Afrique Centrale. Il propose une approche originale en regroupant sur un même site un centre de prise en charge spécialisé dans la prévention et la prise en charge du handicap neurologique et un institut de formation aux sciences de la rééducation fonctionnelle, aux neurosciences rééducatives et aux sciences du vieillissement.",
+      "p2": "Notre expertise est particulièrement orientée vers la prise en charge des maladies neurologiques et de leurs conséquences handicapantes telles que les AVC, la maladie d'Alzheimer, la maladie de Parkinson, la sclérose latérale amyotrophique, le syndrome de Guillain-Barré, les traumatismes crâniens ou vertébro-médullaires.",
+      "features": [
+        "Prise en charge des pathologies neurologiques adultes et pédiatriques",
+        "Rééducation fonctionnelle pluridisciplinaire",
+        "Maladies du vieillissement et pathologies ostéoarticulaires",
+        "Réadaptation et réinsertion socio-professionnelle",
+        "Technologies avancées et protocoles validés mondialement"
+      ],
+      "cta": "Découvrir l'INAREF",
+      "satisfactionTop": "Taux de",
+      "satisfactionBottom": "satisfaction"
+    },
+    "pathway": {
+      "eyebrow": "Parcours patient",
+      "title": "Votre parcours de soins",
+      "desc": "De la consultation initiale à la réadaptation complète, nous vous accompagnons à chaque étape avec bienveillance et expertise.",
+      "stepLabel": "Étape",
+      "steps": [
+        { "title": "Consultation initiale", "desc": "Nos médecins et thérapeutes séniors évaluent votre situation pathologique et vos besoins thérapeutiques." },
+        { "title": "Diagnostic & Protocole", "desc": "Détermination du protocole de soins personnalisé avec une approche multidisciplinaire unique." },
+        { "title": "Rééducation spécialisée", "desc": "Orientation vers nos unités spécialisées où les thérapeutes appliquent et supervisent les protocoles." },
+        { "title": "Réadaptation & Suivi", "desc": "Accompagnement vers une autonomie la plus complète possible et réinsertion socio-professionnelle." }
+      ],
+      "cta": "En savoir plus sur le parcours patient"
+    },
+    "doctors": {
+      "eyebrow": "Notre équipe",
+      "title": "Nos spécialistes",
+      "desc": "Une équipe de médecins et thérapeutes experts dédiés à votre santé neurologique et fonctionnelle.",
+      "seeAll": "Voir toute l'équipe"
+    },
+    "news": {
+      "eyebrow": "Actualités",
+      "title": "Dernières nouvelles",
+      "seeAll": "Toutes les actualités",
+      "empty": "Les articles seront bientôt disponibles."
+    },
+    "newsletter": {
+      "title": "Restez connecté à l'actualité médicale",
+      "desc": "Recevez nos dernières actualités, avancées en neurosciences, conseils santé et événements directement dans votre boîte mail.",
+      "placeholder": "Votre adresse email",
+      "button": "S'inscrire",
+      "note": "Pas de spam. Désinscription possible à tout moment.",
+      "done": "Vous êtes inscrit(e) — merci !",
+      "successTitle": "Inscription confirmée !",
+      "successDesc": "Vous recevrez nos prochaines actualités médicales.",
+      "errorTitle": "Erreur",
+      "errorDesc": "Une erreur est survenue. Veuillez réessayer."
+    },
+    "cta": {
+      "eyebrow": "Votre santé, notre priorité",
+      "title": "Prenez rendez-vous avec nos spécialistes",
+      "desc": "Notre équipe de médecins et thérapeutes est prête à vous accueillir et à définir avec vous le protocole de soins le mieux adapté à votre situation.",
+      "button": "Demander un rendez-vous",
+      "tags": ["Prise en charge neurologique", "Rééducation fonctionnelle", "Équipe pluridisciplinaire", "Suivi personnalisé"]
+    }
+  }
+}

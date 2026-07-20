@@ -1,0 +1,200 @@
+{
+  "common": {
+    "bookAppointment": "Book appointment",
+    "learnMore": "Learn more",
+    "loading": "Loading...",
+    "search": "Search"
+  },
+  "nav": {
+    "home": "Home",
+    "institution": "The Institution",
+    "services": "Services",
+    "doctors": "Doctors",
+    "training": "Training",
+    "news": "News",
+    "resources": "Resources",
+    "contact": "Contact",
+    "appointment": "Appointment",
+    "search": "Search",
+    "searchHint": "Press Escape to close",
+    "topbar": {
+      "hours": "Mon-Fri: 8am-5pm | Sat: 8am-1pm",
+      "location": "Odza, Yaoundé, Cameroon"
+    },
+    "servicesMenu": {
+      "seeAll": "See all services →",
+      "book": "Book appointment",
+      "depts": {
+        "general": { "label": "General Medicine", "items": ["Outpatient consultations", "Nursing care", "Ambulatory care"] },
+        "neuroAdult": { "label": "Adult Neurology", "items": ["Consultation", "Neuromodulation", "Vascular ultrasound", "Neurophysiology", "Dietetics & neuro-nutrition"] },
+        "neuroPedia": { "label": "Pediatric Neurology", "items": ["Pediatric consultation", "EEG unit"] },
+        "reeducAdult": { "label": "Adult & Geriatric Rehab", "items": ["Adult physiotherapy", "Massage therapy", "Occupational therapy", "Memory & cognition"] },
+        "reeducPedia": { "label": "Pediatric Rehab", "items": ["Pediatric physiotherapy", "Psychomotricity", "Speech therapy"] },
+        "reeducOsteo": { "label": "Osteoarticular Rehab", "items": ["Adult physiotherapy", "Mechanotherapy"] }
+      }
+    },
+    "resourcesMenu": {
+      "patientJourney": "Patient journey",
+      "patientResources": "Patient resources",
+      "research": "Research & Publications",
+      "gallery": "Gallery",
+      "faq": "FAQ",
+      "careers": "Careers"
+    }
+  },
+  "footer": {
+    "newsletter": {
+      "title": "Stay informed",
+      "desc": "News, events and medical advances straight to your inbox.",
+      "placeholder": "Your email address",
+      "successTitle": "Subscription confirmed",
+      "successDesc": "You will receive our latest news.",
+      "errorTitle": "Error",
+      "errorDesc": "An error occurred. Please try again.",
+      "invalid": "Invalid email",
+      "invalidDesc": "Please enter a valid email address."
+    },
+    "brand": {
+      "desc": "Institute of Applied Neurosciences and Functional Rehabilitation. A reference center for neurosciences and rehabilitation in Central Africa."
+    },
+    "servicesTitle": "Our services",
+    "services": ["General Medicine", "Adult Neurology", "Pediatric Neurology", "Adult Rehabilitation", "Pediatric Rehabilitation", "Osteoarticular Rehabilitation"],
+    "linksTitle": "Useful links",
+    "links": {
+      "institution": "The institution",
+      "training": "Training center",
+      "team": "Our team",
+      "appointment": "Book appointment",
+      "news": "News",
+      "patientResources": "Patient resources",
+      "research": "Research & Publications",
+      "gallery": "Gallery",
+      "careers": "Careers",
+      "knowledge": "Knowledge center",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "sitemap": "Sitemap"
+    },
+    "contactTitle": "Contact",
+    "contact": {
+      "address": "Odza, Yaoundé",
+      "country": "Cameroon",
+      "hoursLabel": "Opening hours",
+      "hours1": "Mon-Fri: 8:00am – 5:00pm",
+      "hours2": "Saturday: 8:00am – 1:00pm"
+    },
+    "bottom": {
+      "copyright": "© {year} INAREF — Institute of Applied Neurosciences and Functional Rehabilitation. All rights reserved.",
+      "madeBy": "Website by",
+      "sitemap": "Sitemap",
+      "contact": "Contact",
+      "admin": "Admin"
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "INAREF — Institute of Applied Neurosciences and Functional Rehabilitation",
+      "description": "Reference center for neurosciences and functional rehabilitation in Yaoundé, Cameroon. Adult & pediatric neurology, rehabilitation, physiotherapy. Appointment: (+237) 657 751 413."
+    },
+    "hero": {
+      "badge": "Reference center for neurosciences — Central Africa",
+      "title1": "Institute of",
+      "title2": "Neuro Sciences",
+      "title3": "Applied and Functional Rehabilitation",
+      "desc": "Specialized in the management of neurological conditions, rehabilitation and functional recovery. A multidisciplinary approach for your autonomy.",
+      "cta1": "Book appointment",
+      "cta2": "Our specialties",
+      "searchPlaceholder": "Search a service, a doctor...",
+      "emergenciesLabel": "Emergencies & Contact",
+      "features": [
+        { "label": "Treatments delivered", "desc": "Care provided" },
+        { "label": "Specialists", "desc": "Dedicated team" },
+        { "label": "Satisfaction", "desc": "Quality of care" },
+        { "label": "Departments", "desc": "Medical services" }
+      ],
+      "featuredLabel": "Key services",
+      "featuredList": ["Pediatric neurology", "Neuro rehabilitation", "Neurolocomotor rehabilitation", "Neuropsychological rehabilitation"]
+    },
+    "stats": [
+      { "value": "268", "label": "Treatments delivered", "sub": "Specialized care" },
+      { "value": "99%", "label": "Satisfaction rate", "sub": "Satisfied patients" },
+      { "value": "17", "label": "Specialists", "sub": "Multidisciplinary team" },
+      { "value": "7", "label": "Departments", "sub": "Specialized medical services" }
+    ],
+    "services": {
+      "eyebrow": "Our specialties",
+      "title": "Medical services",
+      "desc": "A comprehensive multidisciplinary offer for neurological care, functional rehabilitation and recovery.",
+      "seeAll": "All services",
+      "learnMore": "Learn more",
+      "depts": [
+        { "title": "Neuropathic Pain Rehabilitation", "desc": "Specialized management of chronic neuropathic pain." },
+        { "title": "Adult Neurology", "desc": "Consultation, neuromodulation, vascular ultrasound, neurophysiology, dietetics." },
+        { "title": "Pediatric Neurology", "desc": "Specialized pediatric consultation and EEG unit." },
+        { "title": "Adult & Geriatric Rehab", "desc": "Physiotherapy, massage therapy, occupational therapy, memory and cognition." },
+        { "title": "Pediatric Rehab", "desc": "Physiotherapy, psychomotricity and speech therapy for children." },
+        { "title": "Osteoarticular Rehab", "desc": "Adult physiotherapy and mechanotherapy for articular conditions." }
+      ]
+    },
+    "about": {
+      "eyebrow": "Our institution",
+      "title": "Reference Center for Neuro Rehabilitation — Central Africa",
+      "p1": "INAREF is a multidisciplinary institute specialized in neurological disability, a reference center for neuro rehabilitation in Central Africa. It offers an original approach by bringing together on one site a specialized care center for the prevention and management of neurological disability and a training institute for functional rehabilitation sciences, educational neurosciences and aging sciences.",
+      "p2": "Our expertise is particularly focused on the management of neurological diseases and their disabling consequences such as stroke, Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, Guillain-Barré syndrome, cranial or spinal cord trauma.",
+      "features": [
+        "Management of adult and pediatric neurological conditions",
+        "Multidisciplinary functional rehabilitation",
+        "Aging diseases and osteoarticular conditions",
+        "Rehabilitation and socio-professional reintegration",
+        "Advanced technologies and globally validated protocols"
+      ],
+      "cta": "Discover INAREF",
+      "satisfactionTop": "Satisfaction",
+      "satisfactionBottom": "rate"
+    },
+    "pathway": {
+      "eyebrow": "Patient journey",
+      "title": "Your care journey",
+      "desc": "From the initial consultation to full rehabilitation, we support you at every step with care and expertise.",
+      "stepLabel": "Step",
+      "steps": [
+        { "title": "Initial consultation", "desc": "Our senior physicians and therapists assess your condition and therapeutic needs." },
+        { "title": "Diagnosis & Protocol", "desc": "Determination of a personalized care protocol with a unique multidisciplinary approach." },
+        { "title": "Specialized rehabilitation", "desc": "Orientation to our specialized units where therapists apply and supervise the protocols." },
+        { "title": "Rehabilitation & Follow-up", "desc": "Support towards the fullest possible autonomy and socio-professional reintegration." }
+      ],
+      "cta": "Learn more about the patient journey"
+    },
+    "doctors": {
+      "eyebrow": "Our team",
+      "title": "Our specialists",
+      "desc": "A team of expert physicians and therapists dedicated to your neurological and functional health.",
+      "seeAll": "See the whole team"
+    },
+    "news": {
+      "eyebrow": "News",
+      "title": "Latest news",
+      "seeAll": "All news",
+      "empty": "Articles will be available soon."
+    },
+    "newsletter": {
+      "title": "Stay connected to medical news",
+      "desc": "Receive our latest news, neuroscience advances, health tips and events directly in your inbox.",
+      "placeholder": "Your email address",
+      "button": "Subscribe",
+      "note": "No spam. Unsubscribe at any time.",
+      "done": "You are subscribed — thank you!",
+      "successTitle": "Subscription confirmed!",
+      "successDesc": "You will receive our upcoming medical news.",
+      "errorTitle": "Error",
+      "errorDesc": "An error occurred. Please try again."
+    },
+    "cta": {
+      "eyebrow": "Your health, our priority",
+      "title": "Book an appointment with our specialists",
+      "desc": "Our team of physicians and therapists is ready to welcome you and define the care protocol best suited to your situation.",
+      "button": "Request an appointment",
+      "tags": ["Neurological care", "Functional rehabilitation", "Multidisciplinary team", "Personalized follow-up"]
+    }
+  }
+}

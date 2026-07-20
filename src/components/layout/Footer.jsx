@@ -1,14 +1,16 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Facebook, Linkedin, Twitter, ArrowRight, Heart } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook, Linkedin, Twitter, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { insertNewsletter } from "@/lib/supabaseApi";
 import { useToast } from "@/components/ui/use-toast";
+import { useI18n } from "@/i18n/I18nContext";
 
 const LOGO = "https://centre.inaref.com/wp-content/uploads/2022/12/sans-fond.png";
 
 export default function Footer() {
+  const { t } = useI18n();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
@@ -16,20 +18,38 @@ export default function Footer() {
   const handleNewsletter = async (e) => {
     e.preventDefault();
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      toast({ title: "Email invalide", description: "Veuillez saisir une adresse email valide.", variant: "destructive" });
+      toast({ title: t("footer.newsletter.invalid"), description: t("footer.newsletter.invalidDesc"), variant: "destructive" });
       return;
     }
     setLoading(true);
     try {
       await insertNewsletter(email);
-      toast({ title: "Inscription confirmée", description: "Vous recevrez nos dernières actualités." });
+      toast({ title: t("footer.newsletter.successTitle"), description: t("footer.newsletter.successDesc") });
       setEmail("");
     } catch {
-      toast({ title: "Erreur", description: "Une erreur est survenue. Veuillez réessayer.", variant: "destructive" });
+      toast({ title: t("footer.newsletter.errorTitle"), description: t("footer.newsletter.errorDesc"), variant: "destructive" });
     } finally {
       setLoading(false);
     }
   };
+
+  const year = new Date().getFullYear();
+  const services = t("footer.services");
+  const linksColA = [
+    { label: t("footer.links.institution"), path: "/a-propos" },
+    { label: t("footer.links.training"), path: "/centre-de-formation" },
+    { label: t("footer.links.team"), path: "/medecins" },
+    { label: t("footer.links.gallery"), path: "/gallery" },
+    { label: t("footer.links.careers"), path: "/careers" },
+  ];
+  const linksColB = [
+    { label: t("footer.links.appointment"), path: "/rendez-vous" },
+    { label: t("footer.links.patientResources"), path: "/patient-resources" },
+    { label: t("footer.links.research"), path: "/research" },
+    { label: t("footer.links.news"), path: "/actualites" },
+    { label: t("footer.links.sitemap"), path: "/sitemap" },
+    { label: t("footer.links.contact"), path: "/contact" },
+  ];
 
   return (
     <footer className="bg-synapse-deep text-white">
@@ -37,13 +57,13 @@ export default function Footer() {
       <div className="border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-heading text-xl font-bold">Restez informé</h3>
-            <p className="text-white/60 text-sm font-body mt-1">Actualités, événements et avancées médicales directement dans votre boîte mail.</p>
+            <h3 className="font-heading text-xl font-bold">{t("footer.newsletter.title")}</h3>
+            <p className="text-white/60 text-sm font-body mt-1">{t("footer.newsletter.desc")}</p>
           </div>
           <form onSubmit={handleNewsletter} className="flex gap-3 w-full lg:w-auto">
             <Input
               type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-              placeholder="Votre adresse email"
+              placeholder={t("footer.newsletter.placeholder")}
               className="bg-white/10 border-white/20 text-white placeholder:text-white/40 rounded-full h-11 w-full lg:w-72 font-body"
             />
             <Button type="submit" disabled={loading} className="bg-[#00D1FF] hover:bg-[#00D1FF]/90 text-synapse-deep font-semibold rounded-full px-6 h-11 shrink-0 font-body">
@@ -59,9 +79,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <img src={LOGO} alt="INAREF" className="h-12 w-auto object-contain brightness-200 mb-5" onError={(e) => e.target.style.display = 'none'} />
-            <p className="text-white/60 text-sm leading-relaxed font-body max-w-xs">
-              Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle. Centre de référence en neurosciences et rééducation en Afrique Centrale.
-            </p>
+            <p className="text-white/60 text-sm leading-relaxed font-body max-w-xs">{t("footer.brand.desc")}</p>
             <div className="flex items-center gap-3 mt-6">
               <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-[#00D1FF]/20 transition-colors">
                 <Facebook className="w-4 h-4 text-white/70" />
@@ -77,9 +95,9 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-heading font-semibold text-white mb-5">Nos services</h4>
+            <h4 className="font-heading font-semibold text-white mb-5">{t("footer.servicesTitle")}</h4>
             <ul className="space-y-2.5">
-              {["Médecine Générale", "Neurologie Adulte", "Neurologie Pédiatrique", "Rééducation Adulte", "Rééducation Pédiatrique", "Rééducation Ostéoarticulaire"].map((s) => (
+              {services.map((s) => (
                 <li key={s}><Link to="/services" className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">{s}</Link></li>
               ))}
             </ul>
@@ -87,28 +105,15 @@ export default function Footer() {
 
           {/* Navigation */}
           <div className="lg:col-span-2">
-            <h4 className="font-heading font-semibold text-white mb-5">Liens utiles</h4>
+            <h4 className="font-heading font-semibold text-white mb-5">{t("footer.linksTitle")}</h4>
             <div className="grid grid-cols-2 gap-x-8 gap-y-2.5">
               <ul className="space-y-2.5">
-                {[
-                  { label: "L'institution", path: "/a-propos" },
-                  { label: "Centre de formation", path: "/centre-de-formation" },
-                  { label: "Notre équipe", path: "/medecins" },
-                  { label: "Galerie", path: "/gallery" },
-                  { label: "Carrières", path: "/careers" },
-                ].map((item) => (
+                {linksColA.map((item) => (
                   <li key={item.path}><Link to={item.path} className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">{item.label}</Link></li>
                 ))}
               </ul>
               <ul className="space-y-2.5">
-                {[
-                  { label: "Prendre rendez-vous", path: "/rendez-vous" },
-                  { label: "Ressources patients", path: "/patient-resources" },
-                  { label: "Recherche & Publications", path: "/research" },
-                  { label: "Actualités", path: "/actualites" },
-                  { label: "Plan du site", path: "/sitemap" },
-                  { label: "Contact", path: "/contact" },
-                ].map((item) => (
+                {linksColB.map((item) => (
                   <li key={item.path}><Link to={item.path} className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">{item.label}</Link></li>
                 ))}
               </ul>
@@ -117,11 +122,11 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-heading font-semibold text-white mb-5">Contact</h4>
+            <h4 className="font-heading font-semibold text-white mb-5">{t("footer.contactTitle")}</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#00D1FF] shrink-0 mt-0.5" />
-                <span className="text-white/60 text-sm font-body">Odza, Yaoundé<br />Cameroun</span>
+                <span className="text-white/60 text-sm font-body">{t("footer.contact.address")}<br />{t("footer.contact.country")}</span>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="w-4 h-4 text-[#00D1FF] shrink-0 mt-0.5" />
@@ -136,9 +141,9 @@ export default function Footer() {
               </li>
             </ul>
             <div className="mt-6 p-4 rounded-xl bg-white/5 border border-white/10">
-              <p className="text-xs text-white/40 font-body uppercase tracking-wider mb-1">Horaires</p>
-              <p className="text-white/70 text-sm font-body">Lun-Ven : 8h00 – 17h00</p>
-              <p className="text-white/70 text-sm font-body">Samedi : 8h00 – 13h00</p>
+              <p className="text-xs text-white/40 font-body uppercase tracking-wider mb-1">{t("footer.contact.hoursLabel")}</p>
+              <p className="text-white/70 text-sm font-body">{t("footer.contact.hours1")}</p>
+              <p className="text-white/70 text-sm font-body">{t("footer.contact.hours2")}</p>
             </div>
           </div>
         </div>
@@ -148,23 +153,21 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex flex-col sm:flex-row items-center gap-3">
-            <p className="text-white/40 text-xs font-body">
-              © {new Date().getFullYear()} INAREF — Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle. Tous droits réservés.
-            </p>
+            <p className="text-white/40 text-xs font-body">{t("footer.bottom.copyright", { year })}</p>
             <span className="hidden sm:block text-white/20">·</span>
             <p className="text-white/30 text-xs font-body">
-              Site réalisé par{" "}
+              {t("footer.bottom.madeBy")}{" "}
               <a href="https://dyvixitsolutions.com" target="_blank" rel="noreferrer" className="text-[#00D1FF]/60 hover:text-[#00D1FF] transition-colors underline underline-offset-2">
                 D'Yvix IT Solutions
               </a>
             </p>
           </div>
           <div className="flex items-center gap-4">
-            <Link to="/sitemap" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">Plan du site</Link>
+            <Link to="/sitemap" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.sitemap")}</Link>
             <span className="text-white/20">·</span>
-            <Link to="/contact" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">Contact</Link>
+            <Link to="/contact" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.contact")}</Link>
             <span className="text-white/20">·</span>
-            <Link to="/admin" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">Admin</Link>
+            <Link to="/admin" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.admin")}</Link>
           </div>
         </div>
       </div>

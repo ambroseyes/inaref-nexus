@@ -4,42 +4,13 @@ import { Menu, X, Phone, Mail, ChevronDown, Calendar, Search } from "lucide-reac
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import GlobalSearchBar from "@/components/search/GlobalSearchBar";
+import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
+import { useI18n } from "@/i18n/I18nContext";
 
 const LOGO = "https://centre.inaref.com/wp-content/uploads/2022/12/sans-fond.png";
 
-const servicesMenu = [
-  { label: "Médecine Générale", items: ["Consultations externes", "Soins infirmiers", "Soins ambulatoires"] },
-  { label: "Neurologie Adulte", items: ["Consultation", "Neuromodulation", "Échographie vasculaire", "Neurophysiologie", "Diététique & neuronutrition"] },
-  { label: "Neurologie Pédiatrique", items: ["Consultation pédiatrique", "Unité d'EEG"] },
-  { label: "Rééducation Adulte & Gériatrie", items: ["Kinésithérapie adulte", "Massothérapie", "Ergothérapie", "Mémoire & cognition"] },
-  { label: "Rééducation Pédiatrique", items: ["Kinésithérapie pédiatrique", "Psychomotricité", "Orthophonie"] },
-  { label: "Rééducation Ostéoarticulaire", items: ["Kinésithérapie adulte", "Mécanothérapie"] },
-];
-
-const mainNav = [
-  { label: "Accueil", path: "/" },
-  { label: "L'Institution", path: "/a-propos" },
-  { label: "Services", path: "/services", hasDropdown: true, dropdownKey: "services", items: servicesMenu },
-  { label: "Médecins", path: "/medecins" },
-  { label: "Formation", path: "/centre-de-formation" },
-  { label: "Actualités", path: "/actualites" },
-  {
-    label: "Ressources",
-    hasDropdown: true,
-    dropdownKey: "resources",
-    items: [
-      { label: "Parcours patient", path: "/parcours-patient" },
-      { label: "Ressources patients", path: "/patient-resources" },
-      { label: "Recherche & Publications", path: "/research" },
-      { label: "Galerie", path: "/gallery" },
-      { label: "FAQ", path: "/faq" },
-      { label: "Carrières", path: "/careers" },
-    ],
-  },
-  { label: "Contact", path: "/contact" },
-];
-
 export default function Navbar() {
+  const { t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
@@ -47,6 +18,29 @@ export default function Navbar() {
   const location = useLocation();
   const dropdownRef = useRef(null);
   const timerRef = useRef(null);
+
+  const servicesMenu = Object.values(t("nav.servicesMenu.depts"));
+
+  const mainNav = [
+    { label: t("nav.home"), path: "/" },
+    { label: t("nav.institution"), path: "/a-propos" },
+    { label: t("nav.services"), path: "/services", hasDropdown: true, dropdownKey: "services", items: servicesMenu },
+    { label: t("nav.doctors"), path: "/medecins" },
+    { label: t("nav.training"), path: "/centre-de-formation" },
+    { label: t("nav.news"), path: "/actualites" },
+    {
+      label: t("nav.resources"), hasDropdown: true, dropdownKey: "resources",
+      items: [
+        { label: t("nav.resourcesMenu.patientJourney"), path: "/parcours-patient" },
+        { label: t("nav.resourcesMenu.patientResources"), path: "/patient-resources" },
+        { label: t("nav.resourcesMenu.research"), path: "/research" },
+        { label: t("nav.resourcesMenu.gallery"), path: "/gallery" },
+        { label: t("nav.resourcesMenu.faq"), path: "/faq" },
+        { label: t("nav.resourcesMenu.careers"), path: "/careers" },
+      ],
+    },
+    { label: t("nav.contact"), path: "/contact" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -86,9 +80,9 @@ export default function Navbar() {
             </a>
           </div>
           <div className="flex items-center gap-4">
-            <span>Lun-Ven : 8h-17h | Sam : 8h-13h</span>
+            <span>{t("nav.topbar.hours")}</span>
             <span className="text-white/30">|</span>
-            <span>Odza, Yaoundé, Cameroun</span>
+            <span>{t("nav.topbar.location")}</span>
           </div>
         </div>
       </div>
@@ -124,8 +118,8 @@ export default function Navbar() {
                               </div>
                             ))}
                             <div className="col-span-3 pt-4 border-t border-border/50 flex items-center justify-between">
-                              <Link to="/services" className="text-synapse-deep font-semibold text-sm font-body hover:text-[#00D1FF] transition-colors">Voir tous les services →</Link>
-                              <Link to="/rendez-vous"><Button size="sm" className="bg-synapse-deep text-white rounded-full font-body text-xs">Prendre rendez-vous</Button></Link>
+                              <Link to="/services" className="text-synapse-deep font-semibold text-sm font-body hover:text-[#00D1FF] transition-colors">{t("nav.servicesMenu.seeAll")}</Link>
+                              <Link to="/rendez-vous"><Button size="sm" className="bg-synapse-deep text-white rounded-full font-body text-xs">{t("nav.servicesMenu.book")}</Button></Link>
                             </div>
                           </motion.div>
                         ) : (
@@ -151,12 +145,13 @@ export default function Navbar() {
 
             {/* CTA + mobile toggle */}
             <div className="flex items-center gap-3">
-              <button onClick={() => setSearchOpen(true)} aria-label="Rechercher" className="hidden lg:flex w-9 h-9 items-center justify-center rounded-xl text-synapse-slate hover:text-synapse-deep hover:bg-synapse-linen transition-colors">
+              <LanguageSwitcher className="hidden sm:inline-flex" />
+              <button onClick={() => setSearchOpen(true)} aria-label={t("nav.search")} className="hidden lg:flex w-9 h-9 items-center justify-center rounded-xl text-synapse-slate hover:text-synapse-deep hover:bg-synapse-linen transition-colors">
                 <Search className="w-4 h-4" />
               </button>
               <Link to="/rendez-vous" className="hidden lg:block">
                 <Button size="sm" className="bg-synapse-deep hover:bg-synapse-deep/90 text-white rounded-full px-5 font-body text-sm">
-                  <Calendar className="w-4 h-4 mr-1.5" /> Rendez-vous
+                  <Calendar className="w-4 h-4 mr-1.5" /> {t("nav.appointment")}
                 </Button>
               </Link>
               <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl hover:bg-synapse-linen transition-colors text-synapse-deep">
@@ -175,7 +170,7 @@ export default function Navbar() {
               <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.2 }}
                 className="w-full max-w-2xl">
                 <GlobalSearchBar onClose={() => setSearchOpen(false)} />
-                <p className="text-center text-white/50 text-xs font-body mt-3">Appuyez sur Échap pour fermer</p>
+                <p className="text-center text-white/50 text-xs font-body mt-3">{t("nav.searchHint")}</p>
               </motion.div>
             </motion.div>
           )}
@@ -204,11 +199,12 @@ export default function Navbar() {
                   )
                 )}
                 <div className="pt-3 border-t border-border/50 mt-2 space-y-2">
+                  <div className="px-4"><LanguageSwitcher /></div>
                   <a href="tel:+237657751413" className="flex items-center gap-2 px-4 py-2 text-sm text-synapse-slate font-body">
                     <Phone className="w-4 h-4 text-[#00D1FF]" /> (+237) 657 751 413
                   </a>
                   <Link to="/rendez-vous">
-                    <Button className="w-full bg-synapse-deep text-white rounded-xl font-body">Prendre rendez-vous</Button>
+                    <Button className="w-full bg-synapse-deep text-white rounded-xl font-body">{t("nav.servicesMenu.book")}</Button>
                   </Link>
                 </div>
               </div>

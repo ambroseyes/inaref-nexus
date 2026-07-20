@@ -1,15 +1,14 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Users, Award, Stethoscope, Heart } from "lucide-react";
+import { useI18n } from "@/i18n/I18nContext";
 
-const stats = [
-  { icon: Stethoscope, value: "268", label: "Soins prodigués", sub: "Prises en charge spécialisées" },
-  { icon: Award, value: "99%", label: "Taux de satisfaction", sub: "Patients satisfaits" },
-  { icon: Users, value: "17", label: "Spécialistes", sub: "Équipe pluridisciplinaire" },
-  { icon: Heart, value: "7", label: "Départements", sub: "Services médicaux spécialisés" },
-];
+const ICONS = [Stethoscope, Award, Users, Heart];
 
 export default function StatsStrip() {
+  const { t } = useI18n();
+  const stats = t("home.stats").map((stat, i) => ({ ...stat, icon: ICONS[i] }));
+
   return (
     <section className="bg-white border-b border-border/50">
       <div className="max-w-7xl mx-auto px-6 py-10">

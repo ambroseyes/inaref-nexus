@@ -4,6 +4,7 @@ import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
+import { I18nProvider } from '@/i18n/I18nContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 import RedirectHandler from '@/components/RedirectHandler';
@@ -124,6 +125,7 @@ const AuthenticatedApp = () => {
 
 function App() {
   return (
+    <I18nProvider>
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
         <Router>
@@ -134,6 +136,7 @@ function App() {
         <Toaster />
       </QueryClientProvider>
     </AuthProvider>
+    </I18nProvider>
   )
 }
 
