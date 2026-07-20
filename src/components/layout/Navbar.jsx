@@ -18,9 +18,16 @@ const servicesMenu = [
 
 const mainNav = [
   { label: "Accueil", path: "/" },
-  { label: "À propos", path: "/a-propos" },
-  { label: "Centre médical", path: "/centre-medical" },
-  { label: "Services", path: "/services", hasDropdown: true },
+  {
+    label: "L'Institution",
+    hasDropdown: true,
+    dropdownKey: "institution",
+    items: [
+      { label: "À propos", path: "/a-propos" },
+      { label: "Centre médical", path: "/centre-medical" },
+    ],
+  },
+  { label: "Services", path: "/services", hasDropdown: true, dropdownKey: "services", items: servicesMenu },
   { label: "Médecins", path: "/medecins" },
   { label: "Actualités", path: "/actualites" },
   { label: "Contact", path: "/contact" },
@@ -29,10 +36,10 @@ const mainNav = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
-  const servicesRef = useRef(null);
+  const dropdownRef = useRef(null);
   const timerRef = useRef(null);
 
   useEffect(() => {
@@ -49,12 +56,12 @@ export default function Navbar() {
     return () => document.removeEventListener("keydown", onKey);
   }, [searchOpen]);
 
-  const handleServicesEnter = () => {
+  const handleDropdownEnter = (key) => {
     clearTimeout(timerRef.current);
-    setServicesOpen(true);
+    setOpenDropdown(key);
   };
-  const handleServicesLeave = () => {
-    timerRef.current = setTimeout(() => setServicesOpen(false), 200);
+  const handleDropdownLeave = () => {
+    timerRef.current = setTimeout(() => setOpenDropdown(null), 200);
   };
 
   const isActive = (path) => path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
@@ -93,27 +100,38 @@ export default function Navbar() {
             <nav className="hidden lg:flex items-center gap-1">
               {mainNav.map((item) =>
                 item.hasDropdown ? (
-                  <div key={item.path} ref={servicesRef} onMouseEnter={handleServicesEnter} onMouseLeave={handleServicesLeave} className="relative">
-                    <button className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium font-body transition-colors ${isActive(item.path) ? "text-synapse-deep bg-synapse-linen" : "text-synapse-slate hover:text-synapse-deep hover:bg-synapse-linen"}`}>
-                      {item.label} <ChevronDown className={`w-3.5 h-3.5 transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
+                  <div key={item.dropdownKey} onMouseEnter={() => handleDropdownEnter(item.dropdownKey)} onMouseLeave={handleDropdownLeave} className="relative">
+                    <button className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium font-body transition-colors ${(item.path ? isActive(item.path) : item.items.some((i) => isActive(i.path))) ? "text-synapse-deep bg-synapse-linen" : "text-synapse-slate hover:text-synapse-deep hover:bg-synapse-linen"}`}>
+                      {item.label} <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openDropdown === item.dropdownKey ? "rotate-180" : ""}`} />
                     </button>
                     <AnimatePresence>
-                      {servicesOpen && (
-                        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.15 }}
-                          className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] bg-white rounded-2xl shadow-2xl border border-border/50 p-6 grid grid-cols-3 gap-4">
-                          {servicesMenu.map((dept) => (
-                            <div key={dept.label}>
-                              <Link to="/services" className="text-synapse-deep font-semibold text-xs uppercase tracking-wide font-body hover:text-[#00D1FF] transition-colors block mb-2">{dept.label}</Link>
-                              {dept.items.map((s) => (
-                                <Link key={s} to="/services" className="block text-synapse-slate text-xs py-0.5 hover:text-[#00D1FF] transition-colors font-body">— {s}</Link>
-                              ))}
+                      {openDropdown === item.dropdownKey && (
+                        item.dropdownKey === "services" ? (
+                          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.15 }}
+                            className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] bg-white rounded-2xl shadow-2xl border border-border/50 p-6 grid grid-cols-3 gap-4">
+                            {servicesMenu.map((dept) => (
+                              <div key={dept.label}>
+                                <Link to="/services" className="text-synapse-deep font-semibold text-xs uppercase tracking-wide font-body hover:text-[#00D1FF] transition-colors block mb-2">{dept.label}</Link>
+                                {dept.items.map((s) => (
+                                  <Link key={s} to="/services" className="block text-synapse-slate text-xs py-0.5 hover:text-[#00D1FF] transition-colors font-body">— {s}</Link>
+                                ))}
+                              </div>
+                            ))}
+                            <div className="col-span-3 pt-4 border-t border-border/50 flex items-center justify-between">
+                              <Link to="/services" className="text-synapse-deep font-semibold text-sm font-body hover:text-[#00D1FF] transition-colors">Voir tous les services →</Link>
+                              <Link to="/rendez-vous"><Button size="sm" className="bg-synapse-deep text-white rounded-full font-body text-xs">Prendre rendez-vous</Button></Link>
                             </div>
-                          ))}
-                          <div className="col-span-3 pt-4 border-t border-border/50 flex items-center justify-between">
-                            <Link to="/services" className="text-synapse-deep font-semibold text-sm font-body hover:text-[#00D1FF] transition-colors">Voir tous les services →</Link>
-                            <Link to="/rendez-vous"><Button size="sm" className="bg-synapse-deep text-white rounded-full font-body text-xs">Prendre rendez-vous</Button></Link>
-                          </div>
-                        </motion.div>
+                          </motion.div>
+                        ) : (
+                          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.15 }}
+                            className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-border/50 p-2">
+                            {item.items.map((sub) => (
+                              <Link key={sub.path} to={sub.path} className={`block px-4 py-2.5 rounded-xl text-sm font-body transition-colors ${isActive(sub.path) ? "text-synapse-deep bg-synapse-linen" : "text-synapse-slate hover:text-synapse-deep hover:bg-synapse-linen"}`}>
+                                {sub.label}
+                              </Link>
+                            ))}
+                          </motion.div>
+                        )
                       )}
                     </AnimatePresence>
                   </div>
@@ -163,11 +181,22 @@ export default function Navbar() {
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }}
               className="lg:hidden overflow-hidden bg-white border-t border-border/50">
               <div className="px-6 py-4 flex flex-col gap-1">
-                {mainNav.map((item) => (
-                  <Link key={item.path} to={item.path} className={`px-4 py-3 rounded-xl text-sm font-medium font-body transition-colors ${isActive(item.path) ? "bg-synapse-linen text-synapse-deep" : "text-synapse-slate hover:bg-synapse-linen"}`}>
-                    {item.label}
-                  </Link>
-                ))}
+                {mainNav.map((item) =>
+                  item.hasDropdown ? (
+                    <div key={item.dropdownKey} className="py-1">
+                      <p className="px-4 py-2 text-xs font-semibold uppercase tracking-wide text-synapse-slate/60 font-body">{item.label}</p>
+                      {item.items.map((sub) => (
+                        <Link key={sub.path} to={sub.path} className={`block px-4 py-3 rounded-xl text-sm font-medium font-body transition-colors ${isActive(sub.path) ? "bg-synapse-linen text-synapse-deep" : "text-synapse-slate hover:bg-synapse-linen"}`}>
+                          {sub.label}
+                        </Link>
+                      ))}
+                    </div>
+                  ) : (
+                    <Link key={item.path} to={item.path} className={`px-4 py-3 rounded-xl text-sm font-medium font-body transition-colors ${isActive(item.path) ? "bg-synapse-linen text-synapse-deep" : "text-synapse-slate hover:bg-synapse-linen"}`}>
+                      {item.label}
+                    </Link>
+                  )
+                )}
                 <div className="pt-3 border-t border-border/50 mt-2 space-y-2">
                   <a href="tel:+237657751413" className="flex items-center gap-2 px-4 py-2 text-sm text-synapse-slate font-body">
                     <Phone className="w-4 h-4 text-[#00D1FF]" /> (+237) 657 751 413
