@@ -11,11 +11,13 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/ui/use-toast";
 import { useI18n } from "@/i18n/I18nContext";
+import downloadPatientDoc from "@/lib/patientDocDownload";
 
 const GUIDE_ICONS = [ClipboardList, Clock, FileText];
 
 export default function PatientResources() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const [cat, setCat] = useState("all");
   useSEO({ title: t("patientResources.seo.title"), description: t("patientResources.seo.description"), canonical: "/patient-resources" });
   const { toast } = useToast();
   const [form, setForm] = useState({ name: "", email: "", phone: "", reason: "" });
@@ -23,7 +25,8 @@ export default function PatientResources() {
   const upd = (f, v) => setForm((p) => ({ ...p, [f]: v }));
 
   const guides = t("patientResources.guides").map((g, i) => ({ ...g, icon: GUIDE_ICONS[i] }));
-  const documents = t("patientResources.documents");
+  const allDocs = t("patientResources.documents");
+  const filteredDocs = cat === "all" ? allDocs : allDocs.filter((d) => d.category === cat);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -82,13 +85,26 @@ export default function PatientResources() {
       <section className="py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-2xl mx-auto mb-12"><span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("patientResources.docsEyebrow")}</span><h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("patientResources.docsTitle")}</h2><p className="text-synapse-slate font-body mt-3">{t("patientResources.docsDesc")}</p></div>
+          <div className="flex flex-wrap justify-center gap-2 mb-10">
+            {[["all", t("patientResources.allCategories")], ["forms", t("patientResources.docsCategories.forms")], ["examGuides", t("patientResources.docsCategories.examGuides")], ["infoDocs", t("patientResources.docsCategories.infoDocs")]].map(([key, label]) => (
+              <button key={key} onClick={() => setCat(key)} className={`px-4 py-2 rounded-full text-sm font-body transition-colors ${cat === key ? "bg-synapse-deep text-white" : "bg-white text-synapse-slate border border-border/60 hover:border-[#00D1FF]"}`}>{label}</button>
+            ))}
+          </div>
+
           <div className="grid md:grid-cols-2 gap-5">
-            {documents.map((d, i) => (
-              <div key={i} className="bg-white rounded-2xl border border-border/50 shadow-sm p-5 flex items-center gap-4">
+            {filteredDocs.map((d, i) => (
+              <motion.div key={d.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 2) * 0.08 }} className="bg-white rounded-2xl border border-border/50 shadow-sm p-5 flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-[#00D1FF]/10 flex items-center justify-center shrink-0"><FileText className="w-6 h-6 text-[#00D1FF]" /></div>
-                <div className="flex-1 min-w-0"><div className="flex items-center gap-2"><p className="font-heading font-semibold text-synapse-deep">{d.title}</p><span className="text-[10px] bg-synapse-linen text-synapse-slate px-1.5 py-0.5 rounded font-body">PDF</span></div><p className="text-synapse-slate text-sm font-body mt-0.5">{d.desc}</p></div>
-                <Link to="/contact"><Button variant="outline" className="rounded-xl font-body shrink-0"><Download className="w-4 h-4 mr-1.5" /> {t("patientResources.requestBtn")}</Button></Link>
-              </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <p className="font-heading font-semibold text-synapse-deep">{d.title}</p>
+                    <span className="text-[10px] bg-synapse-linen text-synapse-slate px-1.5 py-0.5 rounded font-body">{t("patientResources.formatBadge")}</span>
+                    <span className="text-[10px] bg-[#00D1FF]/10 text-synapse-deep px-1.5 py-0.5 rounded font-body">{t("patientResources.freeAccess")}</span>
+                  </div>
+                  <p className="text-synapse-slate text-sm font-body mt-1">{d.desc}</p>
+                </div>
+                <Button onClick={() => downloadPatientDoc(d, locale)} variant="outline" className="rounded-xl font-body shrink-0"><Download className="w-4 h-4 mr-1.5" /> {t("patientResources.downloadBtn")}</Button>
+              </motion.div>
             ))}
           </div>
         </div>
