@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { LayoutDashboard, Calendar, Users, FileText, UserCog, Mail, Menu, X, ExternalLink, LogOut } from "lucide-react";
 import { useI18n } from "@/i18n/I18nContext";
+import { base44 } from "@/api/base44Client";
 
 export default function AdminLayout() {
   const { t } = useI18n();
@@ -41,7 +42,7 @@ export default function AdminLayout() {
 
           <div className="border-t border-white/10 pt-4 space-y-1">
             <Link to="/" target="_blank" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-white/60 hover:bg-white/10 hover:text-white transition-colors font-body"><ExternalLink className="w-4 h-4" /> {t("admin.nav.viewSite")}</Link>
-            <button onClick={async () => { const { supabase } = await import("@/lib/supabase"); await supabase.auth.signOut(); window.location.href = "/admin/login"; }} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-white/60 hover:bg-white/10 hover:text-white transition-colors font-body"><LogOut className="w-4 h-4" /> {t("admin.nav.logout")}</button>
+            <button onClick={async () => { try { await base44.auth.logout("/admin/login"); } catch { window.location.href = "/admin/login"; } }} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-white/60 hover:bg-white/10 hover:text-white transition-colors font-body"><LogOut className="w-4 h-4" /> {t("admin.nav.logout")}</button>
           </div>
         </div>
       </aside>
