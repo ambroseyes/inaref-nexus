@@ -4,12 +4,14 @@ import { ClipboardList, Stethoscope, Activity, HeartHandshake, Users, CheckCircl
 import PageBanner from "@/components/layout/PageBanner";
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
+import useSEO from "@/hooks/useSEO";
 
 const ICONS = [Phone, ClipboardList, Stethoscope, Activity, HeartHandshake, Users];
 const COLORS = ["bg-blue-50 text-blue-600", "bg-indigo-50 text-indigo-600", "bg-cyan-50 text-cyan-600", "bg-teal-50 text-teal-600", "bg-emerald-50 text-emerald-600", "bg-violet-50 text-violet-600"];
 
 export default function PatientJourney() {
   const { t } = useI18n();
+  useSEO({ title: t("patientJourney.seo.title"), description: t("patientJourney.seo.description"), canonical: "/parcours-patient" });
   const steps = t("patientJourney.steps").map((s, i) => ({ ...s, icon: ICONS[i], color: COLORS[i], step: String(i + 1).padStart(2, "0") }));
   const whatToBring = t("patientJourney.whatToBring");
 

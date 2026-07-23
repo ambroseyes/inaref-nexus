@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import ReactMarkdown from "react-markdown";
 import moment from "moment";
 import { useI18n } from "@/i18n/I18nContext";
+import useSEO from "@/hooks/useSEO";
 
 export default function ArticleDetail() {
   const { t } = useI18n();
@@ -13,6 +14,12 @@ export default function ArticleDetail() {
   const [article, setArticle] = useState(null);
   const [related, setRelated] = useState([]);
   const [loading, setLoading] = useState(true);
+  useSEO({
+    title: article ? `${article.title} — INAREF` : t("articleDetail.seo.title"),
+    description: article?.excerpt || t("articleDetail.seo.description"),
+    canonical: `/actualites/${id}`,
+    ogImage: article?.image_url,
+  });
 
   useEffect(() => {
     base44.entities.Article.get(id).then((a) => {

@@ -7,9 +7,11 @@ import { motion } from "framer-motion";
 import moment from "moment";
 import PageBanner from "@/components/layout/PageBanner";
 import { useI18n } from "@/i18n/I18nContext";
+import useSEO from "@/hooks/useSEO";
 
 export default function Articles() {
   const { t } = useI18n();
+  useSEO({ title: t("articles.seo.title"), description: t("articles.seo.description"), canonical: "/actualites" });
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");

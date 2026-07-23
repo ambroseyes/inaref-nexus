@@ -10,6 +10,7 @@ import { CheckCircle, Phone, Clock, MapPin } from "lucide-react";
 import PageBanner from "@/components/layout/PageBanner";
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
+import useSEO from "@/hooks/useSEO";
 
 const FALLBACK_SERVICES = [
   "Consultations externes", "Soins infirmiers", "Neurologie Adulte - Consultation",
@@ -19,6 +20,7 @@ const FALLBACK_SERVICES = [
 
 export default function Appointment() {
   const { t } = useI18n();
+  useSEO({ title: t("appointment.seo.title"), description: t("appointment.seo.description"), canonical: "/rendez-vous" });
   const urlParams = new URLSearchParams(window.location.search);
   const prefillService = urlParams.get("service") || "";
   const prefillTherapistId = urlParams.get("therapist_id") || "";

@@ -9,9 +9,11 @@ import { Phone, Mail, MapPin, Clock, CheckCircle, Send } from "lucide-react";
 import PageBanner from "@/components/layout/PageBanner";
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
+import useSEO from "@/hooks/useSEO";
 
 export default function Contact() {
   const { t } = useI18n();
+  useSEO({ title: t("contact.seo.title"), description: t("contact.seo.description"), canonical: "/contact" });
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);

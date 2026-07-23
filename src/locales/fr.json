@@ -244,6 +244,7 @@
     "emptySoon": "L'équipe médicale sera bientôt présentée."
   },
   "appointment": {
+    "seo": { "title": "Prendre rendez-vous — INAREF Yaoundé", "description": "Demandez un rendez-vous à l'INAREF : neurologie adulte & pédiatrique, rééducation fonctionnelle, kinésithérapie, orthophonie. Réservation en ligne, centre d'Odza, Yaoundé." },
     "eyebrow": "Rendez-vous",
     "title": "Prendre rendez-vous",
     "desc": "Remplissez le formulaire ci-dessous pour demander un rendez-vous avec nos spécialistes.",
@@ -284,6 +285,7 @@
     "emergencyCall": "Appeler maintenant"
   },
   "contact": {
+    "seo": { "title": "Contact — INAREF Yaoundé", "description": "Contactez l'INAREF à Odza, Yaoundé : téléphone, email, formulaire. Centre de référence en neurosciences et rééducation fonctionnelle. RDV : (+237) 657 751 413." },
     "eyebrow": "Contact",
     "title": "Nous contacter",
     "desc": "Nous sommes à votre écoute. N'hésitez pas à nous contacter pour toute question.",
@@ -357,6 +359,7 @@
     ]
   },
   "articles": {
+    "seo": { "title": "Actualités & santé — INAREF Yaoundé", "description": "Suivez les actualités, événements, recherches et conseils de santé de l'INAREF, centre de neurosciences et rééducation fonctionnelle à Yaoundé." },
     "eyebrow": "Blog & Actualités",
     "title": "Actualités & Articles",
     "desc": "Suivez les dernières nouvelles, événements et publications scientifiques d'INAREF.",
@@ -407,6 +410,7 @@
     "breadcrumb": "Médecins & Thérapeutes"
   },
   "articleDetail": {
+    "seo": { "title": "Article — INAREF Yaoundé", "description": "Article publié par l'INAREF, centre de neurosciences et rééducation fonctionnelle à Yaoundé." },
     "notFound": "Article non trouvé.",
     "tags": "Tags :",
     "backToNews": "Retour aux actualités",
@@ -414,6 +418,7 @@
     "breadcrumb": "Actualités"
   },
   "patientJourney": {
+    "seo": { "title": "Parcours patient — INAREF Yaoundé", "description": "Découvrez le parcours patient à l'INAREF : prise de contact, consultation, diagnostic, rééducation, réadaptation et suivi. Accompagnement pluridisciplinaire à Yaoundé." },
     "eyebrow": "Information patients",
     "title": "Votre parcours de soins",
     "desc": "De la première prise de contact à la réadaptation complète, nous vous accompagnons à chaque étape avec une approche personnalisée et pluridisciplinaire.",

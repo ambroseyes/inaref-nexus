@@ -244,6 +244,7 @@
     "emptySoon": "The medical team will be presented soon."
   },
   "appointment": {
+    "seo": { "title": "Book an appointment — INAREF Yaoundé", "description": "Request an appointment at INAREF: adult & pediatric neurology, functional rehabilitation, physiotherapy, speech therapy. Online booking, Odza center, Yaoundé." },
     "eyebrow": "Appointment",
     "title": "Book an appointment",
     "desc": "Fill out the form below to request an appointment with our specialists.",
@@ -284,6 +285,7 @@
     "emergencyCall": "Call now"
   },
   "contact": {
+    "seo": { "title": "Contact — INAREF Yaoundé", "description": "Contact INAREF in Odza, Yaoundé: phone, email, form. Reference center for neurosciences and functional rehabilitation. Appointment: (+237) 657 751 413." },
     "eyebrow": "Contact",
     "title": "Contact us",
     "desc": "We are here to listen. Do not hesitate to contact us with any question.",
@@ -357,6 +359,7 @@
     ]
   },
   "articles": {
+    "seo": { "title": "News & health — INAREF Yaoundé", "description": "Follow INAREF news, events, research and health tips from our neurosciences and functional rehabilitation center in Yaoundé." },
     "eyebrow": "Blog & News",
     "title": "News & Articles",
     "desc": "Follow the latest news, events and scientific publications from INAREF.",
@@ -407,6 +410,7 @@
     "breadcrumb": "Doctors & Therapists"
   },
   "articleDetail": {
+    "seo": { "title": "Article — INAREF Yaoundé", "description": "Article published by INAREF, neurosciences and functional rehabilitation center in Yaoundé." },
     "notFound": "Article not found.",
     "tags": "Tags:",
     "backToNews": "Back to news",
@@ -414,6 +418,7 @@
     "breadcrumb": "News"
   },
   "patientJourney": {
+    "seo": { "title": "Patient journey — INAREF Yaoundé", "description": "Discover the INAREF patient journey: contact, consultation, diagnosis, rehabilitation, recovery and follow-up. Multidisciplinary care in Yaoundé." },
     "eyebrow": "Patient information",
     "title": "Your care journey",
     "desc": "From the first contact to full rehabilitation, we support you at every step with a personalized and multidisciplinary approach.",
