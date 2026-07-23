@@ -724,10 +724,10 @@
   },
   "galleryCmp": {
     "eyebrow": "Virtual tour",
-    "title": "Our facilities & equipment",
-    "desc": "Discover our modern therapeutic spaces designed for your comfort and care excellence.",
-    "categories": { "Tous": "All", "Locaux": "Facilities", "Équipements": "Equipment" },
-    "labels": ["Consultation room", "Rehabilitation space", "Technical platform", "Physiotherapy room", "Specialized equipment", "Reception and patient areas", "Neurophysiology unit", "Imaging room", "Corridors and circulation"]
+    "title": "Equipment, rooms & environment",
+    "desc": "Discover our medical equipment, patient rooms and clinic environment, designed for your comfort and care excellence.",
+    "categories": { "Tous": "All", "Équipements": "Medical equipment", "Chambres": "Patient rooms", "Environnement": "Environment" },
+    "labels": ["EEG & neurophysiology room", "Single patient room", "Reception & lobby", "Rehabilitation platform", "Treatment room", "Waiting areas", "Neuromodulation unit", "Pediatric room", "Circulation & gardens", "Physiotherapy room", "Recovery suite", "Specialized consultation room"]
   },
   "contactMap": {
     "eyebrow": "Find us",

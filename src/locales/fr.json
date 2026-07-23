@@ -724,10 +724,10 @@
   },
   "galleryCmp": {
     "eyebrow": "Visite virtuelle",
-    "title": "Nos locaux & équipements",
-    "desc": "Découvrez nos espaces thérapeutiques modernes conçus pour votre confort et l'excellence des soins.",
-    "categories": { "Tous": "Tous", "Locaux": "Locaux", "Équipements": "Équipements" },
-    "labels": ["Salle de consultation", "Espace de rééducation", "Plateau technique", "Salle de kinésithérapie", "Matériel spécialisé", "Accueil et espaces patients", "Bloc neurophysiologie", "Salle d'imagerie", "Couloirs et circulation"]
+    "title": "Équipements, chambres & environnement",
+    "desc": "Découvrez nos équipements médicaux, nos chambres patients et l'environnement de la clinique, conçus pour votre confort et l'excellence des soins.",
+    "categories": { "Tous": "Tous", "Équipements": "Équipements médicaux", "Chambres": "Chambres patients", "Environnement": "Environnement" },
+    "labels": ["Salle d'EEG & neurophysiologie", "Chambre individuelle patient", "Hall d'accueil & réception", "Plateau de rééducation", "Chambre de soins", "Espaces d'attente", "Unité de neuromodulation", "Chambre pédiatrique", "Circulation & jardins", "Salle de kinésithérapie", "Suite de réadaptation", "Salle de consultation technique"]
   },
   "contactMap": {
     "eyebrow": "Nous trouver",
