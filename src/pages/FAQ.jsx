@@ -6,7 +6,6 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import useSEO from "@/hooks/useSEO";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { motion } from "framer-motion";
-import { base44 } from "@/api/base44Client";
 import { useI18n } from "@/i18n/I18nContext";
 
 const CATEGORY_ORDER = ["Général", "Rendez-vous", "Services", "Rééducation", "Neurologie", "Paiement", "Parcours patient"];
@@ -19,7 +18,8 @@ export default function FAQ() {
   const staticFaqs = t("faq.static");
 
   useEffect(() => {
-    base44.entities.FAQ.list("-order").then((data) => setDbFaqs(data || [])).catch(() => setDbFaqs([]));
+    // TODO: brancher la récupération des FAQ dynamiques vers ton propre backend.
+    setDbFaqs([]);
   }, []);
 
   const allFaqs = [

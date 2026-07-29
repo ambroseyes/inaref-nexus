@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { searchAll } from "@/lib/supabaseApi";
+import { searchAll } from "@/lib/api";
 import { Search, FileText, Stethoscope, User, ArrowRight, BookOpen } from "lucide-react";
 import PageBanner from "@/components/layout/PageBanner";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";

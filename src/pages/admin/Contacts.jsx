@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { adminGetContacts, adminUpdateContact } from "@/lib/supabaseApi";
+import { adminGetContacts, adminUpdateContact } from "@/lib/api";
 import { Search, Mail, Phone, Pencil, Check, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";

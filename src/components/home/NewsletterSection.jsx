@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { insertNewsletter } from "@/lib/supabaseApi";
+import { insertNewsletter } from "@/lib/api";
 import { Mail, ArrowRight, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
 import { GraduationCap, BookOpen, ChevronRight, Search, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import useSEO from "@/hooks/useSEO";
@@ -26,7 +25,9 @@ export default function TrainingCenter() {
   const [fmt, setFmt] = useState("Tous");
 
   useEffect(() => {
-    base44.entities.Training.list("order", 100).then((d) => { setTrainings((d || []).filter((tr) => tr.is_published !== false)); setLoading(false); }).catch(() => setLoading(false));
+    // TODO: brancher la récupération des formations vers ton propre backend.
+    setTrainings([]);
+    setLoading(false);
   }, []);
 
   const filtered = trainings.filter((tr) => {

@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar as CalIcon } from "lucide-react";
-import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
 import moment from "moment";
 import { useI18n } from "@/i18n/I18nContext";
+import { getArticles } from "@/lib/api";
+
+const PLACEHOLDER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23e5e7eb'/%3E%3C/svg%3E";
 
 export default function NewsPreview() {
   const { t } = useI18n();
@@ -12,7 +14,7 @@ export default function NewsPreview() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    base44.entities.Article.list("-created_date", 3).then((data) => { setArticles(data); setLoading(false); });
+    getArticles().then((d) => { setArticles((d || []).slice(0, 3)); setLoading(false); }).catch(() => setLoading(false));
   }, []);
 
   const header = (
@@ -64,7 +66,7 @@ export default function NewsPreview() {
               <Link to={`/actualites/${article.id}`} className="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 h-full">
                 <div className="aspect-video overflow-hidden">
                   <img
-                    src={article.image_url || "https://media.base44.com/images/public/6a44ed7a6016dad9508cd474/a121e149b_generated_74f727b2.png"}
+                    src={article.image_url || PLACEHOLDER_IMAGE}
                     alt={article.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />

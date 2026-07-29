@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Mail, ArrowRight, CheckCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { insertNewsletter } from "@/lib/supabaseApi";
+import { insertNewsletter } from "@/lib/api";
 import { useI18n } from "@/i18n/I18nContext";
 
 export default function NewsletterWidget({ variant = "dark" }) {

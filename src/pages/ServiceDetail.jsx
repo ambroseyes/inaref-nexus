@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
 import { ChevronRight, Calendar, Phone, ArrowLeft, ArrowRight, CheckCircle, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ReactMarkdown from "react-markdown";
@@ -11,6 +10,7 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import ServicePractitioners from "@/components/service/ServicePractitioners";
 import PatientReviews from "@/components/service/PatientReviews";
 import { useI18n } from "@/i18n/I18nContext";
+import { getService, getServices } from "@/lib/api";
 
 export default function ServiceDetail() {
   const { t } = useI18n();
@@ -22,12 +22,16 @@ export default function ServiceDetail() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    base44.entities.MedicalService.get(id).then((s) => {
+    setLoading(true);
+    getService(id).then((s) => {
       setService(s);
-      if (s.department) base44.entities.MedicalService.filter({ department: s.department }, "order", 6).then((r) => setRelated(r.filter((x) => x.id !== s.id).slice(0, 4)));
+      if (s?.department) {
+        getServices().then((all) => setRelated(all.filter((x) => x.id !== s.id && x.department === s.department).slice(0, 4)));
+      }
       setLoading(false);
-    });
-    base44.entities.FAQ.list("order", 20).then((f) => setFaqs(f || [])).catch(() => {});
+    }).catch(() => setLoading(false));
+    // TODO: brancher la récupération des FAQ vers ton propre backend (domaine pas encore prêt).
+    setFaqs([]);
   }, [id]);
 
   useSEO({

@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  user
+  admin
+}
+
+model User {
+  id                     String    @id @default(uuid())
+  name                   String?
+  email                  String    @unique
+  password               String
+  role                   Role      @default(user)
+  passwordResetTokenHash String?   @unique @map("password_reset_token_hash")
+  passwordResetExpiresAt DateTime? @map("password_reset_expires_at")
+  tokenVersion           Int       @default(0) @map("token_version")
+  createdAt              DateTime  @default(now()) @map("created_at")
+  updatedAt              DateTime  @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Service {
+  id                String   @id @default(uuid())
+  name              String
+  slug              String?
+  category          String?
+  department        String?
+  description       String?  @db.Text
+  fullContent       String?  @map("full_content") @db.LongText
+  iconName          String?  @map("icon_name")
+  imageUrl          String?  @map("image_url")
+  conditionsTreated String?  @map("conditions_treated") @db.Text
+  isFeatured        Boolean  @default(false) @map("is_featured")
+  order             Int      @default(0)
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  therapists   TherapistService[]
+  appointments Appointment[]
+
+  @@map("services")
+}
+
+model Therapist {
+  id                String   @id @default(uuid())
+  fullName          String   @map("full_name")
+  title             String?
+  specialty         String
+  specialtyCategory String?  @map("specialty_category")
+  department        String?
+  bio               String?  @db.Text
+  qualifications    String?  @db.Text
+  photoUrl          String?  @map("photo_url")
+  email             String?
+  phone             String?
+  isFeatured        Boolean  @default(false) @map("is_featured")
+  order             Int      @default(0)
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  services     TherapistService[]
+  appointments Appointment[]
+
+  @@map("therapists")
+}
+
+enum TherapistServiceStatus {
+  confirme
+  a_confirmer
+}
+
+model TherapistService {
+  id          String                 @id @default(uuid())
+  therapistId String                 @map("therapist_id")
+  serviceId   String                 @map("service_id")
+  isPrimary   Boolean                @default(false) @map("is_primary")
+  status      TherapistServiceStatus @default(a_confirmer)
+  createdAt   DateTime               @default(now()) @map("created_at")
+  updatedAt   DateTime               @updatedAt @map("updated_at")
+
+  therapist Therapist @relation(fields: [therapistId], references: [id], onDelete: Cascade)
+  service   Service   @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@map("therapist_service")
+}
+
+enum ArticleCategory {
+  Actualites @map("Actualités")
+  Evenements @map("Événements")
+  Recherche
+  Education  @map("Éducation")
+  Sante      @map("Santé")
+}
+
+model Article {
+  id          String          @id @default(uuid())
+  title       String
+  slug        String?
+  category    ArticleCategory
+  excerpt     String?
+  content     String?         @db.LongText
+  imageUrl    String?         @map("image_url")
+  author      String?
+  tags        String?
+  isPublished Boolean         @default(true) @map("is_published")
+  isFeatured  Boolean         @default(false) @map("is_featured")
+  publishDate DateTime?       @map("publish_date") @db.Date
+  createdAt   DateTime        @default(now()) @map("created_at")
+  updatedAt   DateTime        @updatedAt @map("updated_at")
+
+  @@map("articles")
+}
+
+enum Civility {
+  M    @map("M.")
+  Mme
+  Mx
+  Mlle
+  Dr   @map("Dr.")
+  Prof @map("Prof.")
+}
+
+enum AppointmentStatus {
+  pending
+  confirmed
+  cancelled
+  completed
+}
+
+model Appointment {
+  id                String            @id @default(uuid())
+  patientName       String            @map("patient_name")
+  patientPhone      String            @map("patient_phone")
+  patientEmail      String?           @map("patient_email")
+  civility          Civility?
+  service           String
+  serviceId         String?           @map("service_id")
+  therapistId       String?           @map("therapist_id")
+  preferredDate     DateTime?         @map("preferred_date") @db.Date
+  preferredTimeSlot String?           @map("preferred_time_slot")
+  notes             String?           @db.Text
+  status            AppointmentStatus @default(pending)
+  createdAt         DateTime          @default(now()) @map("created_at")
+  updatedAt         DateTime          @updatedAt @map("updated_at")
+
+  serviceRef   Service?   @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  therapistRef Therapist? @relation(fields: [therapistId], references: [id], onDelete: SetNull)
+
+  @@map("appointments")
+}

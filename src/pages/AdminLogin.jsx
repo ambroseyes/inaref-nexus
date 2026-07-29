@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Lock, Mail, Loader2, ShieldAlert } from "lucide-react";
 import { useI18n } from "@/i18n/I18nContext";
+import * as authApi from "@/lib/authApi";
 
 export default function AdminLogin() {
   const { t } = useI18n();
@@ -20,7 +20,7 @@ export default function AdminLogin() {
     setError("");
     setLoading(true);
     try {
-      await base44.auth.loginViaEmailPassword(email, password);
+      await authApi.login(email, password);
       window.location.href = "/admin";
     } catch (err) {
       setError(err.message || t("admin.login.error"));

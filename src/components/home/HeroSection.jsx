@@ -5,7 +5,9 @@ import { Calendar, ArrowRight, Phone, Search } from "lucide-react";
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
 
-const HERO_IMG = "https://centre.inaref.com/wp-content/uploads/slider/cache/1d2dc01de6faf49207e1226982924fe1/WhatsApp-Image-2022-11-04-at-10.44.43-768x512-1.jpg";
+// Photo réelle du centre (URL directe de la médiathèque, pas le cache slider fragile
+// de l'ancien site — c'est probablement ce cache expiré qui causait le hero blanc).
+const HERO_IMG = "https://centre.inaref.com/wp-content/uploads/2022/12/inaref-banner-01.jpg";
 
 export default function HeroSection() {
   const { t } = useI18n();

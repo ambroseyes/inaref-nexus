@@ -1683,7 +1683,7 @@
         {
           "ok": true,
           "label": "Admin authentication",
-          "detail": "Base44 Auth — admin role required on all /admin routes"
+          "detail": "Admin role required on all /admin routes"
         },
         {
           "ok": true,
@@ -1698,22 +1698,22 @@
         {
           "ok": true,
           "label": "Mass-assignment protection",
-          "detail": "Only allowed fields are sent to Supabase (whitelist per entity)"
+          "detail": "Only fields validated by the Zod schemas are accepted (whitelist per action)"
         },
         {
           "ok": true,
-          "label": "Server-side service_role key",
-          "detail": "SERVICE_ROLE_KEY only in backend environment variable, never exposed to the client"
+          "label": "Backend secrets",
+          "detail": "JWT_SECRET and database credentials only in environment variables, never exposed to the client"
         },
         {
-          "ok": null,
-          "label": "Supabase RLS",
-          "detail": "To audit: sensitive tables (appointments, contacts) must have public read disabled"
+          "ok": true,
+          "label": "Session cookie",
+          "detail": "JWT token stored in an httpOnly cookie (inaccessible from JavaScript), never in localStorage"
         },
         {
           "ok": null,
           "label": "Admin MFA",
-          "detail": "Supabase Auth MFA API available — enable in V2 (prepare in Settings > Auth)"
+          "detail": "To enable in V2 (TOTP)"
         },
         {
           "ok": false,
@@ -1726,7 +1726,7 @@
           "detail": "Not implemented (recommended). Connect Plausible or Vercel Analytics — GDPR-friendly, zero maintenance"
         }
       ],
-      "rlsNote": "RLS SQL to apply in Supabase:",
+      "rlsNote": "Middleware applied to all admin routes:",
       "statusLabels": {
         "Demandé": "Requested",
         "Trié": "Triage",
@@ -1751,6 +1751,7 @@
       "statusPlaceholder": "Status",
       "allStatuses": "All statuses",
       "patient": "Patient",
+      "service": "Requested service",
       "desiredDate": "Desired date",
       "received": "Received on",
       "notes": "Notes:",

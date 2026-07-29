@@ -1,0 +1,38 @@
+import type { NextFunction, Request, Response } from 'express';
+import { verifyToken } from '@/lib/jwt';
+import { prisma } from '@/lib/prisma';
+import { AppError } from '@/lib/AppError';
+import { AUTH_COOKIE_NAME } from '@/lib/cookies';
+
+function extractToken(req: Request): string | null {
+  const fromCookie = req.cookies?.[AUTH_COOKIE_NAME];
+  if (fromCookie) return fromCookie;
+
+  const header = req.header('Authorization');
+  if (header?.startsWith('Bearer ')) return header.slice('Bearer '.length).trim();
+
+  return null;
+}
+
+export async function requireAuth(req: Request, _res: Response, next: NextFunction) {
+  const token = extractToken(req);
+
+  if (!token) {
+    return next(AppError.unauthorized());
+  }
+
+  try {
+    const payload = verifyToken(token);
+    const user = await prisma.user.findUnique({ where: { id: payload.sub } });
+
+    // tokenVersion différent : le token a été émis avant un changement de mot de passe.
+    if (!user || user.tokenVersion !== payload.tokenVersion) {
+      return next(AppError.unauthorized());
+    }
+
+    req.user = user;
+    next();
+  } catch {
+    next(AppError.unauthorized());
+  }
+}

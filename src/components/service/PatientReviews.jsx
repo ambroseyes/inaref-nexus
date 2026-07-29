@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
 import { Star, MessageSquare, Send, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,7 +28,8 @@ export default function PatientReviews({ serviceId }) {
 
   useEffect(() => {
     if (!serviceId) return;
-    base44.entities.PatientReview.filter({ service_id: serviceId, is_approved: true }, "-created_date", 10).then((r) => setReviews(r || [])).catch(() => {});
+    // TODO: brancher la récupération des avis patients vers ton propre backend.
+    setReviews([]);
   }, [serviceId]);
 
   const handleSubmit = async (e) => {
@@ -39,10 +39,8 @@ export default function PatientReviews({ serviceId }) {
       return;
     }
     setSubmitting(true);
-    await base44.entities.PatientReview.create({ ...form, service_id: serviceId, is_approved: false, date: new Date().toISOString().split("T")[0] });
-    toast({ title: t("patientReviews.thanksTitle"), description: t("patientReviews.thanksDesc") });
-    setForm({ patient_name: "", rating: 0, comment: "" });
-    setShowForm(false);
+    // TODO: brancher l'envoi des avis patients vers ton propre backend.
+    toast({ title: "Backend non configuré", variant: "destructive" });
     setSubmitting(false);
   };
 

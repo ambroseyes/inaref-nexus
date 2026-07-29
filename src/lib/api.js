@@ -1,0 +1,77 @@
+/**
+ * Unified API client for the frontend.
+ * Talks to the Node/Express backend (src/lib/apiClient.js). Fields are converted between the
+ * backend's camelCase and the snake_case the UI expects (src/lib/mappers.js).
+ */
+import { apiFetch } from "@/lib/apiClient";
+import { mapService, mapTherapist, toTherapistInput, mapAppointment, toAppointmentInput, mapArticle, toArticleInput } from "@/lib/mappers";
+
+// TODO: brancher ces domaines une fois le backend correspondant prêt (rendez-vous, articles,
+// contacts, newsletter, recherche...).
+async function invoke(action, payload = {}, filters = {}) {
+  throw new Error("Backend non configuré");
+}
+
+// ── Public ────────────────────────────────────────────────────────────────────
+
+export const getServices = () => apiFetch("/api/services").then((data) => data.map(mapService));
+export const getService = (id) => apiFetch(`/api/services/${id}`).then(mapService);
+export const getTherapists = () => apiFetch("/api/therapists").then((data) => data.map(mapTherapist));
+export const getArticles = () => apiFetch("/api/articles").then((data) => data.map(mapArticle));
+export const getArticle = (id) => apiFetch(`/api/articles/${id}`).then(mapArticle);
+
+export const insertAppointment = (data) =>
+  apiFetch("/api/appointments", { method: "POST", body: toAppointmentInput(data) }).then(mapAppointment);
+export const insertContact = (data) => invoke("insert_contact", data);
+export const insertNewsletter = (email) => invoke("insert_newsletter", { email });
+
+// ── Admin ─────────────────────────────────────────────────────────────────────
+
+export const adminGetAppointments = (filters = {}) => {
+  const qs = filters.status ? `?status=${encodeURIComponent(filters.status)}` : "";
+  return apiFetch(`/api/admin/appointments${qs}`).then((data) => data.map(mapAppointment));
+};
+export const adminGetContacts = (filters = {}) => invoke("list_contacts", {}, filters);
+export const adminGetNewsletter = () => invoke("list_newsletter");
+export const adminGetServices = () => invoke("list_services_admin");
+export const adminGetArticles = () => apiFetch("/api/admin/articles").then((data) => data.map(mapArticle));
+
+// Le backend n'accepte que `status` en écriture admin sur un rendez-vous (voir cahier des
+// charges) — les autres `fields` éventuels sont ignorés plutôt que silencieusement acceptés.
+export const adminUpdateAppointment = (id, { status }) =>
+  apiFetch(`/api/admin/appointments/${id}`, { method: "PATCH", body: { status } }).then(mapAppointment);
+export const adminUpdateContact = (id, fields) => invoke("update_contact", { id, ...fields });
+
+export const adminUpsertService = (data) => invoke("upsert_service", data);
+export const adminCreateArticle = (data) =>
+  apiFetch("/api/admin/articles", { method: "POST", body: toArticleInput(data) }).then(mapArticle);
+export const adminUpdateArticle = (id, data) =>
+  apiFetch(`/api/admin/articles/${id}`, { method: "PUT", body: toArticleInput(data) }).then(mapArticle);
+export const adminDeleteArticle = (id) => apiFetch(`/api/admin/articles/${id}`, { method: "DELETE" });
+export const adminDeleteNewsletter = (id) => invoke("delete_newsletter", { id });
+
+export const searchAll = (query, category) => invoke("search", { query, category });
+export const adminDashboardStats = () => invoke("dashboard_stats");
+
+// ── Médecins (admin, REST) ──────────────────────────────────────────────────────
+export const adminGetTherapists = () => apiFetch("/api/admin/therapists").then((data) => data.map(mapTherapist));
+export const adminCreateTherapist = (data) =>
+  apiFetch("/api/admin/therapists", { method: "POST", body: toTherapistInput(data) }).then(mapTherapist);
+export const adminUpdateTherapist = (id, data) =>
+  apiFetch(`/api/admin/therapists/${id}`, { method: "PUT", body: toTherapistInput(data) }).then(mapTherapist);
+export const adminDeleteTherapist = (id) => apiFetch(`/api/admin/therapists/${id}`, { method: "DELETE" });
+
+// ── therapist_services ────────────────────────────────────────────────────────
+// All therapists for a service (confirmed + à confirmer) — for service detail page
+export const getTherapistsForService = (service_id) =>
+  apiFetch(`/api/services/${service_id}/therapists`).then((data) => data.map(mapTherapist));
+// Only confirmed therapists for a service — for RDV selector
+export const getTherapistsForServiceRdv = (service_id) =>
+  apiFetch(`/api/services/${service_id}/therapists/available`).then((data) => data.map(mapTherapist));
+// Services linked to a therapist — for doctor profile page
+export const getServicesForTherapist = (therapist_id) =>
+  apiFetch(`/api/therapists/${therapist_id}/services`).then((data) => data.map(mapService));
+// Admin CRUD (liaison médecin ↔ service) — pas encore d'UI admin dédiée
+export const adminListTherapistServices = () => invoke("list_therapist_services_admin");
+export const adminUpsertTherapistService = (data) => invoke("upsert_therapist_service", data);
+export const adminDeleteTherapistService = (id) => invoke("delete_therapist_service", { id });

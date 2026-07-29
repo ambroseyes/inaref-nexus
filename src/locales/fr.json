@@ -1683,7 +1683,7 @@
         {
           "ok": true,
           "label": "Authentification admin",
-          "detail": "Base44 Auth — rôle admin requis sur toutes les routes /admin"
+          "detail": "Rôle admin requis sur toutes les routes /admin"
         },
         {
           "ok": true,
@@ -1698,22 +1698,22 @@
         {
           "ok": true,
           "label": "Mass-assignment protection",
-          "detail": "Seuls les champs autorisés sont transmis à Supabase (whitelist par entité)"
+          "detail": "Seuls les champs validés par les schémas Zod sont acceptés (whitelist par action)"
         },
         {
           "ok": true,
-          "label": "Clé service_role côté serveur",
-          "detail": "SERVICE_ROLE_KEY uniquement en variable d'environnement backend, jamais exposée au client"
+          "label": "Secrets backend",
+          "detail": "JWT_SECRET et identifiants base de données uniquement en variable d'environnement, jamais exposés au client"
         },
         {
-          "ok": null,
-          "label": "RLS Supabase",
-          "detail": "À auditer : tables sensibles (appointments, contacts) doivent être en lecture publique désactivée"
+          "ok": true,
+          "label": "Cookie de session",
+          "detail": "Token JWT stocké en cookie httpOnly (inaccessible en JavaScript), jamais dans localStorage"
         },
         {
           "ok": null,
           "label": "MFA admin",
-          "detail": "Supabase Auth MFA API disponible — à activer en V2 (préparer en Settings > Auth)"
+          "detail": "À activer en V2 (TOTP)"
         },
         {
           "ok": false,
@@ -1726,7 +1726,7 @@
           "detail": "Non implémenté (recommandé). Brancher Plausible ou Vercel Analytics — RGPD-friendly, zéro maintenance"
         }
       ],
-      "rlsNote": "RLS SQL à appliquer dans Supabase :",
+      "rlsNote": "Middleware appliqué à toutes les routes admin :",
       "statusLabels": {
         "Demandé": "Demandé",
         "Trié": "Trié",
@@ -1751,6 +1751,7 @@
       "statusPlaceholder": "Statut",
       "allStatuses": "Tous les statuts",
       "patient": "Patient",
+      "service": "Service demandé",
       "desiredDate": "Date souhaitée",
       "received": "Reçu le",
       "notes": "Notes :",

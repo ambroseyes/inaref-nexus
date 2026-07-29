@@ -40,7 +40,7 @@ import ResetPassword from '@/pages/ResetPassword';
 
 // Admin pages
 import AdminLayout from '@/components/admin/AdminLayout';
-import SupabaseAdminGuard from '@/components/admin/SupabaseAdminGuard';
+import AdminGuard from '@/components/admin/AdminGuard';
 import AdminLogin from '@/pages/AdminLogin';
 import AdminDashboard from '@/pages/admin/Dashboard';
 import AdminAppointments from '@/pages/admin/Appointments';
@@ -106,8 +106,8 @@ const AuthenticatedApp = () => {
       {/* Admin login — public */}
       <Route path="/admin/login" element={<AdminLogin />} />
 
-      {/* Admin routes — protected by Supabase Auth */}
-      <Route element={<SupabaseAdminGuard />}>
+      {/* Admin routes — protected by AdminGuard (backend session check) */}
+      <Route element={<AdminGuard />}>
         <Route element={<AdminLayout />}>
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/rendez-vous" element={<AdminAppointments />} />

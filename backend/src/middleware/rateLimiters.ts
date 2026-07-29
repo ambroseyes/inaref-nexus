@@ -1,0 +1,51 @@
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
+import type { Request } from 'express';
+
+const byEmailAndIp = (req: Request): string => {
+  const email = typeof req.body?.email === 'string' ? req.body.email.toLowerCase() : 'unknown';
+
+  return `${email}|${ipKeyGenerator(req.ip ?? 'unknown')}`;
+};
+
+const jsonRateLimitMessage = { message: 'Trop de tentatives. Merci de réessayer plus tard.' };
+
+// Anti brute-force sur le login : 5 tentatives / minute par couple email+IP.
+export const loginLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: byEmailAndIp,
+  message: jsonRateLimitMessage,
+});
+
+// Anti spam d'emails de réinitialisation.
+export const forgotPasswordLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 3,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: byEmailAndIp,
+  message: jsonRateLimitMessage,
+});
+
+// Reset-password n'a pas d'email dans son body (seulement un token) : clé par IP uniquement.
+// Anti brute-force sur le token, pas anti-spam d'email (déjà couvert par forgotPasswordLimiter).
+export const resetPasswordLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req: Request) => ipKeyGenerator(req.ip ?? 'unknown'),
+  message: jsonRateLimitMessage,
+});
+
+// Écritures publiques (rendez-vous) : 5 req / 60s par IP, repris du cahier des charges.
+export const publicWriteLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req: Request) => ipKeyGenerator(req.ip ?? 'unknown'),
+  message: jsonRateLimitMessage,
+});

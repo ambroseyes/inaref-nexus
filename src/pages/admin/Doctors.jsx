@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
 import { Plus, Search, Edit3, Trash2, User } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -9,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
 import { useI18n } from "@/i18n/I18nContext";
+import { adminGetTherapists, adminCreateTherapist, adminUpdateTherapist, adminDeleteTherapist } from "@/lib/api";
 
 const departments = ["Médecine Générale", "Neurologie Adulte", "Neurologie Pédiatrique", "Rééducation Adulte et Médecine Gériatrique", "Rééducation Pédiatrique", "Rééducation Ostéoarticulaire", "Services Médico-Techniques"];
 const emptyForm = { full_name: "", title: "", specialty: "", department: "", bio: "", qualifications: "", photo_url: "", email: "", phone: "", is_featured: false, order: 0 };
@@ -25,7 +25,7 @@ export default function AdminDoctors() {
   const [saving, setSaving] = useState(false);
   const { toast } = useToast();
 
-  const load = () => base44.entities.Doctor.list("order", 100).then((d) => { setDoctors(d); setLoading(false); });
+  const load = () => adminGetTherapists().then((d) => { setDoctors(d); setLoading(false); }).catch(() => setLoading(false));
   useEffect(() => { load(); }, []);
 
   const update = (f, v) => setForm((p) => ({ ...p, [f]: v }));
@@ -35,13 +35,28 @@ export default function AdminDoctors() {
   const save = async () => {
     if (!form.full_name || !form.specialty) { toast({ title: t("admin.doctors.required"), variant: "destructive" }); return; }
     setSaving(true);
-    if (editing) await base44.entities.Doctor.update(editing, form);
-    else await base44.entities.Doctor.create(form);
-    toast({ title: editing ? t("admin.doctors.updated") : t("admin.doctors.added") });
-    setDialogOpen(false); setSaving(false); load();
+    try {
+      if (editing) await adminUpdateTherapist(editing, form);
+      else await adminCreateTherapist(form);
+      toast({ title: editing ? t("admin.doctors.updated") : t("admin.doctors.added") });
+      setDialogOpen(false);
+      load();
+    } catch (err) {
+      toast({ title: err.message || t("admin.doctors.required"), variant: "destructive" });
+    } finally {
+      setSaving(false);
+    }
   };
 
-  const remove = async (id) => { if (!confirm(t("admin.doctors.confirmDelete"))) return; await base44.entities.Doctor.delete(id); load(); };
+  const remove = async (id) => {
+    if (!confirm(t("admin.doctors.confirmDelete"))) return;
+    try {
+      await adminDeleteTherapist(id);
+      load();
+    } catch (err) {
+      toast({ title: err.message, variant: "destructive" });
+    }
+  };
   const filtered = doctors.filter((d) => !search || d.full_name.toLowerCase().includes(search.toLowerCase()) || (d.specialty || "").toLowerCase().includes(search.toLowerCase()));
 
   return (

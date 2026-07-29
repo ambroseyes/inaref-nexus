@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,7 +7,6 @@ import { UserPlus, Mail, Lock, Loader2 } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
-import { toast } from "@/components/ui/use-toast";
 import { useI18n } from "@/i18n/I18nContext";
 
 export default function Register() {
@@ -27,8 +25,8 @@ export default function Register() {
     if (password !== confirmPassword) { setError(t("auth.register.mismatch")); return; }
     setLoading(true);
     try {
-      await base44.auth.register({ email, password });
-      setShowOtp(true);
+      // TODO: brancher l'inscription vers ton propre backend.
+      throw new Error("Backend non configuré");
     } catch (err) {
       setError(err.message || t("auth.register.registerFailed"));
     } finally {
@@ -40,9 +38,8 @@ export default function Register() {
     setError("");
     setLoading(true);
     try {
-      const result = await base44.auth.verifyOtp({ email, otpCode });
-      if (result?.access_token) base44.auth.setToken(result.access_token);
-      window.location.href = "/";
+      // TODO: brancher la vérification du code OTP vers ton propre backend.
+      throw new Error("Backend non configuré");
     } catch (err) {
       setError(err.message || t("auth.register.invalidCode"));
     } finally {
@@ -53,14 +50,14 @@ export default function Register() {
   const handleResend = async () => {
     setError("");
     try {
-      await base44.auth.resendOtp(email);
-      toast({ title: t("auth.register.codeSentTitle"), description: t("auth.register.codeSentDesc") });
+      // TODO: brancher le renvoi du code OTP vers ton propre backend.
+      throw new Error("Backend non configuré");
     } catch (err) {
       setError(err.message || t("auth.register.invalidCode"));
     }
   };
 
-  const handleGoogle = () => { base44.auth.loginWithProvider("google", "/"); };
+  const handleGoogle = () => { setError("Backend non configuré"); };
 
   if (showOtp) {
     return (

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getTherapists, getServicesForTherapist } from "@/lib/supabaseApi";
+import { getTherapists, getServicesForTherapist } from "@/lib/api";
 import { ChevronRight, Calendar, Phone, Mail, Stethoscope, GraduationCap, User, ArrowLeft, ArrowRight } from "lucide-react";
 import NewsletterWidget from "@/components/newsletter/NewsletterWidget";
 import { Button } from "@/components/ui/button";

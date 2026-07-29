@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
 import { ChevronRight, FileText, ClipboardList, Download, Clock, CheckCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import useSEO from "@/hooks/useSEO";
@@ -33,9 +32,8 @@ export default function PatientResources() {
     if (!form.name || !form.phone) { toast({ title: t("patientResources.requiredMsg"), variant: "destructive" }); return; }
     setSaving(true);
     try {
-      await base44.entities.Contact.create({ name: form.name, email: form.email, phone: form.phone, subject: t("patientResources.formTitle"), message: form.reason, source: "Site web", status: "Nouveau" });
-      toast({ title: t("patientResources.successTitle"), description: t("patientResources.successDesc") });
-      setForm({ name: "", email: "", phone: "", reason: "" });
+      // TODO: brancher l'envoi de la demande vers ton propre backend.
+      throw new Error("Backend non configuré");
     } catch {
       toast({ title: t("patientResources.errorTitle"), description: t("patientResources.errorDesc"), variant: "destructive" });
     } finally { setSaving(false); }

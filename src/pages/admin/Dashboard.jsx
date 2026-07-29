@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { adminGetAppointments, adminGetContacts, adminGetNewsletter } from "@/lib/supabaseApi";
+import { adminGetAppointments, adminGetContacts, adminGetNewsletter } from "@/lib/api";
 import { Calendar, Users, Mail, Clock, ArrowRight, Info, TrendingUp, ShieldCheck, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from "recharts";
 import moment from "moment";
@@ -213,7 +213,7 @@ export default function AdminDashboard() {
             </div>
           ))}
         </div>
-        <p className="text-xs text-gray-400 font-body mt-4"><strong>{t("admin.dashboard.rlsNote")}</strong> <code className="bg-gray-100 px-1 rounded">ALTER TABLE appointments ENABLE ROW LEVEL SECURITY;</code> — <code className="bg-gray-100 px-1 rounded">service_role BYPASS RLS</code>.</p>
+        <p className="text-xs text-gray-400 font-body mt-4"><strong>{t("admin.dashboard.rlsNote")}</strong> <code className="bg-gray-100 px-1 rounded">app.use('/api/admin/*', requireAuth, requireAdmin, ...)</code></p>
       </div>
     </div>
   );

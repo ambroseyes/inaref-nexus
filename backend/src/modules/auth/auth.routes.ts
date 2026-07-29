@@ -1,0 +1,25 @@
+import { Router } from 'express';
+import { requireAuth } from '@/middleware/requireAuth';
+import { loginLimiter, forgotPasswordLimiter, resetPasswordLimiter } from '@/middleware/rateLimiters';
+import { validateBody } from '@/middleware/validate';
+import { loginSchema, forgotPasswordSchema, resetPasswordSchema } from './auth.validation';
+import { loginHandler, meHandler, logoutHandler, forgotPasswordHandler, resetPasswordHandler } from './auth.controller';
+
+export const authRouter = Router();
+
+authRouter.post('/login', loginLimiter, validateBody(loginSchema), loginHandler);
+authRouter.post(
+  '/forgot-password',
+  forgotPasswordLimiter,
+  validateBody(forgotPasswordSchema),
+  forgotPasswordHandler,
+);
+authRouter.post(
+  '/reset-password',
+  resetPasswordLimiter,
+  validateBody(resetPasswordSchema),
+  resetPasswordHandler,
+);
+
+authRouter.get('/me', requireAuth, meHandler);
+authRouter.post('/logout', requireAuth, logoutHandler);

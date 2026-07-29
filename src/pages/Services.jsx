@@ -4,11 +4,11 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import GeoDefinitionBlock from "@/components/seo/GeoDefinitionBlock";
 import useSEO from "@/hooks/useSEO";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
 import { Search, ChevronRight, ArrowRight, Stethoscope, Brain, Heart, Users, Activity, Bone, FlaskConical } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
+import { getServices } from "@/lib/api";
 
 const deptMeta = {
   "Médecine Générale": { icon: Stethoscope, color: "bg-blue-50 text-blue-600", border: "border-blue-100" },
@@ -31,7 +31,7 @@ export default function Services() {
   useSEO({ title: t("services.seo.title"), description: t("services.seo.description"), canonical: "/services" });
 
   useEffect(() => {
-    base44.entities.MedicalService.list("order", 50).then((d) => { setServices(d); setLoading(false); });
+    getServices().then((d) => { setServices(d); setLoading(false); }).catch(() => setLoading(false));
   }, []);
 
   const departments = [...new Set(services.map((s) => s.department).filter(Boolean))];

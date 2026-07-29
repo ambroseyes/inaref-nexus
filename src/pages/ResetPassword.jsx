@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -23,8 +22,8 @@ export default function ResetPassword() {
     if (newPassword !== confirmPassword) { setError(t("auth.reset.mismatch")); return; }
     setLoading(true);
     try {
-      await base44.auth.resetPassword({ resetToken, newPassword });
-      window.location.href = "/login";
+      // TODO: brancher la réinitialisation du mot de passe vers ton propre backend.
+      throw new Error("Backend non configuré");
     } catch (err) {
       setError(err.message || t("auth.reset.failed"));
     } finally {

@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
 import { ChevronRight, Calendar as CalIcon, User, ArrowLeft, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ReactMarkdown from "react-markdown";
 import moment from "moment";
 import { useI18n } from "@/i18n/I18nContext";
 import useSEO from "@/hooks/useSEO";
+import { getArticle, getArticles } from "@/lib/api";
 
 export default function ArticleDetail() {
   const { t } = useI18n();
@@ -22,11 +22,14 @@ export default function ArticleDetail() {
   });
 
   useEffect(() => {
-    base44.entities.Article.get(id).then((a) => {
+    setLoading(true);
+    getArticle(id).then((a) => {
       setArticle(a);
-      if (a.category) base44.entities.Article.filter({ category: a.category, is_published: true }, "-created_date", 4).then((r) => setRelated(r.filter((x) => x.id !== a.id).slice(0, 3)));
+      if (a?.category) {
+        getArticles().then((all) => setRelated(all.filter((x) => x.id !== a.id && x.category === a.category).slice(0, 3)));
+      }
       setLoading(false);
-    });
+    }).catch(() => { setArticle(null); setLoading(false); });
   }, [id]);
 
   if (loading) return <div className="flex items-center justify-center min-h-[60vh]"><div className="w-8 h-8 border-4 border-synapse-linen border-t-synapse-deep rounded-full animate-spin" /></div>;

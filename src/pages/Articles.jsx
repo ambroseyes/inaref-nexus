@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { getArticles } from "@/lib/supabaseApi";
+import { getArticles } from "@/lib/api";
 import { Search, Calendar as CalIcon, ArrowRight, FileText, Tag, User as UserIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";

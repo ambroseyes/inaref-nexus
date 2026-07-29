@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
 import { User, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
+import { getTherapists } from "@/lib/api";
 
 export default function FeaturedDoctors() {
   const { t } = useI18n();
@@ -11,13 +11,11 @@ export default function FeaturedDoctors() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    base44.entities.Doctor.filter({ is_featured: true }, "order", 4).then((data) => {
-      if (data.length === 0) {
-        base44.entities.Doctor.list("order", 4).then((d) => { setDoctors(d); setLoading(false); });
-      } else {
-        setDoctors(data); setLoading(false);
-      }
-    });
+    getTherapists().then((all) => {
+      const featured = (all || []).filter((d) => d.is_featured);
+      setDoctors(featured.length > 0 ? featured.slice(0, 4) : (all || []).slice(0, 4));
+      setLoading(false);
+    }).catch(() => setLoading(false));
   }, []);
 
   if (loading || doctors.length === 0) return null;

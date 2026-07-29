@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { insertAppointment, getServices, getTherapistsForServiceRdv, getTherapists } from "@/lib/supabaseApi";
+import { insertAppointment, getServices, getTherapistsForServiceRdv, getTherapists } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -60,10 +60,10 @@ export default function Appointment() {
     setLoading(true);
     const payload = {
       patient_name: form.patient_name.trim(), patient_phone: form.patient_phone.trim(),
-      patient_email: form.patient_email?.trim() || null,
+      patient_email: form.patient_email?.trim() || null, civility: form.civility || null,
       service: form.service || form.service_id || "", service_id: form.service_id || null,
       therapist_id: form.therapist_id || null, preferred_date: form.preferred_date || null,
-      preferred_time_slot: form.preferred_time_slot || null, notes: form.notes?.trim() || null, status: "pending",
+      preferred_time_slot: form.preferred_time_slot || null, notes: form.notes?.trim() || null,
     };
     try {
       await insertAppointment(payload);
@@ -108,7 +108,17 @@ export default function Appointment() {
                     <Label className="font-body text-sm font-medium text-synapse-deep">{t("appointment.civility")}</Label>
                     <Select onValueChange={(v) => update("civility", v)}>
                       <SelectTrigger className="mt-1.5 rounded-xl h-12"><SelectValue placeholder={t("appointment.selectPlaceholder")} /></SelectTrigger>
-                      <SelectContent>{["M.", "Mme", "Mx", "Mlle", "Dr.", "Prof."].map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+                      <SelectContent>
+                        {/* value = enum Prisma (sans point) ; label = forme française affichée à l'utilisateur */}
+                        {[
+                          { value: "M", label: "M." },
+                          { value: "Mme", label: "Mme" },
+                          { value: "Mx", label: "Mx" },
+                          { value: "Mlle", label: "Mlle" },
+                          { value: "Dr", label: "Dr." },
+                          { value: "Prof", label: "Prof." },
+                        ].map((c) => <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>)}
+                      </SelectContent>
                     </Select>
                   </div>
                   <div>

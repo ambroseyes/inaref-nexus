@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
 import { Search, Calendar, User, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
@@ -8,6 +7,7 @@ import PageBanner from "@/components/layout/PageBanner";
 import useSEO from "@/hooks/useSEO";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { useI18n } from "@/i18n/I18nContext";
+import { getTherapists } from "@/lib/api";
 
 export default function Doctors() {
   const { t } = useI18n();
@@ -20,7 +20,7 @@ export default function Doctors() {
   useSEO({ title: t("doctors.seo.title"), description: t("doctors.seo.description"), canonical: "/medecins" });
 
   useEffect(() => {
-    base44.entities.Doctor.list("order", 50).then((d) => { setDoctors(d || []); setLoading(false); }).catch(() => setLoading(false));
+    getTherapists().then((d) => { setDoctors(d || []); setLoading(false); }).catch(() => setLoading(false));
   }, []);
 
   const physicianJsonLd = doctors.length > 0 ? {

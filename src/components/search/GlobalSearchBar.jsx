@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, X, Stethoscope, User, FileText, ArrowRight, ChevronDown } from "lucide-react";
-import { searchAll } from "@/lib/supabaseApi";
+import { searchAll } from "@/lib/api";
 import { useI18n } from "@/i18n/I18nContext";
 
 function useDebouncedValue(value, delay = 320) {

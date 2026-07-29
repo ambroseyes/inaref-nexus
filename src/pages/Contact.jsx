@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { insertContact } from "@/lib/supabaseApi";
+import { insertContact } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

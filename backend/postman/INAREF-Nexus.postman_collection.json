@@ -1,0 +1,216 @@
+{
+  "info": {
+    "name": "INAREF Nexus API",
+    "description": "Collection de test pour le backend Node/Express. Importer aussi l'environnement 'INAREF Nexus — Local'.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Santé",
+      "item": [
+        {
+          "name": "GET /up",
+          "request": { "method": "GET", "url": "{{baseUrl}}/up" }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.token) {",
+                  "  pm.environment.set('token', body.token);",
+                  "  pm.test('token enregistré', () => pm.expect(body.token).to.be.a('string'));",
+                  "} else {",
+                  "  pm.test('login OK', () => pm.expect.fail('pas de token dans la réponse'));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@inaref.com\",\n  \"password\": \"SuperSecret123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Me",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" }
+        },
+        {
+          "name": "Logout",
+          "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/logout" }
+        },
+        {
+          "name": "Forgot password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/forgot-password",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@inaref.com\"\n}" }
+          }
+        },
+        {
+          "name": "Reset password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/reset-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"colle-le-token-vu-dans-les-logs-du-serveur\",\n  \"password\": \"nouveau-mot-de-passe\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Services (public)",
+      "item": [
+        {
+          "name": "Lister les services",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (Array.isArray(body) && body.length) {",
+                  "  pm.environment.set('serviceId', body[0].id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/services" }
+        },
+        {
+          "name": "Détail d'un service",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/services/{{serviceId}}" }
+        },
+        {
+          "name": "Médecins d'un service",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/services/{{serviceId}}/therapists" }
+        },
+        {
+          "name": "Médecins disponibles (RDV)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/services/{{serviceId}}/therapists/available" }
+        }
+      ]
+    },
+    {
+      "name": "Médecins (public)",
+      "item": [
+        {
+          "name": "Lister les médecins",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (Array.isArray(body) && body.length) {",
+                  "  pm.environment.set('therapistId', body[0].id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/therapists" }
+        },
+        {
+          "name": "Détail d'un médecin",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/therapists/{{therapistId}}" }
+        },
+        {
+          "name": "Services d'un médecin",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/therapists/{{therapistId}}/services" }
+        }
+      ]
+    },
+    {
+      "name": "Admin — Services",
+      "item": [
+        {
+          "name": "Lister (admin)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/services" }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/admin/services",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Orthophonie\",\n  \"department\": \"Rééducation Pédiatrique\",\n  \"description\": \"Bilan et suivi orthophonique.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/admin/services/{{serviceId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"isFeatured\": true\n}" }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/admin/services/{{serviceId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Admin — Médecins",
+      "item": [
+        {
+          "name": "Lister (admin)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/therapists" }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/admin/therapists",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Paul Eto'o\",\n  \"specialty\": \"Orthophonie\",\n  \"title\": \"M.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/admin/therapists/{{therapistId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"isFeatured\": true\n}" }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/admin/therapists/{{therapistId}}" }
+        }
+      ]
+    }
+  ]
+}

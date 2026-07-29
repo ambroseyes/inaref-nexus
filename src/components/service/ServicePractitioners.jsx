@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { getTherapistsForService } from "@/lib/supabaseApi";
+import { getTherapistsForService } from "@/lib/api";
 import { Calendar, User, AlertCircle } from "lucide-react";
 import { useI18n } from "@/i18n/I18nContext";
 

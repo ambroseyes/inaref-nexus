@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { adminGetAppointments, adminUpdateAppointment } from "@/lib/supabaseApi";
+import { adminGetAppointments, adminUpdateAppointment } from "@/lib/api";
 import { Calendar, Phone, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -66,8 +66,13 @@ export default function AdminAppointments() {
                 <div className="flex-1 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <div>
                     <p className="text-xs text-gray-400 font-body">{t("admin.appointments.patient")}</p>
-                    <p className="font-medium text-synapse-deep font-body">{apt.patient_name}</p>
+                    <p className="font-medium text-synapse-deep font-body">{apt.civility ? `${apt.civility} ` : ""}{apt.patient_name}</p>
                     <a href={`tel:${apt.patient_phone}`} className="flex items-center gap-1 text-xs text-[#00D1FF] font-body mt-0.5"><Phone className="w-3 h-3" /> {apt.patient_phone}</a>
+                  </div>
+                  <div>
+                    <p className="text-xs text-gray-400 font-body">{t("admin.appointments.service")}</p>
+                    <p className="text-sm text-synapse-deep font-body">{apt.service}</p>
+                    {apt.therapist_ref && <p className="text-xs text-gray-400 font-body mt-0.5">{apt.therapist_ref.title ? `${apt.therapist_ref.title} ` : ""}{apt.therapist_ref.full_name}</p>}
                   </div>
                   <div>
                     <p className="text-xs text-gray-400 font-body">{t("admin.appointments.desiredDate")}</p>

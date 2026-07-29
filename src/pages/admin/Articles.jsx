@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from "react";
-import { base44 } from "@/api/base44Client";
 import { Plus, Search, Edit3, Trash2, Eye, EyeOff, Upload, Star, X, FileText } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -11,6 +10,7 @@ import { useToast } from "@/components/ui/use-toast";
 import ReactMarkdown from "react-markdown";
 import moment from "moment";
 import { useI18n } from "@/i18n/I18nContext";
+import { adminGetArticles, adminCreateArticle, adminUpdateArticle, adminDeleteArticle } from "@/lib/api";
 
 const categories = ["Actualités", "Événements", "Recherche", "Éducation", "Santé"];
 const statusFilters = ["Tous", "Publié", "Brouillon", "À la une"];
@@ -35,7 +35,7 @@ export default function AdminArticles() {
   const fileRef = useRef(null);
   const { toast } = useToast();
 
-  const load = () => base44.entities.Article.list("-created_date", 200).then((d) => { setArticles(d); setLoading(false); });
+  const load = () => adminGetArticles().then((d) => { setArticles(d); setLoading(false); }).catch(() => setLoading(false));
   useEffect(() => { load(); }, []);
 
   const update = (f, v) => setForm((p) => ({ ...p, [f]: v }));
@@ -46,8 +46,8 @@ export default function AdminArticles() {
     if (!form.title || !form.category) { toast({ title: t("admin.articles.required"), variant: "destructive" }); return; }
     setSaving(true);
     try {
-      if (editing) await base44.entities.Article.update(editing, form);
-      else await base44.entities.Article.create(form);
+      if (editing) await adminUpdateArticle(editing, form);
+      else await adminCreateArticle(form);
       toast({ title: editing ? t("admin.articles.updated") : t("admin.articles.created") });
       setDialogOpen(false);
     } catch (e) {
@@ -55,17 +55,22 @@ export default function AdminArticles() {
     } finally { setSaving(false); load(); }
   };
 
-  const remove = async (id) => { if (!confirm(t("admin.articles.confirmDelete"))) return; await base44.entities.Article.delete(id); toast({ title: t("admin.articles.deleted") }); load(); };
-  const togglePublish = async (a) => { await base44.entities.Article.update(a.id, { is_published: !a.is_published }); load(); };
-  const toggleFeatured = async (a) => { await base44.entities.Article.update(a.id, { is_featured: !a.is_featured }); load(); };
+  const remove = async (id) => {
+    if (!confirm(t("admin.articles.confirmDelete"))) return;
+    try { await adminDeleteArticle(id); toast({ title: t("admin.articles.deleted") }); load(); }
+    catch (e) { toast({ title: e.message, variant: "destructive" }); }
+  };
+  const togglePublish = async (a) => { await adminUpdateArticle(a.id, { is_published: !a.is_published }); load(); };
+  const toggleFeatured = async (a) => { await adminUpdateArticle(a.id, { is_featured: !a.is_featured }); load(); };
 
   const handleUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
-    try { const res = await base44.integrations.Core.UploadFile({ file }); update("image_url", res.file_url); toast({ title: t("admin.articles.imageAdded") }); }
-    catch { toast({ title: t("admin.articles.uploadFailed"), variant: "destructive" }); }
-    finally { setUploading(false); if (fileRef.current) fileRef.current.value = ""; }
+    // TODO: brancher l'upload d'image vers ton propre backend/stockage.
+    toast({ title: t("admin.articles.uploadFailed"), variant: "destructive" });
+    setUploading(false);
+    if (fileRef.current) fileRef.current.value = "";
   };
 
   const filtered = articles.filter((a) => {

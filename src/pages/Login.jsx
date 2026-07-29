@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,8 +20,8 @@ export default function Login() {
     setError("");
     setLoading(true);
     try {
-      await base44.auth.loginViaEmailPassword(email, password);
-      window.location.href = "/";
+      // TODO: brancher l'appel de connexion vers ton propre backend.
+      throw new Error("Backend non configuré");
     } catch (err) {
       setError(err.message || t("auth.login.invalidCreds"));
     } finally {
@@ -30,7 +29,7 @@ export default function Login() {
     }
   };
 
-  const handleGoogle = () => { base44.auth.loginWithProvider("google", "/"); };
+  const handleGoogle = () => { setError("Backend non configuré"); };
 
   return (
     <AuthLayout
