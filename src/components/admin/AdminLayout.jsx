@@ -2,11 +2,7 @@ import React, { useState } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { LayoutDashboard, Calendar, Users, FileText, UserCog, Mail, Menu, X, ExternalLink, LogOut } from "lucide-react";
 import { useI18n } from "@/i18n/I18nContext";
-<<<<<<< HEAD
-import { base44 } from "@/api/base44Client";
-=======
 import { useAuth } from "@/lib/AuthContext";
->>>>>>> acb9ee1 (mide en place backend)
 
 export default function AdminLayout() {
   const { t } = useI18n();
