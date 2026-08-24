@@ -80,6 +80,8 @@
       "patientJourney": "Parcours patient",
       "patientResources": "Ressources patients",
       "research": "Recherche & Publications",
+      "technicalPlatform": "Plateau technique",
+      "publications": "Publications scientifiques",
       "gallery": "Galerie",
       "faq": "FAQ",
       "careers": "Carrières"
@@ -141,6 +143,11 @@
     "bottom": {
       "copyright": "© {year} INAREF — Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle. Tous droits réservés.",
       "madeBy": "Site réalisé par",
+      "technicalPlatform": "Plateau technique",
+      "quality": "Qualité & Sécurité",
+      "accessibility": "Accessibilité",
+      "access": "Plan d'accès",
+      "publications": "Publications",
       "sitemap": "Plan du site",
       "contact": "Contact",
       "admin": "Admin"
@@ -1195,6 +1202,10 @@
           {
             "label": "Contact",
             "path": "/contact"
+          },
+          {
+            "label": "Plan d'accès",
+            "path": "/acces"
           }
         ]
       },
@@ -1204,6 +1215,10 @@
           {
             "label": "Nos services",
             "path": "/services"
+          },
+          {
+            "label": "Plateau technique",
+            "path": "/plateau-technique"
           },
           {
             "label": "Prendre rendez-vous",
@@ -1231,6 +1246,10 @@
             "path": "/research"
           },
           {
+            "label": "Publications scientifiques",
+            "path": "/publications"
+          },
+          {
             "label": "Actualités",
             "path": "/actualites"
           }
@@ -1242,6 +1261,14 @@
           {
             "label": "FAQ",
             "path": "/faq"
+          },
+          {
+            "label": "Accessibilité",
+            "path": "/accessibilite"
+          },
+          {
+            "label": "Qualité & Sécurité",
+            "path": "/qualite-securite"
           },
           {
             "label": "Plan du site",
@@ -1598,6 +1625,104 @@
     "audience": "Public : ",
     "priceOnDemand": "Sur demande",
     "register": "S'inscrire"
+  },
+  "accessibility": {
+    "seo": {
+      "title": "Accessibilité — Déclaration d'accessibilité INAREF",
+      "description": "Engagement et mesures d'accessibilité numérique et physique du site et du centre INAREF : navigation clavier, contrastes, formulaires, compatibilité mobile et contact."
+    },
+    "breadcrumb": "Accessibilité",
+    "eyebrow": "Inclusion & accessibilité",
+    "title": "Déclaration d'accessibilité",
+    "desc": "L'INAREF s'efforce de rendre son site et son centre accessibles au plus grand nombre de patients et visiteurs, dans le respect d'une démarche d'inclusion continue.",
+    "intro": "Cette page présente les mesures actuellement mises en œuvre et les limites connues. Elle est régulièrement mise à jour au fil de nos améliorations.",
+    "sections": [
+      { "title": "Navigation au clavier", "desc": "L'ensemble des pages peut être parcouru au clavier. Le focus visible accompagne la navigation et l'ordre de tabulation suit la logique de lecture." },
+      { "title": "Lisibilité des textes", "desc": "Les tailles de police et l'interlignage sont pensés pour une lecture confortable sur petit comme sur grand écran." },
+      { "title": "Contrastes de couleurs", "desc": "Les textes et éléments interactifs utilisent des rapports de contraste élevés pour rester lisibles, y compris pour les personnes malvoyantes." },
+      { "title": "Structure sémantique", "desc": "Les pages utilisent des balises HTML sémantiques (titres hiérarchisés, régions, listes) pour aider les technologies d'assistance à restituer le contenu." },
+      { "title": "Technologies d'assistance", "desc": "Le site est compatible avec les lecteurs d'écran courants et les outils de zoom du navigateur." },
+      { "title": "Responsive design", "desc": "L'affichage s'adapte aux téléphones, tablettes et ordinateurs. Aucun débordement horizontal n'est généré sur mobile." },
+      { "title": "Taille des éléments interactifs", "desc": "Les boutons et liens ont une taille suffisante pour être activés facilement au toucher comme à la souris." },
+      { "title": "Alternatives textuelles", "desc": "Les images porteuses d'information disposent d'un texte alternatif descriptif." },
+      { "title": "Accessibilité des formulaires", "desc": "Les champs sont associés à des étiquettes explicites et les erreurs sont signalées de manière compréhensible." },
+      { "title": "Compatibilité mobile", "desc": "Menus, cartes et formulaires sont pleinement utilisables sur smartphone." }
+    ],
+    "limitsTitle": "Limites connues",
+    "limitsDesc": "Certaines vidéos ou documents tiers intégrés au site peuvent présenter des limites d'accessibilité. Nous travaillons à les améliorer progressivement.",
+    "contactTitle": "Signaler une difficulté d'accès",
+    "contactDesc": "Si vous rencontrez une difficulté pour accéder à un contenu ou un service, contactez-nous : nous vous accompagnons et apportons une correction dans les meilleurs délais.",
+    "contactBtn": "Contacter l'INAREF"
+  },
+  "technicalPlatform": {
+    "seo": {
+      "title": "Plateau technique — Équipements médicaux | INAREF",
+      "description": "Plateau technique de l'INAREF : laboratoire d'analyses, imagerie médicale, neurophysiologie et EEG, salles de rééducation et unité de neuromodulation à Yaoundé."
+    },
+    "breadcrumb": "Plateau technique",
+    "eyebrow": "Nos équipements",
+    "title": "Plateau technique",
+    "desc": "Présentation des équipements médicaux et technologies disponibles au sein de l'INAREF pour le diagnostic, la rééducation et le suivi des patients.",
+    "colEquipment": "Équipement",
+    "colFunction": "Fonction",
+    "colBenefit": "Bénéfice patient",
+    "items": [
+      { "name": "Laboratoire d'analyse médicale", "function": "Analyses biologiques spécialisées pour le diagnostic et le suivi des pathologies neurologiques et musculaires.", "benefit": "Un diagnostic biologique précis pour orienter la prise en charge." },
+      { "name": "Imagerie médicale", "function": "Équipements d'imagerie pour le diagnostic des pathologies cérébrales, médullaires et ostéoarticulaires.", "benefit": "Une visualisation précise des lésions pour un protocole adapté." },
+      { "name": "Neurophysiologie & EEG", "function": "Unité d'électroencéphalographie pour l'exploration fonctionnelle du système nerveux et le diagnostic des épilepsies.", "benefit": "Une exploration fonctionnelle fiable pour le suivi neurologique." },
+      { "name": "Salles de rééducation", "function": "Espaces équipés et adaptés pour la kinésithérapie, l'ergothérapie, la psychomotricité et la mécanothérapie.", "benefit": "Un environnement adapté pour une rééducation efficace et sûre." },
+      { "name": "Unité de neuromodulation", "function": "Équipements de stimulation électrique et magnétique pour la prise en charge de certaines pathologies neurologiques.", "benefit": "Des techniques complémentaires pour la douleur et le mouvement." }
+    ],
+    "envTitle": "Environnement technique",
+    "envDesc": "Les espaces de soins sont conçus pour le confort et la sécurité des patients, avec des salles dédiées par discipline et un plateau mutualisé au sein du centre d'Odza.",
+    "servicesLink": "Voir nos services",
+    "galleryLink": "Visite virtuelle"
+  },
+  "qualitySafety": {
+    "seo": {
+      "title": "Qualité & Sécurité des soins | INAREF",
+      "description": "Politique qualité, sécurité des patients, hygiène, gestion des risques et confidentialité des données médicales à l'INAREF Yaoundé."
+    },
+    "breadcrumb": "Qualité & Sécurité",
+    "eyebrow": "Démarche qualité",
+    "title": "Qualité & Sécurité des soins",
+    "desc": "L'INAREF s'engage pour la qualité des soins et la sécurité des patients à travers des protocoles structurés et une démarche d'amélioration continue.",
+    "pillars": [
+      { "title": "Politique qualité", "desc": "Une démarche qualité structurée autour de protocoles de soins actualisés et d'une évaluation régulière des pratiques." },
+      { "title": "Sécurité des patients", "desc": "Identification du patient, traçabilité des actes et vigilance sur les événements indésirables." },
+      { "title": "Protocoles médicaux", "desc": "Des protocoles pluridisciplinaires validés et partagés entre médecins et thérapeutes pour une prise en charge cohérente." },
+      { "title": "Hygiène & prévention des infections", "desc": "Mesures d'hygiène rigoureuses, désinfection des locaux et équipements, formation du personnel." },
+      { "title": "Gestion des risques", "desc": "Identification, signalement et traitement des risques pour réduire la survenue d'événements indésirables." },
+      { "title": "Confidentialité des données", "desc": "Protection des informations médicales et respect du secret professionnel à toutes les étapes de la prise en charge." },
+      { "title": "Formation continue", "desc": "Formation régulière des équipes médicales et paramédicales aux bonnes pratiques et aux avancées cliniques." },
+      { "title": "Amélioration continue", "desc": "Recueil des retours patients et indicateurs de suivi pour faire évoluer nos pratiques." }
+    ],
+    "accreditationsTitle": "Accréditations & certifications",
+    "accreditationsDesc": "Les accréditations, certifications et partenariats qualité seront publiés sur cette page dès qu'ils seront officiellement documentés. Pour toute demande d'information, contactez-nous.",
+    "accreditationsPlaceholder": "Emplacement administrable — à compléter par l'équipe INAREF.",
+    "contactTitle": "Une question sur la qualité & sécurité ?",
+    "contactBtn": "Contacter l'INAREF"
+  },
+  "accessPlan": {
+    "seo": {
+      "title": "Plan d'accès — Localisation INAREF Odza, Yaoundé",
+      "description": "Plan d'accès au centre INAREF à Odza, Yaoundé : adresse, téléphone, horaires, carte interactive et itinéraire."
+    },
+    "breadcrumb": "Plan d'accès",
+    "eyebrow": "Nous trouver",
+    "title": "Plan d'accès",
+    "desc": "Localisez facilement le centre INAREF et préparez votre venue à Odza, Yaoundé.",
+    "itineraryTitle": "Obtenir l'itinéraire",
+    "itineraryDesc": "Cliquez pour ouvrir l'itinéraire vers le centre dans Google Maps.",
+    "itineraryBtn": "Obtenir l'itinéraire",
+    "callBtn": "Nous appeler",
+    "bookBtn": "Prendre rendez-vous",
+    "transportTitle": "Transports en commun",
+    "transportDesc": "Les informations détaillées sur les transports en commun et les points de repère à proximité seront complétées par notre équipe.",
+    "parkingTitle": "Stationnement",
+    "parkingDesc": "Les informations sur le stationnement et l'accès PMR seront complétées par notre équipe.",
+    "transportPlaceholder": "Emplacement à compléter — contactez-nous pour des indications précises.",
+    "landmarkNote": "Le centre est situé à Odza, Yaoundé. Pour des indications détaillées, contactez-nous au (+237) 657 751 413."
   },
   "geo": {
     "disclaimer": "[À valider par l'équipe médicale INAREF]",

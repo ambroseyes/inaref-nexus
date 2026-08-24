@@ -162,7 +162,17 @@ export default function Footer() {
               </a>
             </p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 justify-center">
+            <Link to="/plateau-technique" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.technicalPlatform")}</Link>
+            <span className="text-white/20">·</span>
+            <Link to="/qualite-securite" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.quality")}</Link>
+            <span className="text-white/20">·</span>
+            <Link to="/accessibilite" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.accessibility")}</Link>
+            <span className="text-white/20">·</span>
+            <Link to="/acces" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.access")}</Link>
+            <span className="text-white/20">·</span>
+            <Link to="/publications" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.publications")}</Link>
+            <span className="text-white/20">·</span>
             <Link to="/sitemap" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.sitemap")}</Link>
             <span className="text-white/20">·</span>
             <Link to="/contact" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.contact")}</Link>

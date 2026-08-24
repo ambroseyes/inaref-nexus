@@ -80,6 +80,8 @@
       "patientJourney": "Patient journey",
       "patientResources": "Patient resources",
       "research": "Research & Publications",
+      "technicalPlatform": "Technical platform",
+      "publications": "Scientific publications",
       "gallery": "Gallery",
       "faq": "FAQ",
       "careers": "Careers"
@@ -141,6 +143,11 @@
     "bottom": {
       "copyright": "© {year} INAREF — Institute of Applied Neurosciences and Functional Rehabilitation. All rights reserved.",
       "madeBy": "Website by",
+      "technicalPlatform": "Technical platform",
+      "quality": "Quality & Safety",
+      "accessibility": "Accessibility",
+      "access": "Access plan",
+      "publications": "Publications",
       "sitemap": "Sitemap",
       "contact": "Contact",
       "admin": "Admin"
@@ -1195,6 +1202,10 @@
           {
             "label": "Contact",
             "path": "/contact"
+          },
+          {
+            "label": "Access plan",
+            "path": "/acces"
           }
         ]
       },
@@ -1204,6 +1215,10 @@
           {
             "label": "Our services",
             "path": "/services"
+          },
+          {
+            "label": "Technical platform",
+            "path": "/plateau-technique"
           },
           {
             "label": "Book appointment",
@@ -1231,6 +1246,10 @@
             "path": "/research"
           },
           {
+            "label": "Scientific publications",
+            "path": "/publications"
+          },
+          {
             "label": "News",
             "path": "/actualites"
           }
@@ -1242,6 +1261,14 @@
           {
             "label": "FAQ",
             "path": "/faq"
+          },
+          {
+            "label": "Accessibility",
+            "path": "/accessibilite"
+          },
+          {
+            "label": "Quality & Safety",
+            "path": "/qualite-securite"
           },
           {
             "label": "Sitemap",
@@ -1598,6 +1625,104 @@
     "audience": "Audience: ",
     "priceOnDemand": "On request",
     "register": "Register"
+  },
+  "accessibility": {
+    "seo": {
+      "title": "Accessibility — INAREF accessibility statement",
+      "description": "Digital and physical accessibility commitments and measures for the INAREF website and center: keyboard navigation, contrast, forms, mobile compatibility and contact."
+    },
+    "breadcrumb": "Accessibility",
+    "eyebrow": "Inclusion & accessibility",
+    "title": "Accessibility statement",
+    "desc": "INAREF strives to make its website and center accessible to as many patients and visitors as possible, through a continuous inclusion approach.",
+    "intro": "This page presents the measures currently in place and the known limitations. It is updated regularly as we make improvements.",
+    "sections": [
+      { "title": "Keyboard navigation", "desc": "All pages can be navigated by keyboard. A visible focus accompanies navigation and the tab order follows the reading flow." },
+      { "title": "Text readability", "desc": "Font sizes and line spacing are designed for comfortable reading on both small and large screens." },
+      { "title": "Color contrast", "desc": "Text and interactive elements use high contrast ratios to remain readable, including for visually impaired users." },
+      { "title": "Semantic structure", "desc": "Pages use semantic HTML tags (hierarchical headings, regions, lists) to help assistive technologies render content." },
+      { "title": "Assistive technologies", "desc": "The site is compatible with common screen readers and browser zoom tools." },
+      { "title": "Responsive design", "desc": "The layout adapts to phones, tablets and computers. No horizontal overflow is generated on mobile." },
+      { "title": "Interactive element size", "desc": "Buttons and links are large enough to be easily activated by touch and mouse." },
+      { "title": "Text alternatives", "desc": "Informative images have descriptive alternative text." },
+      { "title": "Form accessibility", "desc": "Fields are paired with explicit labels and errors are reported in an understandable way." },
+      { "title": "Mobile compatibility", "desc": "Menus, cards and forms are fully usable on smartphones." }
+    ],
+    "limitsTitle": "Known limitations",
+    "limitsDesc": "Some third-party videos or documents embedded on the site may have accessibility limitations. We are working to improve them gradually.",
+    "contactTitle": "Report an access difficulty",
+    "contactDesc": "If you experience difficulty accessing content or a service, contact us: we will assist you and correct it as quickly as possible.",
+    "contactBtn": "Contact INAREF"
+  },
+  "technicalPlatform": {
+    "seo": {
+      "title": "Technical platform — Medical equipment | INAREF",
+      "description": "INAREF technical platform: analysis laboratory, medical imaging, neurophysiology and EEG, rehabilitation rooms and neuromodulation unit in Yaoundé."
+    },
+    "breadcrumb": "Technical platform",
+    "eyebrow": "Our equipment",
+    "title": "Technical platform",
+    "desc": "Overview of the medical equipment and technologies available at INAREF for diagnosis, rehabilitation and patient monitoring.",
+    "colEquipment": "Equipment",
+    "colFunction": "Function",
+    "colBenefit": "Patient benefit",
+    "items": [
+      { "name": "Medical analysis laboratory", "function": "Specialized biological analyses for the diagnosis and monitoring of neurological and muscular conditions.", "benefit": "Precise biological diagnosis to guide care." },
+      { "name": "Medical imaging", "function": "Imaging equipment for the diagnosis of brain, spinal and osteoarticular conditions.", "benefit": "Accurate visualization of lesions for an adapted protocol." },
+      { "name": "Neurophysiology & EEG", "function": "Electroencephalography unit for functional exploration of the nervous system and epilepsy diagnosis.", "benefit": "Reliable functional exploration for neurological monitoring." },
+      { "name": "Rehabilitation rooms", "function": "Equipped and adapted spaces for physiotherapy, occupational therapy, psychomotricity and mechanotherapy.", "benefit": "An adapted environment for effective and safe rehabilitation." },
+      { "name": "Neuromodulation unit", "function": "Electrical and magnetic stimulation equipment for the management of certain neurological conditions.", "benefit": "Complementary techniques for pain and movement." }
+    ],
+    "envTitle": "Technical environment",
+    "envDesc": "Care spaces are designed for patient comfort and safety, with discipline-specific rooms and a shared platform within the Odza center.",
+    "servicesLink": "See our services",
+    "galleryLink": "Virtual tour"
+  },
+  "qualitySafety": {
+    "seo": {
+      "title": "Care Quality & Safety | INAREF",
+      "description": "Quality policy, patient safety, hygiene, risk management and medical data confidentiality at INAREF Yaoundé."
+    },
+    "breadcrumb": "Quality & Safety",
+    "eyebrow": "Quality approach",
+    "title": "Care Quality & Safety",
+    "desc": "INAREF is committed to care quality and patient safety through structured protocols and a continuous improvement approach.",
+    "pillars": [
+      { "title": "Quality policy", "desc": "A structured quality approach based on updated care protocols and regular practice evaluation." },
+      { "title": "Patient safety", "desc": "Patient identification, traceability of procedures and vigilance on adverse events." },
+      { "title": "Medical protocols", "desc": "Validated multidisciplinary protocols shared between physicians and therapists for consistent care." },
+      { "title": "Hygiene & infection prevention", "desc": "Rigorous hygiene measures, disinfection of premises and equipment, staff training." },
+      { "title": "Risk management", "desc": "Identification, reporting and handling of risks to reduce adverse events." },
+      { "title": "Data confidentiality", "desc": "Protection of medical information and respect for professional secrecy at every stage of care." },
+      { "title": "Continuing education", "desc": "Regular training of medical and paramedical teams on best practices and clinical advances." },
+      { "title": "Continuous improvement", "desc": "Collection of patient feedback and monitoring indicators to evolve our practices." }
+    ],
+    "accreditationsTitle": "Accreditations & certifications",
+    "accreditationsDesc": "Accreditations, certifications and quality partnerships will be published on this page as soon as they are officially documented. For any information request, contact us.",
+    "accreditationsPlaceholder": "Admin-managed slot — to be completed by the INAREF team.",
+    "contactTitle": "A question about quality & safety?",
+    "contactBtn": "Contact INAREF"
+  },
+  "accessPlan": {
+    "seo": {
+      "title": "Access plan — INAREF location Odza, Yaoundé",
+      "description": "Access plan to the INAREF center in Odza, Yaoundé: address, phone, hours, interactive map and itinerary."
+    },
+    "breadcrumb": "Access plan",
+    "eyebrow": "Find us",
+    "title": "Access plan",
+    "desc": "Easily locate the INAREF center and prepare your visit to Odza, Yaoundé.",
+    "itineraryTitle": "Get directions",
+    "itineraryDesc": "Click to open directions to the center in Google Maps.",
+    "itineraryBtn": "Get directions",
+    "callBtn": "Call us",
+    "bookBtn": "Book appointment",
+    "transportTitle": "Public transport",
+    "transportDesc": "Detailed information on public transport and nearby landmarks will be completed by our team.",
+    "parkingTitle": "Parking",
+    "parkingDesc": "Information on parking and PRM access will be completed by our team.",
+    "transportPlaceholder": "Slot to be completed — contact us for precise directions.",
+    "landmarkNote": "The center is located in Odza, Yaoundé. For detailed directions, contact us at (+237) 657 751 413."
   },
   "geo": {
     "disclaimer": "[To be validated by the INAREF medical team]",

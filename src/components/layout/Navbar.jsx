@@ -41,6 +41,8 @@ export default function Navbar() {
         { label: t("nav.resourcesMenu.patientJourney"), path: "/parcours-patient" },
         { label: t("nav.resourcesMenu.patientResources"), path: "/patient-resources" },
         { label: t("nav.resourcesMenu.research"), path: "/research" },
+        { label: t("nav.resourcesMenu.technicalPlatform"), path: "/plateau-technique" },
+        { label: t("nav.resourcesMenu.publications"), path: "/publications" },
         { label: t("nav.resourcesMenu.gallery"), path: "/gallery" },
         { label: t("nav.resourcesMenu.faq"), path: "/faq" },
         { label: t("nav.resourcesMenu.careers"), path: "/careers" },

@@ -31,6 +31,10 @@ import PatientResources from '@/pages/PatientResources';
 import Research from '@/pages/Research';
 import Gallery from '@/pages/Gallery';
 import Careers from '@/pages/Careers';
+import Accessibility from '@/pages/Accessibility';
+import TechnicalPlatform from '@/pages/TechnicalPlatform';
+import QualitySafety from '@/pages/QualitySafety';
+import AccessPlan from '@/pages/AccessPlan';
 
 // Auth pages
 import Login from '@/pages/Login';
@@ -100,6 +104,13 @@ const AuthenticatedApp = () => {
         <Route path="/research" element={<Research />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/careers" element={<Careers />} />
+        <Route path="/services-medicaux" element={<Services />} />
+        <Route path="/plateau-technique" element={<TechnicalPlatform />} />
+        <Route path="/accessibilite" element={<Accessibility />} />
+        <Route path="/qualite-securite" element={<QualitySafety />} />
+        <Route path="/acces" element={<AccessPlan />} />
+        <Route path="/actualites-evenements" element={<Articles />} />
+        <Route path="/publications" element={<Research />} />
         <Route path="/sitemap" element={<Sitemap />} />
       </Route>
 
