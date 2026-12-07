@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-const Textarea = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ className, ...props }, ref) => {
+const Textarea = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<'textarea'>} */ (({ className, ...props }, ref) => {
   return (
     (<textarea
       className={cn(

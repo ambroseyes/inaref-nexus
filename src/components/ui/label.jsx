@@ -8,7 +8,7 @@ const labelVariants = cva(
   "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
 )
 
-const Label = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ className, ...props }, ref) => (
+const Label = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<typeof LabelPrimitive.Root>} */ (({ className, ...props }, ref) => (
   <LabelPrimitive.Root ref={ref} className={cn(labelVariants(), className)} {...props} />
 )))
 Label.displayName = LabelPrimitive.Root.displayName

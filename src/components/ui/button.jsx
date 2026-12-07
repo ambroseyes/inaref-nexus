@@ -34,7 +34,7 @@ const buttonVariants = cva(
   }
 )
 
-const Button = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ className, variant, size, asChild = false, ...props }, ref) => {
+const Button = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<'button', import('class-variance-authority').VariantProps<typeof buttonVariants> & { asChild?: boolean }>} */ (({ className, variant, size, asChild = false, ...props }, ref) => {
   const Comp = asChild ? Slot : "button"
   return (
     (<Comp
