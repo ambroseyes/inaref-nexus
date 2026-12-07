@@ -53,6 +53,8 @@ function resolveKeywords(canonical, locale, explicit) {
  * Locale-aware: updates <html lang> and og:locale from the i18n context.
  * Keywords are auto-resolved per page (via canonical) from a bilingual dictionary,
  * unless an explicit `keywords` array is provided.
+ *
+ * @param {{ title?: string, description?: string, canonical?: string, ogImage?: string, keywords?: string[], jsonLd?: object }} [options]
  */
 export default function useSEO({ title, description, canonical, ogImage, keywords, jsonLd } = {}) {
   const { locale } = useI18n();
@@ -105,7 +107,7 @@ export default function useSEO({ title, description, canonical, ogImage, keyword
 
     if (jsonLd) {
       const id = "jsonld-page";
-      let existing = document.getElementById(id);
+      let existing = /** @type {HTMLScriptElement | null} */ (document.getElementById(id));
       if (!existing) { existing = document.createElement("script"); existing.id = id; existing.type = "application/ld+json"; document.head.appendChild(existing); }
       existing.textContent = JSON.stringify(jsonLd);
     }
