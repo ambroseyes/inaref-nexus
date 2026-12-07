@@ -24,7 +24,7 @@ API Express (TypeScript) + Prisma + MySQL, dans `backend/`. Le frontend l'appell
 
 ```bash
 cd backend && npm install
-npx prisma migrate deploy   # base MySQL (DATABASE_URL dans backend/.env)
+npx prisma migrate deploy   # base MySQL (DATABASE_URL dans backend/.env, lue par prisma.config.ts)
 npm run dev                 # API en développement
 npm test                    # tests (base MySQL de test : backend/.env.test)
 ```
