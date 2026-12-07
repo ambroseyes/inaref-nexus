@@ -1,8 +1,10 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import fr from "@/locales/fr.json";
 import en from "@/locales/en.json";
+import pagesFr from "@/locales/pages.fr.json";
+import pagesEn from "@/locales/pages.en.json";
 
-const translations = { fr, en };
+const translations = { fr: { ...fr, ...pagesFr }, en: { ...en, ...pagesEn } };
 const STORAGE_KEY = "inaref_lang";
 const SUPPORTED = ["fr", "en"];
 

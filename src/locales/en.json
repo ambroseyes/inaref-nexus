@@ -84,7 +84,11 @@
       "publications": "Scientific publications",
       "gallery": "Gallery",
       "faq": "FAQ",
-      "careers": "Careers"
+      "careers": "Careers",
+      "testimonials": "Testimonials",
+      "lifeAtCenter": "Life at the center",
+      "partners": "Partners",
+      "patientRights": "Patient rights"
     },
     "trainingMenu": {
       "catalog": "Training catalog",
@@ -127,6 +131,10 @@
       "research": "Research & Publications",
       "gallery": "Gallery",
       "careers": "Careers",
+      "testimonials": "Testimonials",
+      "lifeAtCenter": "Life at the center",
+      "partners": "Partners",
+      "patientRights": "Patient rights",
       "knowledge": "Knowledge center",
       "faq": "FAQ",
       "contact": "Contact",
@@ -148,6 +156,8 @@
       "accessibility": "Accessibility",
       "access": "Access plan",
       "publications": "Publications",
+      "legal": "Legal notice",
+      "patientRights": "Patient rights",
       "sitemap": "Sitemap",
       "contact": "Contact",
       "admin": "Admin"
@@ -1206,6 +1216,18 @@
           {
             "label": "Access plan",
             "path": "/acces"
+          },
+          {
+            "label": "Testimonials",
+            "path": "/temoignages"
+          },
+          {
+            "label": "Life at the center",
+            "path": "/vie-au-centre"
+          },
+          {
+            "label": "Partners",
+            "path": "/partenaires"
           }
         ]
       },
@@ -1231,6 +1253,10 @@
           {
             "label": "Patient resources",
             "path": "/patient-resources"
+          },
+          {
+            "label": "Patient rights",
+            "path": "/patient-rights"
           }
         ]
       },
@@ -1269,6 +1295,10 @@
           {
             "label": "Quality & Safety",
             "path": "/qualite-securite"
+          },
+          {
+            "label": "Legal notice",
+            "path": "/mentions-legales"
           },
           {
             "label": "Sitemap",

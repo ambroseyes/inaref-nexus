@@ -84,7 +84,11 @@
       "publications": "Publications scientifiques",
       "gallery": "Galerie",
       "faq": "FAQ",
-      "careers": "Carrières"
+      "careers": "Carrières",
+      "testimonials": "Témoignages",
+      "lifeAtCenter": "Vie au centre",
+      "partners": "Partenaires",
+      "patientRights": "Droits des patients"
     },
     "trainingMenu": {
       "catalog": "Catalogue des formations",
@@ -127,6 +131,10 @@
       "research": "Recherche & Publications",
       "gallery": "Galerie",
       "careers": "Carrières",
+      "testimonials": "Témoignages",
+      "lifeAtCenter": "Vie au centre",
+      "partners": "Partenaires",
+      "patientRights": "Droits des patients",
       "knowledge": "Centre de connaissances",
       "faq": "FAQ",
       "contact": "Contact",
@@ -148,6 +156,8 @@
       "accessibility": "Accessibilité",
       "access": "Plan d'accès",
       "publications": "Publications",
+      "legal": "Mentions légales",
+      "patientRights": "Droits des patients",
       "sitemap": "Plan du site",
       "contact": "Contact",
       "admin": "Admin"
@@ -1206,6 +1216,18 @@
           {
             "label": "Plan d'accès",
             "path": "/acces"
+          },
+          {
+            "label": "Témoignages",
+            "path": "/temoignages"
+          },
+          {
+            "label": "Vie au centre",
+            "path": "/vie-au-centre"
+          },
+          {
+            "label": "Partenaires",
+            "path": "/partenaires"
           }
         ]
       },
@@ -1231,6 +1253,10 @@
           {
             "label": "Ressources patients",
             "path": "/patient-resources"
+          },
+          {
+            "label": "Droits des patients",
+            "path": "/patient-rights"
           }
         ]
       },
@@ -1269,6 +1295,10 @@
           {
             "label": "Qualité & Sécurité",
             "path": "/qualite-securite"
+          },
+          {
+            "label": "Mentions légales",
+            "path": "/mentions-legales"
           },
           {
             "label": "Plan du site",

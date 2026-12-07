@@ -34,6 +34,11 @@ const KEYWORDS_BY_PATH = {
   "/actualites-evenements": { fr: ["actualités événements INAREF", "conférences médicales Yaoundé", "séminaires neurosciences", "journées scientifiques INAREF"], en: ["INAREF news events", "medical conferences Yaoundé", "neuroscience seminars", "INAREF scientific days"] },
   "/publications": { fr: ["publications scientifiques INAREF", "recherche neurosciences Cameroun", "essais cliniques Yaoundé", "études INAREF"], en: ["INAREF scientific publications", "neuroscience research Cameroon", "clinical trials Yaoundé", "INAREF studies"] },
   "/sitemap": { fr: ["plan du site INAREF", "navigation site médical", "pages INAREF"], en: ["INAREF sitemap", "medical site navigation", "INAREF pages"] },
+  "/temoignages": { fr: ["témoignages patients INAREF", "avis patients neurologie Yaoundé", "expériences rééducation Cameroun", "preuve sociale INAREF"], en: ["INAREF patient testimonials", "neurology patient reviews Yaoundé", "rehabilitation experiences Cameroon", "INAREF social proof"] },
+  "/mentions-legales": { fr: ["mentions légales INAREF", "politique de confidentialité", "conditions d'utilisation site", "données personnelles santé", "cookies INAREF"], en: ["INAREF legal notice", "privacy policy", "website terms of use", "health personal data", "INAREF cookies"] },
+  "/vie-au-centre": { fr: ["vie au centre INAREF", "accueil patients Yaoundé", "installations rééducation", "bien-être patients Cameroun", "cadre de soins INAREF"], en: ["life at INAREF center", "patient welcome Yaoundé", "rehabilitation facilities", "patient wellbeing Cameroon", "INAREF care environment"] },
+  "/partenaires": { fr: ["partenaires INAREF", "cliniques affiliées Yaoundé", "réseaux de santé Cameroun", "collaborations médicales INAREF"], en: ["INAREF partners", "affiliated clinics Yaoundé", "health networks Cameroon", "INAREF medical collaborations"] },
+  "/patient-rights": { fr: ["droits des patients INAREF", "responsabilités patients", "éthique soins Yaoundé", "transparence médicale Cameroun"], en: ["INAREF patient rights", "patient responsibilities", "care ethics Yaoundé", "medical transparency Cameroon"] },
 };
 
 function resolveKeywords(canonical, locale, explicit) {
