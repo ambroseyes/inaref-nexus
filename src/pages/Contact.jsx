@@ -44,7 +44,7 @@ export default function Contact() {
     <>
       <PageBanner variant="contact">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("contact.eyebrow")}</span>
+          <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("contact.eyebrow")}</span>
           <h1 className="font-heading text-4xl lg:text-6xl font-bold text-white mt-4">{t("contact.title")}</h1>
           <p className="text-white/70 text-lg mt-6 font-body">{t("contact.desc")}</p>
         </div>
@@ -56,10 +56,10 @@ export default function Contact() {
             <div className="space-y-8">
               {infoItems.map((item, i) => (
                 <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-synapse-deep flex items-center justify-center shrink-0"><item.icon className="w-6 h-6 text-[#00D1FF]" /></div>
+                  <div className="w-12 h-12 rounded-2xl bg-synapse-deep flex items-center justify-center shrink-0"><item.icon className="w-6 h-6 text-synapse-spark" /></div>
                   <div>
                     <h3 className="font-heading font-semibold text-synapse-deep">{item.title}</h3>
-                    {item.lines.map((line, j) => item.links ? <a key={j} href={item.links[j]} className="block text-synapse-slate hover:text-[#00D1FF] text-sm font-body transition-colors">{line}</a> : <p key={j} className="text-synapse-slate text-sm font-body">{line}</p>)}
+                    {item.lines.map((line, j) => item.links ? <a key={j} href={item.links[j]} className="block text-synapse-slate hover:text-synapse-spark text-sm font-body transition-colors">{line}</a> : <p key={j} className="text-synapse-slate text-sm font-body">{line}</p>)}
                   </div>
                 </motion.div>
               ))}
@@ -70,13 +70,13 @@ export default function Contact() {
 
             <div className="lg:col-span-2">
               {submitted ? (
-                <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-white rounded-2xl p-12 shadow-sm text-center">
+                <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-white rounded-2xl p-12 shadow-xs text-center">
                   <div className="w-20 h-20 rounded-full bg-emerald-100 mx-auto flex items-center justify-center mb-6"><CheckCircle className="w-10 h-10 text-emerald-600" /></div>
                   <h2 className="font-heading text-2xl font-bold text-synapse-deep">{t("contact.sentTitle")}</h2>
                   <p className="text-synapse-slate mt-4 font-body">{t("contact.sentDesc")}</p>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-sm space-y-6">
+                <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-xs space-y-6">
                   <h2 className="font-heading text-2xl font-bold text-synapse-deep mb-2">{t("contact.formTitle")}</h2>
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div><Label className="font-body text-sm font-medium text-synapse-deep">{t("contact.name")}</Label><Input value={form.name} onChange={(e) => update("name", e.target.value)} placeholder={t("contact.namePlaceholder")} className="mt-1.5 rounded-xl h-12" /></div>

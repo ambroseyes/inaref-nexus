@@ -88,7 +88,7 @@ export default function AdminArticles() {
     { l: statsLabels.total, v: articles.length, c: "text-synapse-deep" },
     { l: statsLabels.published, v: publishedCount, c: "text-emerald-600" },
     { l: statsLabels.drafts, v: draftCount, c: "text-amber-600" },
-    { l: statsLabels.featured, v: featuredCount, c: "text-[#00D1FF]" },
+    { l: statsLabels.featured, v: featuredCount, c: "text-synapse-spark" },
   ];
 
   return (
@@ -103,7 +103,7 @@ export default function AdminArticles() {
 
       <div className="grid grid-cols-4 gap-3">
         {statCards.map((s) => (
-          <div key={s.l} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 text-center">
+          <div key={s.l} className="bg-white rounded-2xl border border-gray-100 shadow-xs p-4 text-center">
             <p className={`text-2xl font-heading font-bold ${s.c}`}>{s.v}</p>
             <p className="text-gray-500 text-xs font-body mt-1">{s.l}</p>
           </div>
@@ -127,19 +127,19 @@ export default function AdminArticles() {
       ) : (
         <div className="space-y-3">
           {filtered.map((a) => (
-            <div key={a.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex items-center gap-4">
+            <div key={a.id} className="bg-white rounded-2xl border border-gray-100 shadow-xs p-4 flex items-center gap-4">
               {a.image_url ? <img src={a.image_url} alt={a.title} className="w-16 h-14 rounded-lg object-cover shrink-0" /> : <div className="w-16 h-14 rounded-lg bg-synapse-linen flex items-center justify-center shrink-0"><FileText className="w-5 h-5 text-synapse-slate/40" /></div>}
               <div className="flex-1 min-w-0">
                 <p className="font-medium text-synapse-deep font-body truncate">{a.title}</p>
                 <div className="flex items-center gap-2 mt-1 flex-wrap">
                   <span className="text-xs bg-synapse-linen text-synapse-slate px-2 py-0.5 rounded-full font-body">{a.category}</span>
                   <span className={`text-xs px-2 py-0.5 rounded-full font-body ${a.is_published ? "bg-emerald-100 text-emerald-700" : "bg-gray-100 text-gray-500"}`}>{a.is_published ? t("admin.articles.publishedBadge") : t("admin.articles.draftBadge")}</span>
-                  {a.is_featured && <span className="text-xs px-2 py-0.5 rounded-full font-body bg-[#00D1FF]/10 text-[#00D1FF] flex items-center gap-1"><Star className="w-3 h-3" /> {t("admin.articles.featuredBadge")}</span>}
+                  {a.is_featured && <span className="text-xs px-2 py-0.5 rounded-full font-body bg-synapse-spark/10 text-synapse-spark flex items-center gap-1"><Star className="w-3 h-3" /> {t("admin.articles.featuredBadge")}</span>}
                   <span className="text-xs text-gray-400 font-body">{moment(a.publish_date || a.created_date).format("DD/MM/YY")}</span>
                 </div>
               </div>
               <div className="flex items-center gap-1 shrink-0">
-                <button onClick={() => toggleFeatured(a)} title={t("admin.articles.toggleFeatured")} className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${a.is_featured ? "bg-[#00D1FF]/10" : "bg-gray-50 hover:bg-gray-100"}`}><Star className={`w-4 h-4 ${a.is_featured ? "text-[#00D1FF]" : "text-gray-400"}`} /></button>
+                <button onClick={() => toggleFeatured(a)} title={t("admin.articles.toggleFeatured")} className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${a.is_featured ? "bg-synapse-spark/10" : "bg-gray-50 hover:bg-gray-100"}`}><Star className={`w-4 h-4 ${a.is_featured ? "text-synapse-spark" : "text-gray-400"}`} /></button>
                 <button onClick={() => togglePublish(a)} title={t("admin.articles.togglePublish")} className="w-8 h-8 rounded-lg bg-gray-50 hover:bg-gray-100 flex items-center justify-center transition-colors">{a.is_published ? <EyeOff className="w-4 h-4 text-gray-500" /> : <Eye className="w-4 h-4 text-gray-500" />}</button>
                 <button onClick={() => openEdit(a)} className="w-8 h-8 rounded-lg bg-gray-50 hover:bg-blue-50 flex items-center justify-center transition-colors"><Edit3 className="w-4 h-4 text-gray-500" /></button>
                 <button onClick={() => remove(a.id)} className="w-8 h-8 rounded-lg bg-gray-50 hover:bg-red-50 flex items-center justify-center transition-colors"><Trash2 className="w-3.5 h-3.5 text-red-400" /></button>
@@ -175,7 +175,7 @@ export default function AdminArticles() {
             </div>
             <div><Label className="font-body text-sm">{t("admin.articles.excerpt")}</Label><Textarea value={form.excerpt} onChange={(e) => update("excerpt", e.target.value)} rows={2} className="mt-1 rounded-xl" /></div>
             <div>
-              <div className="flex items-center justify-between"><Label className="font-body text-sm">{t("admin.articles.content")}</Label><button type="button" onClick={() => setPreview((p) => !p)} className="text-xs text-[#00D1FF] font-body hover:underline">{preview ? t("admin.articles.editBack") : t("admin.articles.preview")}</button></div>
+              <div className="flex items-center justify-between"><Label className="font-body text-sm">{t("admin.articles.content")}</Label><button type="button" onClick={() => setPreview((p) => !p)} className="text-xs text-synapse-spark font-body hover:underline">{preview ? t("admin.articles.editBack") : t("admin.articles.preview")}</button></div>
               {preview ? (
                 <div className="mt-1 min-h-[200px] p-4 rounded-xl border border-gray-200 prose prose-sm max-w-none font-body text-synapse-slate"><ReactMarkdown>{form.content || t("admin.articles.previewEmpty")}</ReactMarkdown></div>
               ) : (

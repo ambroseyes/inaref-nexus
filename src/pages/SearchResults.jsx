@@ -73,7 +73,7 @@ export default function SearchResults() {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" aria-hidden="true" />
               <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("search.placeholder")} aria-label={t("search.title")} className="bg-white/10 border-white/20 text-white placeholder:text-white/40 rounded-full pl-12 h-12 font-body" />
             </div>
-            <Button type="submit" className="bg-[#00D1FF] hover:bg-[#00D1FF]/90 text-synapse-deep font-semibold rounded-full px-6 h-12 shrink-0">{t("search.searchButton")}</Button>
+            <Button type="submit" className="bg-synapse-spark hover:bg-synapse-spark/90 text-synapse-deep font-semibold rounded-full px-6 h-12 shrink-0">{t("search.searchButton")}</Button>
           </form>
           {query.length >= 2 && (
             <div className="flex flex-wrap gap-2 mt-5 justify-center" role="group" aria-label="Filter by category">
@@ -96,13 +96,13 @@ export default function SearchResults() {
             <div className="space-y-10">
               {matchedConditions.length > 0 && (
                 <section>
-                  <h2 className="font-heading text-lg font-semibold text-synapse-deep mb-4 flex items-center gap-2"><BookOpen className="w-5 h-5 text-[#00D1FF]" aria-hidden="true" /> {t("search.conditionsHeading")}</h2>
+                  <h2 className="font-heading text-lg font-semibold text-synapse-deep mb-4 flex items-center gap-2"><BookOpen className="w-5 h-5 text-synapse-spark" aria-hidden="true" /> {t("search.conditionsHeading")}</h2>
                   <div className="grid sm:grid-cols-2 gap-4">
                     {matchedConditions.map((c, i) => (
                       <motion.div key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
                         <Link to={c.path} className="flex items-center justify-between p-4 bg-white rounded-xl hover:shadow-md transition-all group">
-                          <div><span className="text-xs text-[#00D1FF] font-body">{c.type}</span><p className="font-heading font-semibold text-synapse-deep text-sm">{c.title}</p></div>
-                          <ArrowRight className="w-4 h-4 text-synapse-slate group-hover:text-[#00D1FF] transition-colors" aria-hidden="true" />
+                          <div><span className="text-xs text-synapse-spark font-body">{c.type}</span><p className="font-heading font-semibold text-synapse-deep text-sm">{c.title}</p></div>
+                          <ArrowRight className="w-4 h-4 text-synapse-slate group-hover:text-synapse-spark transition-colors" aria-hidden="true" />
                         </Link>
                       </motion.div>
                     ))}
@@ -111,13 +111,13 @@ export default function SearchResults() {
               )}
               {services.length > 0 && (
                 <section>
-                  <h2 className="font-heading text-lg font-semibold text-synapse-deep mb-4 flex items-center gap-2"><Stethoscope className="w-5 h-5 text-[#00D1FF]" aria-hidden="true" /> {t("search.servicesHeading")} ({services.length})</h2>
+                  <h2 className="font-heading text-lg font-semibold text-synapse-deep mb-4 flex items-center gap-2"><Stethoscope className="w-5 h-5 text-synapse-spark" aria-hidden="true" /> {t("search.servicesHeading")} ({services.length})</h2>
                   <div className="space-y-3">
                     {services.map((s, i) => (
                       <motion.div key={s.id || i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
                         <Link to={`/services/${s.id}`} className="flex items-center justify-between p-4 bg-white rounded-xl hover:shadow-md transition-all group">
                           <div><p className="font-heading font-semibold text-synapse-deep">{s.name || s.title}</p><p className="text-xs text-synapse-slate font-body">{s.category || s.department}</p></div>
-                          <ArrowRight className="w-4 h-4 text-synapse-slate group-hover:text-[#00D1FF] transition-colors" aria-hidden="true" />
+                          <ArrowRight className="w-4 h-4 text-synapse-slate group-hover:text-synapse-spark transition-colors" aria-hidden="true" />
                         </Link>
                       </motion.div>
                     ))}
@@ -126,7 +126,7 @@ export default function SearchResults() {
               )}
               {therapists.length > 0 && (
                 <section>
-                  <h2 className="font-heading text-lg font-semibold text-synapse-deep mb-4 flex items-center gap-2"><User className="w-5 h-5 text-[#00D1FF]" aria-hidden="true" /> {t("search.doctorsHeading")} ({therapists.length})</h2>
+                  <h2 className="font-heading text-lg font-semibold text-synapse-deep mb-4 flex items-center gap-2"><User className="w-5 h-5 text-synapse-spark" aria-hidden="true" /> {t("search.doctorsHeading")} ({therapists.length})</h2>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {therapists.map((d, i) => (
                       <motion.div key={d.id || i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
@@ -141,13 +141,13 @@ export default function SearchResults() {
               )}
               {articles.length > 0 && (
                 <section>
-                  <h2 className="font-heading text-lg font-semibold text-synapse-deep mb-4 flex items-center gap-2"><FileText className="w-5 h-5 text-[#00D1FF]" aria-hidden="true" /> {t("search.articlesHeading")} ({articles.length})</h2>
+                  <h2 className="font-heading text-lg font-semibold text-synapse-deep mb-4 flex items-center gap-2"><FileText className="w-5 h-5 text-synapse-spark" aria-hidden="true" /> {t("search.articlesHeading")} ({articles.length})</h2>
                   <div className="space-y-3">
                     {articles.map((a, i) => (
                       <motion.div key={a.id || i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
                         <Link to={`/actualites/${a.id}`} className="flex items-start gap-4 p-4 bg-white rounded-xl hover:shadow-md transition-all group">
                           {a.image_url && <img src={a.image_url} alt={a.title} loading="lazy" className="w-16 h-14 rounded-lg object-cover shrink-0" />}
-                          <div><span className="text-xs text-[#00D1FF] font-body">{a.category}</span><p className="font-heading font-semibold text-synapse-deep text-sm">{a.title}</p><p className="text-xs text-synapse-slate font-body line-clamp-1">{a.excerpt}</p></div>
+                          <div><span className="text-xs text-synapse-spark font-body">{a.category}</span><p className="font-heading font-semibold text-synapse-deep text-sm">{a.title}</p><p className="text-xs text-synapse-slate font-body line-clamp-1">{a.excerpt}</p></div>
                         </Link>
                       </motion.div>
                     ))}

@@ -48,7 +48,7 @@ export default function AdminNewsletter() {
 
       <div className="grid grid-cols-3 gap-4">
         {stats.map((stat, i) => (
-          <div key={i} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 text-center">
+          <div key={i} className="bg-white rounded-2xl border border-gray-100 shadow-xs p-4 text-center">
             <p className={`text-2xl font-heading font-bold ${stat.color.split(" ")[1]}`}>{stat.value}</p>
             <p className="text-gray-500 text-xs font-body mt-1">{stat.label}</p>
           </div>
@@ -60,7 +60,7 @@ export default function AdminNewsletter() {
       {loading ? (
         <div className="flex justify-center py-16"><div className="w-7 h-7 border-4 border-gray-200 border-t-synapse-deep rounded-full animate-spin" /></div>
       ) : (
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
           <table className="w-full">
             <thead className="bg-gray-50 border-b border-gray-100">
               <tr>
@@ -75,7 +75,7 @@ export default function AdminNewsletter() {
                 <tr><td colSpan={4} className="text-center py-12 text-gray-400 font-body">{t("admin.newsletter.empty")}</td></tr>
               ) : filtered.map((s) => (
                 <tr key={s.id} className="hover:bg-gray-50 transition-colors">
-                  <td className="px-5 py-3"><div className="flex items-center gap-2"><Mail className="w-4 h-4 text-[#00D1FF]" /><span className="text-sm text-synapse-deep font-body">{s.email}</span></div></td>
+                  <td className="px-5 py-3"><div className="flex items-center gap-2"><Mail className="w-4 h-4 text-synapse-spark" /><span className="text-sm text-synapse-deep font-body">{s.email}</span></div></td>
                   <td className="px-5 py-3 text-xs text-gray-400 font-body">{moment(s.subscribed_at || s.created_at).format("DD/MM/YYYY")}</td>
                   <td className="px-5 py-3"><span className="text-xs px-2 py-0.5 rounded-full font-body bg-emerald-100 text-emerald-700">{t("admin.newsletter.activeBadge")}</span></td>
                   <td className="px-5 py-3 text-right"><button onClick={() => remove(s.id)} className="w-7 h-7 rounded-lg hover:bg-red-50 flex items-center justify-center ml-auto"><Trash2 className="w-3.5 h-3.5 text-red-400" /></button></td>

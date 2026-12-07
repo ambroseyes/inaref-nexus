@@ -93,7 +93,7 @@ export default function Appointment() {
     <>
       <PageBanner variant="appointment">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("appointment.eyebrow")}</span>
+          <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("appointment.eyebrow")}</span>
           <h1 className="font-heading text-4xl lg:text-5xl font-bold text-white mt-4">{t("appointment.title")}</h1>
           <p className="text-white/70 text-lg mt-4 font-body">{t("appointment.desc")}</p>
         </div>
@@ -103,7 +103,7 @@ export default function Appointment() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2">
-              <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-sm space-y-6">
+              <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-xs space-y-6">
               {/* Piège à robots : invisible et hors navigation clavier ; un humain ne le remplit jamais. */}
               <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
                 <label>Ne pas remplir<input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => update("website", e.target.value)} /></label>
@@ -181,18 +181,18 @@ export default function Appointment() {
             </div>
 
             <div className="space-y-6">
-              <div className="bg-white rounded-2xl p-6 shadow-sm">
+              <div className="bg-white rounded-2xl p-6 shadow-xs">
                 <h3 className="font-heading text-lg font-semibold text-synapse-deep mb-4">{t("appointment.infoTitle")}</h3>
                 <div className="space-y-4">
-                  <div className="flex items-start gap-3"><Phone className="w-5 h-5 text-[#00D1FF] shrink-0 mt-0.5" /><div><p className="text-sm font-medium text-synapse-deep font-body">{t("appointment.infoPhone")}</p><a href="tel:+237657751413" className="text-sm text-synapse-slate hover:text-[#00D1FF] font-body">(+237) 657 751 413</a></div></div>
-                  <div className="flex items-start gap-3"><Clock className="w-5 h-5 text-[#00D1FF] shrink-0 mt-0.5" /><div><p className="text-sm font-medium text-synapse-deep font-body">{t("appointment.infoHours")}</p><p className="text-sm text-synapse-slate font-body">{t("appointment.infoHours1")}</p><p className="text-sm text-synapse-slate font-body">{t("appointment.infoHours2")}</p></div></div>
-                  <div className="flex items-start gap-3"><MapPin className="w-5 h-5 text-[#00D1FF] shrink-0 mt-0.5" /><div><p className="text-sm font-medium text-synapse-deep font-body">{t("appointment.infoAddress")}</p><p className="text-sm text-synapse-slate font-body">{t("appointment.infoAddressVal")}</p></div></div>
+                  <div className="flex items-start gap-3"><Phone className="w-5 h-5 text-synapse-spark shrink-0 mt-0.5" /><div><p className="text-sm font-medium text-synapse-deep font-body">{t("appointment.infoPhone")}</p><a href="tel:+237657751413" className="text-sm text-synapse-slate hover:text-synapse-spark font-body">(+237) 657 751 413</a></div></div>
+                  <div className="flex items-start gap-3"><Clock className="w-5 h-5 text-synapse-spark shrink-0 mt-0.5" /><div><p className="text-sm font-medium text-synapse-deep font-body">{t("appointment.infoHours")}</p><p className="text-sm text-synapse-slate font-body">{t("appointment.infoHours1")}</p><p className="text-sm text-synapse-slate font-body">{t("appointment.infoHours2")}</p></div></div>
+                  <div className="flex items-start gap-3"><MapPin className="w-5 h-5 text-synapse-spark shrink-0 mt-0.5" /><div><p className="text-sm font-medium text-synapse-deep font-body">{t("appointment.infoAddress")}</p><p className="text-sm text-synapse-slate font-body">{t("appointment.infoAddressVal")}</p></div></div>
                 </div>
               </div>
               <div className="bg-synapse-deep rounded-2xl p-6 text-white">
                 <h3 className="font-heading text-lg font-semibold mb-2">{t("appointment.emergencyTitle")}</h3>
                 <p className="text-white/70 text-sm font-body mb-4">{t("appointment.emergencyDesc")}</p>
-                <a href="tel:+237657751413"><Button className="w-full bg-[#00D1FF] hover:bg-[#00D1FF]/90 text-synapse-deep font-semibold rounded-xl font-body"><Phone className="w-4 h-4 mr-2" /> {t("appointment.emergencyCall")}</Button></a>
+                <a href="tel:+237657751413"><Button className="w-full bg-synapse-spark hover:bg-synapse-spark/90 text-synapse-deep font-semibold rounded-xl font-body"><Phone className="w-4 h-4 mr-2" /> {t("appointment.emergencyCall")}</Button></a>
               </div>
             </div>
           </div>

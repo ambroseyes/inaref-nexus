@@ -51,14 +51,14 @@ export default function PatientResources() {
 
       <section className="py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-12"><span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("patientResources.guidesEyebrow")}</span><h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("patientResources.guidesTitle")}</h2></div>
+          <div className="text-center max-w-2xl mx-auto mb-12"><span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("patientResources.guidesEyebrow")}</span><h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("patientResources.guidesTitle")}</h2></div>
           <div className="grid md:grid-cols-3 gap-6">
             {guides.map((g, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="bg-white rounded-2xl border border-border/50 shadow-sm p-7">
-                <div className="w-12 h-12 rounded-2xl bg-synapse-deep flex items-center justify-center mb-5"><g.icon className="w-6 h-6 text-[#00D1FF]" /></div>
+              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="bg-white rounded-2xl border border-border/50 shadow-xs p-7">
+                <div className="w-12 h-12 rounded-2xl bg-synapse-deep flex items-center justify-center mb-5"><g.icon className="w-6 h-6 text-synapse-spark" /></div>
                 <h3 className="font-heading text-lg font-semibold text-synapse-deep">{g.title}</h3>
                 <p className="text-synapse-slate text-sm mt-2 font-body">{g.desc}</p>
-                <ul className="mt-4 space-y-2">{g.items.map((it) => (<li key={it} className="flex items-start gap-2 text-sm text-synapse-slate font-body"><CheckCircle className="w-4 h-4 text-[#00D1FF] shrink-0 mt-0.5" /> {it}</li>))}</ul>
+                <ul className="mt-4 space-y-2">{g.items.map((it) => (<li key={it} className="flex items-start gap-2 text-sm text-synapse-slate font-body"><CheckCircle className="w-4 h-4 text-synapse-spark shrink-0 mt-0.5" /> {it}</li>))}</ul>
               </motion.div>
             ))}
           </div>
@@ -67,8 +67,8 @@ export default function PatientResources() {
 
       <section className="py-16 lg:py-20 bg-synapse-linen">
         <div className="max-w-3xl mx-auto px-6">
-          <div className="text-center mb-10"><span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("patientResources.formEyebrow")}</span><h2 className="font-heading text-3xl font-bold text-synapse-deep mt-3">{t("patientResources.formTitle")}</h2><p className="text-synapse-slate font-body mt-3">{t("patientResources.formDesc")}</p></div>
-          <form onSubmit={submit} className="bg-white rounded-3xl border border-border/50 shadow-sm p-8 space-y-4">
+          <div className="text-center mb-10"><span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("patientResources.formEyebrow")}</span><h2 className="font-heading text-3xl font-bold text-synapse-deep mt-3">{t("patientResources.formTitle")}</h2><p className="text-synapse-slate font-body mt-3">{t("patientResources.formDesc")}</p></div>
+          <form onSubmit={submit} className="bg-white rounded-3xl border border-border/50 shadow-xs p-8 space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
               <div><Label className="font-body text-sm">{t("patientResources.nameLabel")}</Label><Input value={form.name} onChange={(e) => upd("name", e.target.value)} className="mt-1 rounded-xl" /></div>
               <div><Label className="font-body text-sm">{t("patientResources.phoneLabel")}</Label><Input value={form.phone} onChange={(e) => upd("phone", e.target.value)} className="mt-1 rounded-xl" /></div>
@@ -82,22 +82,22 @@ export default function PatientResources() {
 
       <section className="py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-12"><span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("patientResources.docsEyebrow")}</span><h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("patientResources.docsTitle")}</h2><p className="text-synapse-slate font-body mt-3">{t("patientResources.docsDesc")}</p></div>
+          <div className="text-center max-w-2xl mx-auto mb-12"><span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("patientResources.docsEyebrow")}</span><h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("patientResources.docsTitle")}</h2><p className="text-synapse-slate font-body mt-3">{t("patientResources.docsDesc")}</p></div>
           <div className="flex flex-wrap justify-center gap-2 mb-10">
             {[["all", t("patientResources.allCategories")], ["forms", t("patientResources.docsCategories.forms")], ["examGuides", t("patientResources.docsCategories.examGuides")], ["infoDocs", t("patientResources.docsCategories.infoDocs")]].map(([key, label]) => (
-              <button key={key} onClick={() => setCat(key)} className={`px-4 py-2 rounded-full text-sm font-body transition-colors ${cat === key ? "bg-synapse-deep text-white" : "bg-white text-synapse-slate border border-border/60 hover:border-[#00D1FF]"}`}>{label}</button>
+              <button key={key} onClick={() => setCat(key)} className={`px-4 py-2 rounded-full text-sm font-body transition-colors ${cat === key ? "bg-synapse-deep text-white" : "bg-white text-synapse-slate border border-border/60 hover:border-synapse-spark"}`}>{label}</button>
             ))}
           </div>
 
           <div className="grid md:grid-cols-2 gap-5">
             {filteredDocs.map((d, i) => (
-              <motion.div key={d.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 2) * 0.08 }} className="bg-white rounded-2xl border border-border/50 shadow-sm p-5 flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#00D1FF]/10 flex items-center justify-center shrink-0"><FileText className="w-6 h-6 text-[#00D1FF]" /></div>
+              <motion.div key={d.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 2) * 0.08 }} className="bg-white rounded-2xl border border-border/50 shadow-xs p-5 flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-synapse-spark/10 flex items-center justify-center shrink-0"><FileText className="w-6 h-6 text-synapse-spark" /></div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="font-heading font-semibold text-synapse-deep">{d.title}</p>
                     <span className="text-[10px] bg-synapse-linen text-synapse-slate px-1.5 py-0.5 rounded font-body">{t("patientResources.formatBadge")}</span>
-                    <span className="text-[10px] bg-[#00D1FF]/10 text-synapse-deep px-1.5 py-0.5 rounded font-body">{t("patientResources.freeAccess")}</span>
+                    <span className="text-[10px] bg-synapse-spark/10 text-synapse-deep px-1.5 py-0.5 rounded font-body">{t("patientResources.freeAccess")}</span>
                   </div>
                   <p className="text-synapse-slate text-sm font-body mt-1">{d.desc}</p>
                 </div>

@@ -25,7 +25,7 @@ export default function NewsletterWidget({ variant = "dark" }) {
   if (done) {
     return (
       <div className={`rounded-2xl p-6 flex flex-col items-center text-center gap-3 ${dark ? "bg-synapse-deep text-white" : "bg-white border border-border/50"}`}>
-        <CheckCircle className={`w-8 h-8 ${dark ? "text-[#00D1FF]" : "text-emerald-500"}`} />
+        <CheckCircle className={`w-8 h-8 ${dark ? "text-synapse-spark" : "text-emerald-500"}`} />
         <p className={`font-heading font-semibold text-base ${dark ? "text-white" : "text-synapse-deep"}`}>{t("newsletterWidget.doneTitle")}</p>
         <p className={`text-sm font-body ${dark ? "text-white/60" : "text-synapse-slate"}`}>{t("newsletterWidget.doneDesc")}</p>
       </div>
@@ -35,7 +35,7 @@ export default function NewsletterWidget({ variant = "dark" }) {
   return (
     <div className={`rounded-2xl p-6 ${dark ? "bg-synapse-deep text-white" : "bg-white border border-border/50"}`}>
       <div className="flex items-center gap-2 mb-3">
-        <Mail className="w-5 h-5 shrink-0 text-[#00D1FF]" />
+        <Mail className="w-5 h-5 shrink-0 text-synapse-spark" />
         <h3 className={`font-heading font-semibold text-base ${dark ? "text-white" : "text-synapse-deep"}`}>{t("newsletterWidget.title")}</h3>
       </div>
       <p className={`text-sm font-body mb-5 leading-relaxed ${dark ? "text-white/60" : "text-synapse-slate"}`}>{t("newsletterWidget.desc")}</p>
@@ -48,7 +48,7 @@ export default function NewsletterWidget({ variant = "dark" }) {
           className={`rounded-xl h-11 font-body text-sm ${dark ? "bg-white/10 border-white/20 text-white placeholder:text-white/40 focus-visible:ring-[#00D1FF]/40" : "border-border"}`}
         />
         {error && <p className="text-xs text-red-400 font-body">{error}</p>}
-        <Button type="submit" disabled={loading} className="w-full h-11 rounded-xl font-body font-semibold bg-[#00D1FF] hover:bg-[#00D1FF]/90 text-synapse-deep">
+        <Button type="submit" disabled={loading} className="w-full h-11 rounded-xl font-body font-semibold bg-synapse-spark hover:bg-synapse-spark/90 text-synapse-deep">
           {loading ? t("newsletterWidget.subscribing") : <>{t("newsletterWidget.subscribe")} <ArrowRight className="w-4 h-4 ml-1" /></>}
         </Button>
       </form>

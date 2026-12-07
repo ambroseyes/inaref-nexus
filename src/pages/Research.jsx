@@ -29,11 +29,11 @@ export default function Research() {
 
       <section className="py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-12"><span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("research.axesEyebrow")}</span><h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("research.axesTitle")}</h2></div>
+          <div className="text-center max-w-2xl mx-auto mb-12"><span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("research.axesEyebrow")}</span><h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("research.axesTitle")}</h2></div>
           <div className="grid md:grid-cols-2 gap-6">
             {axes.map((a, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 2) * 0.1 }} className="bg-white rounded-2xl border border-border/50 shadow-sm p-7 flex gap-5">
-                <div className="w-12 h-12 rounded-2xl bg-synapse-deep flex items-center justify-center shrink-0"><a.icon className="w-6 h-6 text-[#00D1FF]" /></div>
+              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 2) * 0.1 }} className="bg-white rounded-2xl border border-border/50 shadow-xs p-7 flex gap-5">
+                <div className="w-12 h-12 rounded-2xl bg-synapse-deep flex items-center justify-center shrink-0"><a.icon className="w-6 h-6 text-synapse-spark" /></div>
                 <div><h3 className="font-heading text-lg font-semibold text-synapse-deep">{a.title}</h3><p className="text-synapse-slate text-sm mt-2 font-body leading-relaxed">{a.desc}</p></div>
               </motion.div>
             ))}
@@ -43,11 +43,11 @@ export default function Research() {
 
       <section className="py-16 lg:py-20 bg-synapse-linen">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-12"><span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("research.trialsEyebrow")}</span><h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("research.trialsTitle")}</h2></div>
+          <div className="text-center max-w-2xl mx-auto mb-12"><span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("research.trialsEyebrow")}</span><h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("research.trialsTitle")}</h2></div>
           <div className="space-y-4">
             {trials.map((trial, i) => (
-              <div key={i} className="bg-white rounded-2xl border border-border/50 shadow-sm p-6">
-                <div className="flex items-center gap-2 mb-2"><span className="text-xs bg-[#00D1FF]/10 text-[#00D1FF] px-2 py-0.5 rounded-full font-body">{trial.phase}</span><span className={`text-xs px-2 py-0.5 rounded-full font-body ${statusClass[trial.status] || "bg-gray-100 text-gray-600"}`}>{trial.status}</span></div>
+              <div key={i} className="bg-white rounded-2xl border border-border/50 shadow-xs p-6">
+                <div className="flex items-center gap-2 mb-2"><span className="text-xs bg-synapse-spark/10 text-synapse-spark px-2 py-0.5 rounded-full font-body">{trial.phase}</span><span className={`text-xs px-2 py-0.5 rounded-full font-body ${statusClass[trial.status] || "bg-gray-100 text-gray-600"}`}>{trial.status}</span></div>
                 <h3 className="font-heading text-lg font-semibold text-synapse-deep">{trial.title}</h3>
                 <p className="text-synapse-slate text-sm mt-1 font-body">{trial.desc}</p>
               </div>
@@ -58,10 +58,10 @@ export default function Research() {
 
       <section className="py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-12"><span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("research.pubEyebrow")}</span><h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("research.pubTitle")}</h2></div>
+          <div className="text-center max-w-2xl mx-auto mb-12"><span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("research.pubEyebrow")}</span><h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("research.pubTitle")}</h2></div>
           <div className="space-y-4 max-w-4xl mx-auto">
             {publications.map((p, i) => (
-              <div key={i} className="bg-white rounded-2xl border border-border/50 shadow-sm p-6 flex items-start gap-4">
+              <div key={i} className="bg-white rounded-2xl border border-border/50 shadow-xs p-6 flex items-start gap-4">
                 <div className="w-11 h-11 rounded-xl bg-synapse-linen flex items-center justify-center shrink-0"><BookOpen className="w-5 h-5 text-synapse-deep" /></div>
                 <div className="flex-1"><p className="font-heading font-semibold text-synapse-deep leading-snug">{p.title}</p><p className="text-synapse-slate text-sm font-body mt-1">{p.authors} · <span className="italic">{p.journal}</span> · {p.year}</p></div>
               </div>

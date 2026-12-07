@@ -39,15 +39,15 @@ export default function About() {
       <section className="relative bg-synapse-deep min-h-[60vh] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <img src={BANNER} alt="INAREF Yaoundé" className="w-full h-full object-cover opacity-30" />
-          <div className="absolute inset-0 bg-gradient-to-r from-synapse-deep via-synapse-deep/80 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-r from-synapse-deep via-synapse-deep/80 to-transparent" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 py-20">
           <div className="max-w-2xl">
-            <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("about.hero.eyebrow")}</span>
+            <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("about.hero.eyebrow")}</span>
             <h1 className="font-heading text-4xl lg:text-6xl font-bold text-white mt-4 leading-tight">{t("about.hero.title")}</h1>
             <p className="text-white/70 text-xl mt-6 leading-relaxed font-body">{t("about.hero.desc")}</p>
             <div className="flex flex-col sm:flex-row gap-4 mt-10">
-              <Link to="/rendez-vous" className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#00D1FF] text-synapse-deep rounded-full font-semibold hover:bg-[#00D1FF]/90 transition-colors font-body">{t("about.hero.cta1")}</Link>
+              <Link to="/rendez-vous" className="inline-flex items-center gap-2 px-7 py-3.5 bg-synapse-spark text-synapse-deep rounded-full font-semibold hover:bg-synapse-spark/90 transition-colors font-body">{t("about.hero.cta1")}</Link>
               <Link to="/services" className="inline-flex items-center gap-2 px-7 py-3.5 border border-white/25 text-white rounded-full hover:bg-white/10 transition-colors font-body">{t("about.hero.cta2")} <ArrowRight className="w-4 h-4" /></Link>
             </div>
           </div>
@@ -58,7 +58,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("about.preamble.eyebrow")}</span>
+              <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("about.preamble.eyebrow")}</span>
               <h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3 leading-tight">{t("about.preamble.title")}</h2>
               <div className="mt-6 space-y-4 text-synapse-slate font-body leading-relaxed">
                 <p>{t("about.preamble.p1")}</p>
@@ -82,7 +82,7 @@ export default function About() {
               <img src={IMG4} alt="INAREF" className="rounded-2xl w-full aspect-square object-cover shadow-lg mt-8" />
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="order-1 lg:order-2">
-              <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("about.medical.eyebrow")}</span>
+              <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("about.medical.eyebrow")}</span>
               <h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("about.medical.title")}</h2>
               <div className="mt-6 space-y-4 text-synapse-slate font-body leading-relaxed">
                 <p>{t("about.medical.p1")}</p>
@@ -90,7 +90,7 @@ export default function About() {
               </div>
               <div className="mt-6 space-y-2.5">
                 {medicalBullets.map((item) => (
-                  <div key={item} className="flex items-start gap-2"><CheckCircle className="w-5 h-5 text-[#00D1FF] shrink-0 mt-0.5" /><span className="text-synapse-slate font-body text-sm">{item}</span></div>
+                  <div key={item} className="flex items-start gap-2"><CheckCircle className="w-5 h-5 text-synapse-spark shrink-0 mt-0.5" /><span className="text-synapse-slate font-body text-sm">{item}</span></div>
                 ))}
               </div>
             </motion.div>
@@ -101,14 +101,14 @@ export default function About() {
       <section className="py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("about.method.eyebrow")}</span>
+            <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("about.method.eyebrow")}</span>
             <h2 className="font-heading text-3xl lg:text-5xl font-bold text-synapse-deep mt-3">{t("about.method.title")}</h2>
             <p className="text-synapse-slate text-lg mt-4 font-body leading-relaxed">{t("about.method.desc")}</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((val, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="bg-white border border-border/50 rounded-2xl p-7 shadow-sm hover:shadow-md transition-all">
-                <div className="w-12 h-12 rounded-2xl bg-synapse-deep flex items-center justify-center mb-5"><val.icon className="w-6 h-6 text-[#00D1FF]" /></div>
+              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="bg-white border border-border/50 rounded-2xl p-7 shadow-xs hover:shadow-md transition-all">
+                <div className="w-12 h-12 rounded-2xl bg-synapse-deep flex items-center justify-center mb-5"><val.icon className="w-6 h-6 text-synapse-spark" /></div>
                 <h3 className="font-heading text-lg font-semibold text-synapse-deep">{val.title}</h3>
                 <p className="text-synapse-slate text-sm mt-3 leading-relaxed font-body">{val.desc}</p>
               </motion.div>
@@ -122,13 +122,13 @@ export default function About() {
       <section className="py-16 bg-synapse-linen">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12">
-            <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("about.infra.eyebrow")}</span>
+            <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("about.infra.eyebrow")}</span>
             <h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("about.infra.title")}</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {facilities.map((f, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="bg-white rounded-2xl p-6 shadow-sm text-center">
-                <div className="w-14 h-14 rounded-2xl bg-synapse-deep mx-auto flex items-center justify-center mb-5"><f.icon className="w-7 h-7 text-[#00D1FF]" /></div>
+              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="bg-white rounded-2xl p-6 shadow-xs text-center">
+                <div className="w-14 h-14 rounded-2xl bg-synapse-deep mx-auto flex items-center justify-center mb-5"><f.icon className="w-7 h-7 text-synapse-spark" /></div>
                 <h3 className="font-heading font-semibold text-synapse-deep">{f.title}</h3>
                 <p className="text-synapse-slate text-sm mt-3 leading-relaxed font-body">{f.desc}</p>
               </motion.div>
@@ -141,16 +141,16 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-              <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("about.mission.eyebrow")}</span>
+              <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("about.mission.eyebrow")}</span>
               <h2 className="font-heading text-3xl font-bold text-white mt-3">{t("about.mission.title")}</h2>
               <p className="text-white/70 mt-5 leading-relaxed font-body">{t("about.mission.p1")}</p>
               <p className="text-white/70 mt-4 leading-relaxed font-body">{t("about.mission.p2")}</p>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
-              <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("about.vision.eyebrow")}</span>
+              <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("about.vision.eyebrow")}</span>
               <h2 className="font-heading text-3xl font-bold text-white mt-3">{t("about.vision.title")}</h2>
               <p className="text-white/70 mt-5 leading-relaxed font-body">{t("about.vision.p1")}</p>
-              <Link to="/rendez-vous" className="inline-flex items-center gap-2 mt-8 px-6 py-3 bg-[#00D1FF] text-synapse-deep rounded-full font-semibold hover:bg-[#00D1FF]/90 transition-colors font-body">{t("about.vision.cta")} <ArrowRight className="w-4 h-4" /></Link>
+              <Link to="/rendez-vous" className="inline-flex items-center gap-2 mt-8 px-6 py-3 bg-synapse-spark text-synapse-deep rounded-full font-semibold hover:bg-synapse-spark/90 transition-colors font-body">{t("about.vision.cta")} <ArrowRight className="w-4 h-4" /></Link>
             </motion.div>
           </div>
         </div>

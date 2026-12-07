@@ -24,7 +24,7 @@ export default function PageBanner({ variant = "default", children, className = 
         <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" />
         <div className="absolute inset-0 bg-synapse-deep/82" />
         {/* Subtle neural spark accent */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#00D1FF]/5 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-b from-[#00D1FF]/5 via-transparent to-transparent" />
       </div>
       <div className="relative">{children}</div>
     </section>

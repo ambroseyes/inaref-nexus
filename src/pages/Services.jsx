@@ -60,7 +60,7 @@ export default function Services() {
 
       <PageBanner variant="services">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("services.eyebrow")}</span>
+          <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("services.eyebrow")}</span>
           <h1 className="font-heading text-4xl lg:text-6xl font-bold text-white mt-4">{t("services.title")}</h1>
           <p className="text-white/70 text-xl mt-6 max-w-2xl mx-auto font-body leading-relaxed">{t("services.desc")}</p>
           <div className="mt-8 max-w-md mx-auto relative">
@@ -110,11 +110,11 @@ export default function Services() {
                     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                       {deptServices.map((s, i) => (
                         <motion.div key={s.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}>
-                          <Link to={`/services/${s.id}`} className={`group block bg-white rounded-2xl p-6 border ${meta.border} shadow-sm hover:shadow-lg transition-all h-full`}>
+                          <Link to={`/services/${s.id}`} className={`group block bg-white rounded-2xl p-6 border ${meta.border} shadow-xs hover:shadow-lg transition-all h-full`}>
                             <div className={`w-10 h-10 rounded-xl ${meta.color} flex items-center justify-center mb-4`}><Icon className="w-5 h-5" /></div>
-                            <h3 className="font-heading font-semibold text-synapse-deep group-hover:text-[#00D1FF] transition-colors">{s.title}</h3>
+                            <h3 className="font-heading font-semibold text-synapse-deep group-hover:text-synapse-spark transition-colors">{s.title}</h3>
                             {s.description && <p className="text-synapse-slate text-sm mt-2 leading-relaxed line-clamp-3 font-body">{s.description}</p>}
-                            <span className="inline-flex items-center gap-1 text-[#00D1FF] text-xs font-medium mt-4 group-hover:gap-2 transition-all font-body">{t("services.learnMore")} <ArrowRight className="w-3 h-3" /></span>
+                            <span className="inline-flex items-center gap-1 text-synapse-spark text-xs font-medium mt-4 group-hover:gap-2 transition-all font-body">{t("services.learnMore")} <ArrowRight className="w-3 h-3" /></span>
                           </Link>
                         </motion.div>
                       ))}
@@ -132,7 +132,7 @@ export default function Services() {
           <h2 className="font-heading text-2xl lg:text-3xl font-bold text-white">{t("services.ctaTitle")}</h2>
           <p className="text-white/70 font-body mt-4">{t("services.ctaDesc")}</p>
           <div className="flex gap-4 justify-center mt-8">
-            <Link to="/rendez-vous" className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#00D1FF] text-synapse-deep rounded-full font-semibold hover:bg-[#00D1FF]/90 transition-colors font-body">{t("services.book")}</Link>
+            <Link to="/rendez-vous" className="inline-flex items-center gap-2 px-7 py-3.5 bg-synapse-spark text-synapse-deep rounded-full font-semibold hover:bg-synapse-spark/90 transition-colors font-body">{t("services.book")}</Link>
             <a href="tel:+237657751413" className="inline-flex items-center gap-2 px-7 py-3.5 border border-white/25 text-white rounded-full hover:bg-white/10 transition-colors font-body">{t("ui.callCenter")}</a>
           </div>
         </div>

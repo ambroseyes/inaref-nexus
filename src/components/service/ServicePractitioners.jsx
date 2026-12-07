@@ -42,12 +42,12 @@ export default function ServicePractitioners({ serviceId, serviceTitle = "" }) {
               <div className="w-14 h-14 rounded-xl overflow-hidden bg-synapse-linen shrink-0 flex items-center justify-center">{p.photo_url ? <img src={p.photo_url} alt={displayName} className="w-full h-full object-cover" loading="lazy" /> : <User className="w-7 h-7 text-synapse-slate/30" />}</div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between gap-2 flex-wrap">
-                  <Link to={`/medecins/${p.id}`} className="font-heading font-semibold text-synapse-deep hover:text-[#00D1FF] transition-colors text-sm leading-tight">{displayName}</Link>
+                  <Link to={`/medecins/${p.id}`} className="font-heading font-semibold text-synapse-deep hover:text-synapse-spark transition-colors text-sm leading-tight">{displayName}</Link>
                   {isToConfirm && <span className="inline-flex items-center gap-1 text-[10px] font-medium text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full shrink-0 font-body"><AlertCircle className="w-2.5 h-2.5" /> {t("servicePractitioners.toConfirm")}</span>}
                 </div>
                 {p.specialty && <p className="text-xs text-synapse-slate font-body mt-0.5 truncate">{p.specialty}</p>}
-                {p.is_primary && <span className="inline-block text-[10px] font-medium text-[#00D1FF] font-body mt-1">{t("servicePractitioners.head")}</span>}
-                <Link to={`/rendez-vous${rdvParams(p.id, name)}`} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-synapse-deep bg-synapse-linen hover:bg-[#00D1FF]/10 hover:text-[#00D1FF] transition-colors rounded-lg px-3 py-1.5 font-body"><Calendar className="w-3.5 h-3.5" /> {t("servicePractitioners.bookRdv")}</Link>
+                {p.is_primary && <span className="inline-block text-[10px] font-medium text-synapse-spark font-body mt-1">{t("servicePractitioners.head")}</span>}
+                <Link to={`/rendez-vous${rdvParams(p.id, name)}`} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-synapse-deep bg-synapse-linen hover:bg-synapse-spark/10 hover:text-synapse-spark transition-colors rounded-lg px-3 py-1.5 font-body"><Calendar className="w-3.5 h-3.5" /> {t("servicePractitioners.bookRdv")}</Link>
               </div>
             </div>
           );

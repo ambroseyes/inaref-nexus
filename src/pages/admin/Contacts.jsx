@@ -57,7 +57,7 @@ export default function AdminContacts() {
           {filtered.length === 0 ? (
             <div className="text-center py-12 text-gray-400 font-body">{t("admin.contacts.empty")}</div>
           ) : filtered.map((c) => (
-            <div key={c.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+            <div key={c.id} className="bg-white rounded-2xl border border-gray-100 shadow-xs p-5">
               <div className="flex flex-col lg:flex-row lg:items-start gap-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -65,7 +65,7 @@ export default function AdminContacts() {
                     <span className={`text-xs px-2 py-0.5 rounded-full font-body ${statusColors[c.status] || "bg-gray-100 text-gray-600"}`}>{statusLabels[c.status] || c.status}</span>
                   </div>
                   <div className="flex items-center gap-4 mt-1.5 flex-wrap">
-                    {c.email && <a href={`mailto:${c.email}`} className="flex items-center gap-1 text-xs text-[#00D1FF] font-body"><Mail className="w-3 h-3" /> {c.email}</a>}
+                    {c.email && <a href={`mailto:${c.email}`} className="flex items-center gap-1 text-xs text-synapse-spark font-body"><Mail className="w-3 h-3" /> {c.email}</a>}
                     {c.phone && <a href={`tel:${c.phone}`} className="flex items-center gap-1 text-xs text-synapse-slate font-body"><Phone className="w-3 h-3" /> {c.phone}</a>}
                     <span className="text-xs text-gray-400 font-body">{moment(c.created_at).fromNow()}</span>
                     {c.last_contact_date && <span className="text-xs text-gray-400 font-body">{t("admin.contacts.lastContact", { date: moment(c.last_contact_date).format("DD/MM/YYYY") })}</span>}
@@ -79,7 +79,7 @@ export default function AdminContacts() {
                   ) : (
                     <div className="mt-1.5 flex items-center gap-2">
                       {c.notes && <p className="text-xs text-gray-500 font-body italic">{c.notes}</p>}
-                      <button onClick={() => { setEditingNote(c.id); setNoteValue(c.notes || ""); }} className="text-xs text-[#00D1FF] flex items-center gap-1 font-body hover:underline"><Pencil className="w-3 h-3" /> {c.notes ? t("admin.contacts.edit") : t("admin.contacts.addNote")}</button>
+                      <button onClick={() => { setEditingNote(c.id); setNoteValue(c.notes || ""); }} className="text-xs text-synapse-spark flex items-center gap-1 font-body hover:underline"><Pencil className="w-3 h-3" /> {c.notes ? t("admin.contacts.edit") : t("admin.contacts.addNote")}</button>
                     </div>
                   )}
                 </div>

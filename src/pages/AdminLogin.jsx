@@ -32,12 +32,12 @@ export default function AdminLogin() {
     <div className="min-h-screen bg-synapse-linen flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-synapse-deep flex items-center justify-center mx-auto mb-4"><ShieldAlert className="w-7 h-7 text-[#00D1FF]" /></div>
+          <div className="w-14 h-14 rounded-2xl bg-synapse-deep flex items-center justify-center mx-auto mb-4"><ShieldAlert className="w-7 h-7 text-synapse-spark" /></div>
           <h1 className="font-heading text-2xl font-bold text-synapse-deep">{t("admin.login.title")}</h1>
           <p className="text-synapse-slate text-sm font-body mt-1">{t("admin.login.subtitle")}</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-sm space-y-5">
+        <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-xs space-y-5">
           {error && <div className="p-3 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm font-body">{error}</div>}
           <div>
             <Label className="font-body text-sm font-medium text-synapse-deep">{t("admin.login.email")}</Label>

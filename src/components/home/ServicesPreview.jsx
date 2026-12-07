@@ -25,11 +25,11 @@ export default function ServicesPreview() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-14">
           <div>
-            <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("home.services.eyebrow")}</span>
+            <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("home.services.eyebrow")}</span>
             <h2 className="font-heading text-3xl lg:text-5xl font-bold text-synapse-deep mt-3">{t("home.services.title")}</h2>
             <p className="text-synapse-slate text-lg mt-4 max-w-xl font-body">{t("home.services.desc")}</p>
           </div>
-          <Link to="/services" className="inline-flex items-center gap-2 text-synapse-deep font-semibold hover:text-[#00D1FF] transition-colors font-body shrink-0">
+          <Link to="/services" className="inline-flex items-center gap-2 text-synapse-deep font-semibold hover:text-synapse-spark transition-colors font-body shrink-0">
             {t("home.services.seeAll")} <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
@@ -37,13 +37,13 @@ export default function ServicesPreview() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {departments.map((dept, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
-              <Link to={dept.path} className={`group block rounded-2xl p-7 bg-gradient-to-br ${dept.color} border border-border/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full`}>
+              <Link to={dept.path} className={`group block rounded-2xl p-7 bg-linear-to-br ${dept.color} border border-border/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full`}>
                 <div className={`w-12 h-12 rounded-2xl ${dept.iconBg} flex items-center justify-center mb-5`}>
                   <dept.icon className="w-6 h-6" />
                 </div>
                 <h3 className="font-heading text-lg font-semibold text-synapse-deep">{dept.title}</h3>
                 <p className="text-synapse-slate text-sm mt-2 leading-relaxed font-body">{dept.desc}</p>
-                <span className="inline-flex items-center gap-1 text-[#00D1FF] text-sm font-medium mt-5 group-hover:gap-2 transition-all font-body">
+                <span className="inline-flex items-center gap-1 text-synapse-spark text-sm font-medium mt-5 group-hover:gap-2 transition-all font-body">
                   {t("home.services.learnMore")} <ArrowRight className="w-4 h-4" />
                 </span>
               </Link>

@@ -48,7 +48,7 @@ export default function Doctors() {
       {physicianJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(physicianJsonLd) }} />}
       <PageBanner variant="doctors">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("doctors.eyebrow")}</span>
+          <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("doctors.eyebrow")}</span>
           <h1 className="font-heading text-4xl lg:text-6xl font-bold text-white mt-4">{t("doctors.title")}</h1>
           <p className="text-white/70 text-lg mt-6 max-w-2xl mx-auto font-body">{t("doctors.desc")}</p>
           <div className="mt-8 max-w-md mx-auto relative">
@@ -83,17 +83,17 @@ export default function Doctors() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {filtered.map((doc, i) => (
                 <motion.div key={doc.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
-                  <Link to={`/medecins/${doc.id}`} className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all h-full flex flex-col">
+                  <Link to={`/medecins/${doc.id}`} className="group bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition-all h-full flex flex-col">
                     <div className="aspect-square bg-synapse-linen flex items-center justify-center overflow-hidden">
                       {doc.photo_url ? <img src={doc.photo_url} alt={`Photo de ${doc.title ? doc.title + " " : ""}${doc.full_name || doc.name}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" /> : <User className="w-20 h-20 text-synapse-slate/20" />}
                     </div>
                     <div className="p-6 flex-1 flex flex-col">
-                      <p className="text-[#00D1FF] text-xs font-semibold uppercase tracking-wider font-body">{doc.department}</p>
+                      <p className="text-synapse-spark text-xs font-semibold uppercase tracking-wider font-body">{doc.department}</p>
                       <h3 className="font-heading text-xl font-semibold text-synapse-deep mt-1">{doc.title ? `${doc.title} ` : ""}{doc.full_name || doc.name}</h3>
                       {doc.specialty && <p className="text-sm text-synapse-slate font-body mt-1">{doc.specialty}</p>}
                       <div className="mt-auto pt-4 border-t border-border/40 flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1 text-[#00D1FF] text-sm font-medium font-body group-hover:gap-2 transition-all">{t("ui.viewProfile")} <ArrowRight className="w-4 h-4" /></span>
-                        <Link to="/rendez-vous" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 text-synapse-slate text-xs font-body hover:text-[#00D1FF] transition-colors"><Calendar className="w-3.5 h-3.5" /> {t("ui.rdv")}</Link>
+                        <span className="inline-flex items-center gap-1 text-synapse-spark text-sm font-medium font-body group-hover:gap-2 transition-all">{t("ui.viewProfile")} <ArrowRight className="w-4 h-4" /></span>
+                        <Link to="/rendez-vous" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 text-synapse-slate text-xs font-body hover:text-synapse-spark transition-colors"><Calendar className="w-3.5 h-3.5" /> {t("ui.rdv")}</Link>
                       </div>
                     </div>
                   </Link>

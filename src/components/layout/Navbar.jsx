@@ -81,10 +81,10 @@ export default function Navbar() {
       <div className="hidden lg:block bg-synapse-deep text-white/70 text-xs py-2">
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between font-body">
           <div className="flex items-center gap-6">
-            <a href="tel:+237657751413" className="flex items-center gap-1.5 hover:text-[#00D1FF] transition-colors">
+            <a href="tel:+237657751413" className="flex items-center gap-1.5 hover:text-synapse-spark transition-colors">
               <Phone className="w-3 h-3" /> (+237) 657 751 413 / 651 681 474
             </a>
-            <a href="mailto:admissions@inaref.com" className="flex items-center gap-1.5 hover:text-[#00D1FF] transition-colors">
+            <a href="mailto:admissions@inaref.com" className="flex items-center gap-1.5 hover:text-synapse-spark transition-colors">
               <Mail className="w-3 h-3" /> admissions@inaref.com
             </a>
           </div>
@@ -120,14 +120,14 @@ export default function Navbar() {
                             className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] bg-white rounded-2xl shadow-2xl border border-border/50 p-6 grid grid-cols-3 gap-4">
                             {servicesMenu.map((dept) => (
                               <div key={dept.label}>
-                                <Link to="/services" className="text-synapse-deep font-semibold text-xs uppercase tracking-wide font-body hover:text-[#00D1FF] transition-colors block mb-2">{dept.label}</Link>
+                                <Link to="/services" className="text-synapse-deep font-semibold text-xs uppercase tracking-wide font-body hover:text-synapse-spark transition-colors block mb-2">{dept.label}</Link>
                                 {dept.items.map((s) => (
-                                  <Link key={s} to="/services" className="block text-synapse-slate text-xs py-0.5 hover:text-[#00D1FF] transition-colors font-body">— {s}</Link>
+                                  <Link key={s} to="/services" className="block text-synapse-slate text-xs py-0.5 hover:text-synapse-spark transition-colors font-body">— {s}</Link>
                                 ))}
                               </div>
                             ))}
                             <div className="col-span-3 pt-4 border-t border-border/50 flex items-center justify-between">
-                              <Link to="/services" className="text-synapse-deep font-semibold text-sm font-body hover:text-[#00D1FF] transition-colors">{t("nav.servicesMenu.seeAll")}</Link>
+                              <Link to="/services" className="text-synapse-deep font-semibold text-sm font-body hover:text-synapse-spark transition-colors">{t("nav.servicesMenu.seeAll")}</Link>
                               <Link to="/rendez-vous"><Button size="sm" className="bg-synapse-deep text-white rounded-full font-body text-xs">{t("nav.servicesMenu.book")}</Button></Link>
                             </div>
                           </motion.div>
@@ -174,7 +174,7 @@ export default function Navbar() {
         <AnimatePresence>
           {searchOpen && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}
-              className="fixed inset-0 z-[200] bg-synapse-deep/60 backdrop-blur-sm flex items-start justify-center pt-24 px-4"
+              className="fixed inset-0 z-200 bg-synapse-deep/60 backdrop-blur-xs flex items-start justify-center pt-24 px-4"
               onClick={(e) => { if (e.target === e.currentTarget) setSearchOpen(false); }}>
               <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.2 }}
                 className="w-full max-w-2xl">
@@ -210,7 +210,7 @@ export default function Navbar() {
                 <div className="pt-3 border-t border-border/50 mt-2 space-y-2">
                   <div className="px-4"><LanguageSwitcher /></div>
                   <a href="tel:+237657751413" className="flex items-center gap-2 px-4 py-2 text-sm text-synapse-slate font-body">
-                    <Phone className="w-4 h-4 text-[#00D1FF]" /> (+237) 657 751 413
+                    <Phone className="w-4 h-4 text-synapse-spark" /> (+237) 657 751 413
                   </a>
                   <Link to="/rendez-vous">
                     <Button className="w-full bg-synapse-deep text-white rounded-xl font-body">{t("nav.servicesMenu.book")}</Button>

@@ -18,7 +18,7 @@ export default function Sitemap() {
       <PageBanner variant="default">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center gap-2 text-white/60 text-sm font-body mb-3"><Link to="/" className="hover:text-white">{t("ui.home")}</Link><ChevronRight className="w-4 h-4" /><span className="text-white">{t("sitemap.breadcrumb")}</span></div>
-          <div className="flex items-center gap-3"><MapIcon className="w-7 h-7 text-[#00D1FF]" /><h1 className="font-heading text-4xl lg:text-5xl font-bold text-white">{t("sitemap.title")}</h1></div>
+          <div className="flex items-center gap-3"><MapIcon className="w-7 h-7 text-synapse-spark" /><h1 className="font-heading text-4xl lg:text-5xl font-bold text-white">{t("sitemap.title")}</h1></div>
           <p className="text-white/70 text-lg mt-4 font-body max-w-2xl">{t("sitemap.desc")}</p>
         </div>
       </PageBanner>
@@ -27,10 +27,10 @@ export default function Sitemap() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-6">
             {groups.map((g, gi) => (
-              <motion.div key={gi} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: gi * 0.08 }} className="bg-white rounded-2xl border border-border/50 shadow-sm p-7">
-                <div className="flex items-center gap-3 mb-5"><div className="w-10 h-10 rounded-xl bg-synapse-deep flex items-center justify-center"><g.icon className="w-5 h-5 text-[#00D1FF]" /></div><h2 className="font-heading text-lg font-semibold text-synapse-deep">{g.title}</h2></div>
+              <motion.div key={gi} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: gi * 0.08 }} className="bg-white rounded-2xl border border-border/50 shadow-xs p-7">
+                <div className="flex items-center gap-3 mb-5"><div className="w-10 h-10 rounded-xl bg-synapse-deep flex items-center justify-center"><g.icon className="w-5 h-5 text-synapse-spark" /></div><h2 className="font-heading text-lg font-semibold text-synapse-deep">{g.title}</h2></div>
                 <ul className="space-y-2.5">
-                  {g.links.map((l) => (<li key={l.path}><Link to={l.path} className="flex items-center gap-2 text-synapse-slate text-sm font-body hover:text-[#00D1FF] transition-colors"><ChevronRight className="w-4 h-4 text-[#00D1FF]" /> {l.label}</Link></li>))}
+                  {g.links.map((l) => (<li key={l.path}><Link to={l.path} className="flex items-center gap-2 text-synapse-slate text-sm font-body hover:text-synapse-spark transition-colors"><ChevronRight className="w-4 h-4 text-synapse-spark" /> {l.label}</Link></li>))}
                 </ul>
               </motion.div>
             ))}

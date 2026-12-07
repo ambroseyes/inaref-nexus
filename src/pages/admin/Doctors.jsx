@@ -76,11 +76,11 @@ export default function AdminDoctors() {
       ) : (
         <div className="grid sm:grid-cols-2 gap-4">
           {filtered.map((d) => (
-            <div key={d.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex items-start gap-4">
+            <div key={d.id} className="bg-white rounded-2xl border border-gray-100 shadow-xs p-4 flex items-start gap-4">
               <div className="w-14 h-14 rounded-xl bg-synapse-linen flex items-center justify-center shrink-0 overflow-hidden">{d.photo_url ? <img src={d.photo_url} alt={d.full_name} className="w-full h-full object-cover" /> : <User className="w-7 h-7 text-synapse-slate/30" />}</div>
               <div className="flex-1 min-w-0">
                 <p className="font-medium text-synapse-deep font-body">{d.title ? `${d.title} ` : ""}{d.full_name}</p>
-                <p className="text-xs text-[#00D1FF] font-body">{d.specialty}</p>
+                <p className="text-xs text-synapse-spark font-body">{d.specialty}</p>
                 {d.department && <p className="text-xs text-gray-400 font-body mt-0.5">{deptLabels[d.department] || d.department}</p>}
               </div>
               <div className="flex items-center gap-1.5 shrink-0">

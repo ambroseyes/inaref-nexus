@@ -32,7 +32,7 @@ export default function Articles() {
     <>
       <PageBanner variant="articles">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("articles.eyebrow")}</span>
+          <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("articles.eyebrow")}</span>
           <h1 className="font-heading text-4xl lg:text-6xl font-bold text-white mt-4">{t("articles.title")}</h1>
           <p className="text-white/70 text-lg mt-6 font-body">{t("articles.desc")}</p>
           <div className="mt-8 max-w-md mx-auto relative">
@@ -61,22 +61,22 @@ export default function Articles() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filtered.map((article, i) => (
                 <motion.div key={article.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
-                  <Link to={`/actualites/${article.id}`} className="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all h-full">
+                  <Link to={`/actualites/${article.id}`} className="group block bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition-all h-full">
                     <div className="aspect-video overflow-hidden bg-synapse-linen">
                       {article.cover_image ? <img src={article.cover_image} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /> : <div className="w-full h-full flex items-center justify-center"><FileText className="w-12 h-12 text-synapse-slate/20" /></div>}
                     </div>
                     <div className="p-6 flex flex-col h-full">
                       <div className="flex items-center gap-2 flex-wrap mb-3">
-                        <span className="text-xs bg-[#00D1FF]/10 text-[#00D1FF] px-3 py-1 rounded-full font-semibold font-body flex items-center gap-1"><Tag className="w-3 h-3" />{article.category}</span>
+                        <span className="text-xs bg-synapse-spark/10 text-synapse-spark px-3 py-1 rounded-full font-semibold font-body flex items-center gap-1"><Tag className="w-3 h-3" />{article.category}</span>
                         <span className="text-xs text-synapse-slate flex items-center gap-1 font-body"><CalIcon className="w-3 h-3" /> {moment(article.published_at || article.created_at).format("DD MMM YYYY")}</span>
                       </div>
-                      <h3 className="font-heading text-lg font-semibold text-synapse-deep group-hover:text-[#00D1FF] transition-colors line-clamp-2">{article.title}</h3>
+                      <h3 className="font-heading text-lg font-semibold text-synapse-deep group-hover:text-synapse-spark transition-colors line-clamp-2">{article.title}</h3>
                       <p className="text-synapse-slate text-sm mt-2 line-clamp-3 font-body flex-1">{article.excerpt}</p>
                       {article.author && <p className="text-xs text-synapse-slate/70 mt-3 font-body flex items-center gap-1"><UserIcon className="w-3 h-3" /> {article.author}</p>}
                       {article.tags && (
                         <div className="flex flex-wrap gap-1.5 mt-3">{article.tags.split(",").slice(0, 3).map((tag) => <span key={tag} className="text-xs bg-synapse-linen text-synapse-slate px-2 py-0.5 rounded-full font-body">{tag.trim()}</span>)}</div>
                       )}
-                      <span className="inline-flex items-center gap-1 text-[#00D1FF] text-sm font-medium mt-4 group-hover:gap-2 transition-all font-body">{t("articles.readMore")} <ArrowRight className="w-4 h-4" /></span>
+                      <span className="inline-flex items-center gap-1 text-synapse-spark text-sm font-medium mt-4 group-hover:gap-2 transition-all font-body">{t("articles.readMore")} <ArrowRight className="w-4 h-4" /></span>
                     </div>
                   </Link>
                 </motion.div>

@@ -51,27 +51,27 @@ export default function PhotoGallery() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="flex items-center gap-2 mb-2"><Images className="w-5 h-5 text-[#00D1FF]" /><span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("galleryCmp.eyebrow")}</span></div>
+            <div className="flex items-center gap-2 mb-2"><Images className="w-5 h-5 text-synapse-spark" /><span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("galleryCmp.eyebrow")}</span></div>
             <h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep">{t("galleryCmp.title")}</h2>
             <p className="text-synapse-slate font-body mt-2 max-w-xl">{t("galleryCmp.desc")}</p>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
             {FILTER_KEYS.map((cat) => (
-              <button key={cat} onClick={() => { setActiveCategory(cat); setLightboxIndex(null); }} className={`px-4 py-2 rounded-full text-sm font-medium font-body transition-all ${activeCategory === cat ? "bg-synapse-deep text-white shadow-sm" : "bg-synapse-linen text-synapse-slate hover:bg-synapse-deep/10"}`}>{catLabels[cat]}</button>
+              <button key={cat} onClick={() => { setActiveCategory(cat); setLightboxIndex(null); }} className={`px-4 py-2 rounded-full text-sm font-medium font-body transition-all ${activeCategory === cat ? "bg-synapse-deep text-white shadow-xs" : "bg-synapse-linen text-synapse-slate hover:bg-synapse-deep/10"}`}>{catLabels[cat]}</button>
             ))}
           </div>
         </div>
 
-        <div key={activeCategory} className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 [column-fill:_balance]">
+        <div key={activeCategory} className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 [column-fill:balance]">
           {filtered.map((photo, i) => (
             <motion.div key={photo.src} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.05 }} className="mb-4 break-inside-avoid relative overflow-hidden rounded-2xl group cursor-pointer" onClick={() => setLightboxIndex(i)}>
               <img src={photo.src} alt={photo.label} className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-              <div className="absolute inset-0 bg-gradient-to-t from-synapse-deep/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-linear-to-t from-synapse-deep/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
                 <p className="text-white text-sm font-semibold font-body leading-snug">{photo.label}</p>
-                <span className="text-[#00D1FF] text-xs font-body">{catLabels[photo.category]}</span>
+                <span className="text-synapse-spark text-xs font-body">{catLabels[photo.category]}</span>
               </div>
-              <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"><ZoomIn className="w-4 h-4 text-white" /></div>
+              <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"><ZoomIn className="w-4 h-4 text-white" /></div>
             </motion.div>
           ))}
         </div>
@@ -84,7 +84,7 @@ export default function PhotoGallery() {
             <button onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors z-10"><ChevronLeft className="w-6 h-6 text-white" /></button>
             <motion.div key={lightboxIndex} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.2 }} className="max-w-4xl w-full mx-12 flex flex-col items-center gap-4" onClick={(e) => e.stopPropagation()}>
               <img src={filtered[lightboxIndex].src} alt={filtered[lightboxIndex].label} className="w-full max-h-[75vh] object-contain rounded-xl shadow-2xl" />
-              <div className="text-center"><p className="text-white font-semibold font-body">{filtered[lightboxIndex].label}</p><p className="text-[#00D1FF] text-sm font-body">{catLabels[filtered[lightboxIndex].category]}</p></div>
+              <div className="text-center"><p className="text-white font-semibold font-body">{filtered[lightboxIndex].label}</p><p className="text-synapse-spark text-sm font-body">{catLabels[filtered[lightboxIndex].category]}</p></div>
               <p className="text-white/40 text-xs font-body">{lightboxIndex + 1} / {filtered.length}</p>
             </motion.div>
             <button onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors z-10"><ChevronRight className="w-6 h-6 text-white" /></button>
