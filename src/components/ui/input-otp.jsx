@@ -4,7 +4,7 @@ import { Minus } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
-const InputOTP = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ className, containerClassName, ...props }, ref) => (
+const InputOTP = React.forwardRef(/** @type {React.ForwardRefRenderFunction<HTMLInputElement, Omit<React.ComponentPropsWithoutRef<typeof OTPInput>, 'render' | 'children'> & { children: React.ReactNode }>} */ (({ className, containerClassName, ...props }, ref) => (
   <OTPInput
     ref={ref}
     containerClassName={cn("flex items-center gap-2 has-disabled:opacity-50", containerClassName)}
@@ -13,12 +13,12 @@ const InputOTP = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any,
 )))
 InputOTP.displayName = "InputOTP"
 
-const InputOTPGroup = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ className, ...props }, ref) => (
+const InputOTPGroup = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<'div'>} */ (({ className, ...props }, ref) => (
   <div ref={ref} className={cn("flex items-center", className)} {...props} />
 )))
 InputOTPGroup.displayName = "InputOTPGroup"
 
-const InputOTPSlot = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ index, className, ...props }, ref) => {
+const InputOTPSlot = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<'div', { index: number }>} */ (({ index, className, ...props }, ref) => {
   const inputOTPContext = React.useContext(OTPInputContext)
   const { char, hasFakeCaret, isActive } = inputOTPContext.slots[index]
 
@@ -43,7 +43,7 @@ const InputOTPSlot = React.forwardRef(/** @type {React.ForwardRefRenderFunction<
 }))
 InputOTPSlot.displayName = "InputOTPSlot"
 
-const InputOTPSeparator = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ ...props }, ref) => (
+const InputOTPSeparator = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<'div'>} */ (({ ...props }, ref) => (
   <div ref={ref} role="separator" {...props}>
     <Minus />
   </div>

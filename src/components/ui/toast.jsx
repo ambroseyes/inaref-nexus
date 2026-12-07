@@ -3,7 +3,7 @@ import { cva } from "class-variance-authority";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const ToastProvider = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ ...props }, ref) => (
+const ToastProvider = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<'div'>} */ (({ ...props }, ref) => (
   <div
     ref={ref}
     className="fixed top-0 z-100 flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]"
@@ -12,7 +12,7 @@ const ToastProvider = React.forwardRef(/** @type {React.ForwardRefRenderFunction
 )));
 ToastProvider.displayName = "ToastProvider";
 
-const ToastViewport = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ ...props }, ref) => (
+const ToastViewport = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<'div'>} */ (({ ...props }, ref) => (
   <div
     ref={ref}
     className="fixed top-0 z-100 flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]"
@@ -37,7 +37,7 @@ const toastVariants = cva(
   }
 );
 
-const Toast = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ className, variant, ...props }, ref) => {
+const Toast = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<'div', import('class-variance-authority').VariantProps<typeof toastVariants>>} */ (({ className, variant, ...props }, ref) => {
   return (
     <div
       ref={ref}
@@ -48,7 +48,7 @@ const Toast = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, an
 }));
 Toast.displayName = "Toast";
 
-const ToastAction = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ className, ...props }, ref) => (
+const ToastAction = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<'div'>} */ (({ className, ...props }, ref) => (
   <div
     ref={ref}
     className={cn(
@@ -60,7 +60,7 @@ const ToastAction = React.forwardRef(/** @type {React.ForwardRefRenderFunction<a
 )));
 ToastAction.displayName = "ToastAction";
 
-const ToastClose = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ className, ...props }, ref) => (
+const ToastClose = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<'button'>} */ (({ className, ...props }, ref) => (
   <button
     ref={ref}
     className={cn(
@@ -75,7 +75,7 @@ const ToastClose = React.forwardRef(/** @type {React.ForwardRefRenderFunction<an
 )));
 ToastClose.displayName = "ToastClose";
 
-const ToastTitle = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ className, ...props }, ref) => (
+const ToastTitle = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<'div'>} */ (({ className, ...props }, ref) => (
   <div
     ref={ref}
     className={cn("text-sm font-semibold", className)}
@@ -84,7 +84,7 @@ const ToastTitle = React.forwardRef(/** @type {React.ForwardRefRenderFunction<an
 )));
 ToastTitle.displayName = "ToastTitle";
 
-const ToastDescription = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ className, ...props }, ref) => (
+const ToastDescription = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<'div'>} */ (({ className, ...props }, ref) => (
   <div
     ref={ref}
     className={cn("text-sm opacity-90", className)}

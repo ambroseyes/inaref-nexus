@@ -6,12 +6,12 @@ import { cn } from "@/lib/utils"
 
 const Accordion = AccordionPrimitive.Root
 
-const AccordionItem = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ className, ...props }, ref) => (
+const AccordionItem = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<typeof AccordionPrimitive.Item>} */ (({ className, ...props }, ref) => (
   <AccordionPrimitive.Item ref={ref} className={cn("border-b", className)} {...props} />
 )))
 AccordionItem.displayName = "AccordionItem"
 
-const AccordionTrigger = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ className, children, ...props }, ref) => (
+const AccordionTrigger = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<typeof AccordionPrimitive.Trigger>} */ (({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Header className="flex">
     <AccordionPrimitive.Trigger
       ref={ref}
@@ -28,7 +28,7 @@ const AccordionTrigger = React.forwardRef(/** @type {React.ForwardRefRenderFunct
 )))
 AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName
 
-const AccordionContent = React.forwardRef(/** @type {React.ForwardRefRenderFunction<any, any>} */ (({ className, children, ...props }, ref) => (
+const AccordionContent = React.forwardRef(/** @type {import('@/types/ui').PrimitiveRender<typeof AccordionPrimitive.Content>} */ (({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
     className="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
