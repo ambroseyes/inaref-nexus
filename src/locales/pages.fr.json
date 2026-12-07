@@ -1,0 +1,125 @@
+{
+  "testimonials": {
+    "seo": {
+      "title": "Témoignages patients — INAREF",
+      "description": "Découvrez les témoignages de patients accompagnés à l'INAREF en neurologie et rééducation fonctionnelle à Yaoundé."
+    },
+    "breadcrumb": "Témoignages",
+    "eyebrow": "Preuve sociale",
+    "title": "Témoignages patients",
+    "desc": "Les expériences de nos patients renforcent notre engagement pour des soins humains et d'excellence.",
+    "ratingLabel": "Note moyenne",
+    "reviewsCount": "{n} avis approuvés",
+    "empty": "Aucun témoignage publié pour le moment.",
+    "emptyDesc": "Les avis sont publiés après vérification par notre équipe.",
+    "trustTitle": "La confiance de nos patients",
+    "trustDesc": "Chaque témoignage est vérifié avant publication afin de garantir son authenticité.",
+    "leaveBtn": "Nous contacter",
+    "ctaTitle": "Vous avez été accompagné à l'INAREF ?",
+    "ctaDesc": "Votre témoignage peut aider d'autres patients dans leur parcours de soins."
+  },
+  "legal": {
+    "seo": {
+      "title": "Mentions légales & confidentialité — INAREF",
+      "description": "Mentions légales, politique de confidentialité et conditions d'utilisation du site INAREF."
+    },
+    "breadcrumb": "Mentions légales",
+    "eyebrow": "Informations légales",
+    "title": "Mentions légales",
+    "desc": "Mentions légales, politique de confidentialité et conditions d'utilisation du site INAREF.",
+    "updated": "Dernière mise à jour : décembre 2026",
+    "note": "Certaines informations d'enregistrement officielles (numéro d'immatriculation, hébergeur) seront complétées par l'administration de l'INAREF.",
+    "sections": [
+      { "title": "Éditeur du site", "body": "Le présent site est édité par l'INAREF — Institut de Neurosciences Appliquées et de Rééducation Fonctionnelle, situé à Odza, Yaoundé, Cameroun. Contact : admissions@inaref.com — (+237) 657 751 413." },
+      { "title": "Objet du site", "body": "Ce site a pour objet de présenter les activités médicales, paramédicales et institutionnelles de l'INAREF, ainsi que de faciliter la prise de contact et la demande de rendez-vous." },
+      { "title": "Propriété intellectuelle", "body": "L'ensemble des contenus (textes, images, logos, éléments graphiques) est protégé par le droit de la propriété intellectuelle. Toute reproduction ou diffusion sans autorisation écrite est interdite." },
+      { "title": "Politique de confidentialité", "body": "Les données personnelles transmises via les formulaires (contact, rendez-vous, newsletter) sont utilisées uniquement pour traiter votre demande et ne sont jamais revendues. Elles sont conservées pendant la durée nécessaire à la finalité du traitement." },
+      { "title": "Données de santé", "body": "Les informations de santé échangées dans le cadre d'une prise en charge sont traitées de manière confidentielle, dans le respect du secret médical et de la réglementation applicable." },
+      { "title": "Cookies", "body": "Le site peut utiliser des cookies techniques nécessaires à son fonctionnement et à la mémorisation de vos préférences (langue). Vous pouvez configurer votre navigateur pour les refuser." },
+      { "title": "Conditions d'utilisation", "body": "L'utilisation du site implique l'acceptation des présentes conditions. Les informations médicales publiées sont fournies à titre indicatif et ne remplacent en aucun cas une consultation avec un professionnel de santé." },
+      { "title": "Responsabilité", "body": "L'INAREF s'efforce d'assurer l'exactitude des informations diffusées mais ne saurait être tenu responsable d'une utilisation inappropriée des contenus ou d'une indisponibilité temporaire du site." },
+      { "title": "Droit applicable", "body": "Le présent site est soumis au droit camerounais. Tout litige relatif à son utilisation relève des juridictions compétentes." }
+    ],
+    "contactTitle": "Une question sur vos données ?",
+    "contactDesc": "Pour exercer vos droits ou pour toute question relative à vos données personnelles, contactez-nous.",
+    "contactBtn": "Contacter l'INAREF"
+  },
+  "lifeAtCenter": {
+    "seo": {
+      "title": "Vie au centre — Accueil & bien-être | INAREF",
+      "description": "Découvrez la vie au sein de l'INAREF : accueil des patients, installations, confort et bien-être à Yaoundé."
+    },
+    "breadcrumb": "Vie au centre",
+    "eyebrow": "Bien-être & accueil",
+    "title": "La vie au centre",
+    "desc": "Un environnement pensé pour l'accueil, le confort et le bien-être des patients et de leurs proches.",
+    "intro": "À l'INAREF, la qualité des soins s'accompagne d'une attention constante au cadre de vie. Nos espaces sont conçus pour favoriser la sérénité, l'autonomie et le bien-être tout au long du parcours de soins.",
+    "sections": [
+      { "title": "Accueil des patients", "desc": "Une équipe d'accueil disponible pour vous orienter, vous informer et faciliter vos démarches dès votre arrivée." },
+      { "title": "Installations", "desc": "Des espaces adaptés à chaque discipline : salles de rééducation, cabinets de consultation et plateau technique." },
+      { "title": "Bien-être", "desc": "Un cadre calme et lumineux, pensé pour le confort et la récupération des patients." },
+      { "title": "Accompagnement des familles", "desc": "Les proches sont associés au parcours de soins et bénéficient d'espaces d'attente confortables." },
+      { "title": "Confort et accessibilité", "desc": "Des installations accessibles et des équipements adaptés pour faciliter la mobilité de tous." },
+      { "title": "Vie quotidienne", "desc": "Des horaires adaptés et une organisation fluide pour concilier soins, repos et vie personnelle." }
+    ],
+    "galleryTitle": "Découvrir nos espaces",
+    "galleryDesc": "Quelques vues de nos installations et de notre cadre de soins.",
+    "galleryBtn": "Voir la galerie",
+    "ctaTitle": "Planifier votre visite",
+    "ctaDesc": "Prenez rendez-vous ou consultez le plan d'accès pour préparer votre venue.",
+    "bookBtn": "Prendre rendez-vous",
+    "accessBtn": "Plan d'accès"
+  },
+  "partners": {
+    "seo": {
+      "title": "Nos partenaires — INAREF",
+      "description": "Institutions partenaires, cliniques affiliées et réseaux de santé avec lesquels l'INAREF collabore pour l'excellence médicale."
+    },
+    "breadcrumb": "Partenaires",
+    "eyebrow": "Réseau & collaborations",
+    "title": "Nos partenaires",
+    "desc": "Institutions, cliniques affiliées et réseaux de santé avec lesquels nous collaborons pour l'excellence médicale.",
+    "intro": "L'INAREF s'appuie sur un réseau de collaborations pour enrichir la prise en charge, la formation et la recherche en neurosciences et rééducation fonctionnelle.",
+    "categories": [
+      { "title": "Institutions partenaires", "desc": "Universités, hôpitaux et organismes de santé avec lesquels nous développons des programmes communs." },
+      { "title": "Cliniques affiliées", "desc": "Structures de soins partenaires pour l'orientation et le suivi coordonné des patients." },
+      { "title": "Réseaux de santé", "desc": "Réseaux professionnels et associatifs contribuant à la diffusion des bonnes pratiques." }
+    ],
+    "listTitle": "Ils nous font confiance",
+    "listPlaceholder": "La liste officielle de nos partenaires sera publiée ici. Pour toute demande de partenariat, contactez-nous.",
+    "becomeTitle": "Devenir partenaire",
+    "becomeDesc": "Vous souhaitez collaborer avec l'INAREF ? Écrivez-nous pour explorer les opportunités de partenariat.",
+    "becomeBtn": "Nous contacter"
+  },
+  "patientRights": {
+    "seo": {
+      "title": "Droits et responsabilités des patients — INAREF",
+      "description": "Les droits et responsabilités des patients à l'INAREF pour des soins transparents, éthiques et respectueux."
+    },
+    "breadcrumb": "Droits des patients",
+    "eyebrow": "Transparence & éthique",
+    "title": "Droits et responsabilités des patients",
+    "desc": "Nos engagements pour des soins transparents, éthiques et respectueux de vos droits.",
+    "rightsTitle": "Vos droits",
+    "rights": [
+      { "title": "Accès aux soins", "desc": "Bénéficier d'une prise en charge adaptée à votre état de santé, sans discrimination." },
+      { "title": "Information claire", "desc": "Recevoir des informations compréhensibles sur votre diagnostic, vos soins et leur déroulement." },
+      { "title": "Consentement", "desc": "Être informé et donner votre accord avant tout acte médical ou paramédical." },
+      { "title": "Confidentialité", "desc": "Voir votre vie privée et vos données de santé protégées et respectées." },
+      { "title": "Respect et dignité", "desc": "Être accueilli avec respect, écoute et bienveillance à chaque étape de votre parcours." },
+      { "title": "Qualité et sécurité", "desc": "Recevoir des soins conformes aux bonnes pratiques et à des standards de sécurité élevés." },
+      { "title": "Accompagnement", "desc": "Être accompagné par un proche et soutenu dans vos démarches." },
+      { "title": "Réclamation", "desc": "Exprimer vos remarques et être informé des suites données à votre réclamation." }
+    ],
+    "dutiesTitle": "Vos responsabilités",
+    "duties": [
+      { "title": "Fournir des informations exactes", "desc": "Communiquer des informations fiables sur votre santé et votre traitement." },
+      { "title": "Respecter le personnel et les autres patients", "desc": "Adopter un comportement respectueux envers les équipes et les autres usagers." },
+      { "title": "Suivre les recommandations", "desc": "Respecter les prescriptions et consignes de soins transmises par les professionnels." },
+      { "title": "Respecter les lieux et les horaires", "desc": "Contribuer au bon fonctionnement du centre et au respect des rendez-vous." }
+    ],
+    "contactTitle": "Une question sur vos droits ?",
+    "contactDesc": "Notre équipe est à votre écoute pour toute question relative à vos droits et à votre prise en charge.",
+    "contactBtn": "Contacter l'INAREF"
+  }
+}

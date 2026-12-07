@@ -42,12 +42,16 @@ export default function Footer() {
     { label: t("footer.links.team"), path: "/medecins" },
     { label: t("footer.links.gallery"), path: "/gallery" },
     { label: t("footer.links.careers"), path: "/careers" },
+    { label: t("footer.links.testimonials"), path: "/temoignages" },
+    { label: t("footer.links.lifeAtCenter"), path: "/vie-au-centre" },
+    { label: t("footer.links.partners"), path: "/partenaires" },
   ];
   const linksColB = [
     { label: t("footer.links.appointment"), path: "/rendez-vous" },
     { label: t("footer.links.patientResources"), path: "/patient-resources" },
     { label: t("footer.links.research"), path: "/research" },
     { label: t("footer.links.news"), path: "/actualites" },
+    { label: t("footer.links.patientRights"), path: "/patient-rights" },
     { label: t("footer.links.sitemap"), path: "/sitemap" },
     { label: t("footer.links.contact"), path: "/contact" },
   ];
@@ -173,6 +177,10 @@ export default function Footer() {
             <Link to="/acces" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.access")}</Link>
             <span className="text-white/20">·</span>
             <Link to="/publications" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.publications")}</Link>
+            <span className="text-white/20">·</span>
+            <Link to="/mentions-legales" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.legal")}</Link>
+            <span className="text-white/20">·</span>
+            <Link to="/patient-rights" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.patientRights")}</Link>
             <span className="text-white/20">·</span>
             <Link to="/sitemap" className="text-white/40 text-xs hover:text-white/70 transition-colors font-body">{t("footer.bottom.sitemap")}</Link>
             <span className="text-white/20">·</span>

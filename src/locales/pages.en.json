@@ -1,0 +1,125 @@
+{
+  "testimonials": {
+    "seo": {
+      "title": "Patient testimonials — INAREF",
+      "description": "Read testimonials from patients cared for at INAREF in neurology and functional rehabilitation in Yaoundé."
+    },
+    "breadcrumb": "Testimonials",
+    "eyebrow": "Social proof",
+    "title": "Patient testimonials",
+    "desc": "Our patients' experiences reinforce our commitment to human, excellent care.",
+    "ratingLabel": "Average rating",
+    "reviewsCount": "{n} approved reviews",
+    "empty": "No testimonial published yet.",
+    "emptyDesc": "Reviews are published after verification by our team.",
+    "trustTitle": "Our patients' trust",
+    "trustDesc": "Every testimonial is verified before publication to guarantee authenticity.",
+    "leaveBtn": "Contact us",
+    "ctaTitle": "Have you been cared for at INAREF?",
+    "ctaDesc": "Your testimonial can help other patients along their care journey."
+  },
+  "legal": {
+    "seo": {
+      "title": "Legal notice & privacy — INAREF",
+      "description": "Legal notice, privacy policy and terms of use of the INAREF website."
+    },
+    "breadcrumb": "Legal notice",
+    "eyebrow": "Legal information",
+    "title": "Legal notice",
+    "desc": "Legal notice, privacy policy and terms of use of the INAREF website.",
+    "updated": "Last updated: December 2026",
+    "note": "Some official registration information (registration number, host) will be completed by INAREF administration.",
+    "sections": [
+      { "title": "Website publisher", "body": "This website is published by INAREF — Institute of Applied Neurosciences and Functional Rehabilitation, located in Odza, Yaoundé, Cameroon. Contact: admissions@inaref.com — (+237) 657 751 413." },
+      { "title": "Purpose of the site", "body": "This site presents INAREF's medical, paramedical and institutional activities and facilitates contact and appointment requests." },
+      { "title": "Intellectual property", "body": "All content (texts, images, logos, graphics) is protected by intellectual property law. Any reproduction or distribution without written authorization is prohibited." },
+      { "title": "Privacy policy", "body": "Personal data submitted through the forms (contact, appointment, newsletter) is used only to process your request and is never sold. It is kept for the time necessary for the purpose of the processing." },
+      { "title": "Health data", "body": "Health information exchanged during care is processed confidentially, in compliance with medical secrecy and applicable regulations." },
+      { "title": "Cookies", "body": "The site may use technical cookies necessary for its operation and to remember your preferences (language). You can configure your browser to refuse them." },
+      { "title": "Terms of use", "body": "Using the site implies acceptance of these terms. Medical information published is indicative and does not replace a consultation with a healthcare professional." },
+      { "title": "Liability", "body": "INAREF strives to ensure the accuracy of the information provided but cannot be held liable for inappropriate use of the content or temporary unavailability of the site." },
+      { "title": "Applicable law", "body": "This site is governed by Cameroonian law. Any dispute relating to its use falls under the competent courts." }
+    ],
+    "contactTitle": "A question about your data?",
+    "contactDesc": "To exercise your rights or for any question about your personal data, contact us.",
+    "contactBtn": "Contact INAREF"
+  },
+  "lifeAtCenter": {
+    "seo": {
+      "title": "Life at the center — Welcome & wellbeing | INAREF",
+      "description": "Discover life at INAREF: patient welcome, facilities, comfort and wellbeing in Yaoundé."
+    },
+    "breadcrumb": "Life at the center",
+    "eyebrow": "Wellbeing & welcome",
+    "title": "Life at the center",
+    "desc": "An environment designed for the welcome, comfort and wellbeing of patients and their families.",
+    "intro": "At INAREF, quality of care goes hand in hand with constant attention to the living environment. Our spaces are designed to promote serenity, autonomy and wellbeing throughout the care journey.",
+    "sections": [
+      { "title": "Patient welcome", "desc": "A reception team available to guide you, inform you and facilitate your steps from arrival." },
+      { "title": "Facilities", "desc": "Spaces adapted to each discipline: rehabilitation rooms, consultation offices and technical platform." },
+      { "title": "Wellbeing", "desc": "A calm, bright setting designed for patient comfort and recovery." },
+      { "title": "Family support", "desc": "Relatives are involved in the care journey and benefit from comfortable waiting areas." },
+      { "title": "Comfort and accessibility", "desc": "Accessible facilities and adapted equipment to facilitate mobility for everyone." },
+      { "title": "Daily life", "desc": "Adapted hours and a smooth organization to reconcile care, rest and personal life." }
+    ],
+    "galleryTitle": "Discover our spaces",
+    "galleryDesc": "A few views of our facilities and care environment.",
+    "galleryBtn": "View the gallery",
+    "ctaTitle": "Plan your visit",
+    "ctaDesc": "Book an appointment or check the access plan to prepare your visit.",
+    "bookBtn": "Book appointment",
+    "accessBtn": "Access plan"
+  },
+  "partners": {
+    "seo": {
+      "title": "Our partners — INAREF",
+      "description": "Partner institutions, affiliated clinics and health networks with which INAREF collaborates for medical excellence."
+    },
+    "breadcrumb": "Partners",
+    "eyebrow": "Network & collaborations",
+    "title": "Our partners",
+    "desc": "Institutions, affiliated clinics and health networks with which we collaborate for medical excellence.",
+    "intro": "INAREF relies on a network of collaborations to enrich care, training and research in neurosciences and functional rehabilitation.",
+    "categories": [
+      { "title": "Partner institutions", "desc": "Universities, hospitals and health organizations with which we develop joint programs." },
+      { "title": "Affiliated clinics", "desc": "Partner care structures for referral and coordinated patient follow-up." },
+      { "title": "Health networks", "desc": "Professional and associative networks contributing to the dissemination of best practices." }
+    ],
+    "listTitle": "They trust us",
+    "listPlaceholder": "The official list of our partners will be published here. For any partnership request, contact us.",
+    "becomeTitle": "Become a partner",
+    "becomeDesc": "Would you like to collaborate with INAREF? Write to us to explore partnership opportunities.",
+    "becomeBtn": "Contact us"
+  },
+  "patientRights": {
+    "seo": {
+      "title": "Patient rights and responsibilities — INAREF",
+      "description": "Patient rights and responsibilities at INAREF for transparent, ethical and respectful care."
+    },
+    "breadcrumb": "Patient rights",
+    "eyebrow": "Transparency & ethics",
+    "title": "Patient rights and responsibilities",
+    "desc": "Our commitments for transparent, ethical care that respects your rights.",
+    "rightsTitle": "Your rights",
+    "rights": [
+      { "title": "Access to care", "desc": "Receive care adapted to your health condition, without discrimination." },
+      { "title": "Clear information", "desc": "Receive understandable information about your diagnosis, care and how it is delivered." },
+      { "title": "Consent", "desc": "Be informed and give your consent before any medical or paramedical procedure." },
+      { "title": "Confidentiality", "desc": "Have your privacy and health data protected and respected." },
+      { "title": "Respect and dignity", "desc": "Be welcomed with respect, listening and kindness at every stage of your journey." },
+      { "title": "Quality and safety", "desc": "Receive care compliant with best practices and high safety standards." },
+      { "title": "Support", "desc": "Be accompanied by a relative and supported in your steps." },
+      { "title": "Complaint", "desc": "Express your remarks and be informed of the follow-up given to your complaint." }
+    ],
+    "dutiesTitle": "Your responsibilities",
+    "duties": [
+      { "title": "Provide accurate information", "desc": "Share reliable information about your health and treatment." },
+      { "title": "Respect staff and other patients", "desc": "Behave respectfully towards teams and other users." },
+      { "title": "Follow recommendations", "desc": "Follow prescriptions and care instructions given by professionals." },
+      { "title": "Respect premises and hours", "desc": "Contribute to the smooth running of the center and respect appointments." }
+    ],
+    "contactTitle": "A question about your rights?",
+    "contactDesc": "Our team is available for any question about your rights and your care.",
+    "contactBtn": "Contact INAREF"
+  }
+}

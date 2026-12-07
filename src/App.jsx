@@ -35,6 +35,11 @@ import Accessibility from '@/pages/Accessibility';
 import TechnicalPlatform from '@/pages/TechnicalPlatform';
 import QualitySafety from '@/pages/QualitySafety';
 import AccessPlan from '@/pages/AccessPlan';
+import Testimonials from '@/pages/Testimonials';
+import Legal from '@/pages/Legal';
+import LifeAtCenter from '@/pages/LifeAtCenter';
+import Partners from '@/pages/Partners';
+import PatientRights from '@/pages/PatientRights';
 
 // Auth pages
 import Login from '@/pages/Login';
@@ -112,6 +117,15 @@ const AuthenticatedApp = () => {
         <Route path="/actualites-evenements" element={<Articles />} />
         <Route path="/publications" element={<Research />} />
         <Route path="/sitemap" element={<Sitemap />} />
+        <Route path="/temoignages" element={<Testimonials />} />
+        <Route path="/mentions-legales" element={<Legal />} />
+        <Route path="/equipe-medicale" element={<Doctors />} />
+        <Route path="/carriere" element={<Careers />} />
+        <Route path="/services-details" element={<Services />} />
+        <Route path="/services-details/:id" element={<ServiceDetail />} />
+        <Route path="/vie-au-centre" element={<LifeAtCenter />} />
+        <Route path="/partenaires" element={<Partners />} />
+        <Route path="/patient-rights" element={<PatientRights />} />
       </Route>
 
       {/* Admin login — public */}
