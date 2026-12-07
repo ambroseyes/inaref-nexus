@@ -14,7 +14,7 @@ export default function PatientPathway() {
     <section className="py-20 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("home.pathway.eyebrow")}</span>
+          <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("home.pathway.eyebrow")}</span>
           <h2 className="font-heading text-3xl lg:text-5xl font-bold text-synapse-deep mt-3">{t("home.pathway.title")}</h2>
           <p className="text-synapse-slate text-lg mt-4 font-body">{t("home.pathway.desc")}</p>
         </div>
@@ -24,9 +24,9 @@ export default function PatientPathway() {
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.15 }} className="relative">
               <div className="text-center">
                 <div className="w-20 h-20 rounded-3xl bg-synapse-deep mx-auto flex items-center justify-center mb-6 shadow-lg shadow-synapse-deep/20">
-                  <step.icon className="w-9 h-9 text-[#00D1FF]" />
+                  <step.icon className="w-9 h-9 text-synapse-spark" />
                 </div>
-                <span className="text-[#00D1FF] text-xs font-bold uppercase tracking-widest font-body">{t("home.pathway.stepLabel")} {step.step}</span>
+                <span className="text-synapse-spark text-xs font-bold uppercase tracking-widest font-body">{t("home.pathway.stepLabel")} {step.step}</span>
                 <h3 className="font-heading text-xl font-semibold text-synapse-deep mt-2">{step.title}</h3>
                 <p className="text-synapse-slate text-sm mt-3 leading-relaxed font-body">{step.desc}</p>
               </div>
@@ -41,7 +41,7 @@ export default function PatientPathway() {
         </div>
 
         <div className="text-center mt-12">
-          <Link to="/parcours-patient" className="inline-flex items-center gap-2 text-synapse-deep font-semibold hover:text-[#00D1FF] transition-colors font-body text-sm">
+          <Link to="/parcours-patient" className="inline-flex items-center gap-2 text-synapse-deep font-semibold hover:text-synapse-spark transition-colors font-body text-sm">
             {t("home.pathway.cta")} <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

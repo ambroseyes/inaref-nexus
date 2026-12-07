@@ -24,7 +24,7 @@ export default function KnowledgeTopics() {
   return (
     <section id="connaissances" className="py-16 lg:py-20 scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center gap-3 mb-8"><BookOpen className="w-6 h-6 text-[#00D1FF]" /><h2 className="font-heading text-2xl lg:text-3xl font-bold text-synapse-deep">{t("knowledge.title")}</h2><span className="text-synapse-slate text-sm font-body">({filtered.length})</span></div>
+        <div className="flex items-center gap-3 mb-8"><BookOpen className="w-6 h-6 text-synapse-spark" /><h2 className="font-heading text-2xl lg:text-3xl font-bold text-synapse-deep">{t("knowledge.title")}</h2><span className="text-synapse-slate text-sm font-body">({filtered.length})</span></div>
 
         <div className="flex flex-col lg:flex-row gap-3 mb-8">
           <div className="relative flex-1 max-w-md"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" /><Input placeholder={t("knowledge.searchPlaceholder")} value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9 rounded-xl" /></div>
@@ -39,9 +39,9 @@ export default function KnowledgeTopics() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filtered.map((topic, i) => (
               <motion.div key={topic.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.04 }}>
-                <div className={`bg-white rounded-2xl border border-border/50 shadow-sm hover:shadow-md transition-all h-full overflow-hidden ${expanded === topic.id ? "ring-2 ring-[#00D1FF]/30" : ""}`}>
+                <div className={`bg-white rounded-2xl border border-border/50 shadow-xs hover:shadow-md transition-all h-full overflow-hidden ${expanded === topic.id ? "ring-2 ring-[#00D1FF]/30" : ""}`}>
                   <div className="p-6">
-                    <span className="text-xs bg-[#00D1FF]/10 text-[#00D1FF] px-3 py-1 rounded-full font-body font-medium inline-block mb-3">{categoryLabels[topic.category] || topic.category}</span>
+                    <span className="text-xs bg-synapse-spark/10 text-synapse-spark px-3 py-1 rounded-full font-body font-medium inline-block mb-3">{categoryLabels[topic.category] || topic.category}</span>
                     <h3 className="font-heading text-lg font-semibold text-synapse-deep">{topic.title}</h3>
                     <p className="text-synapse-slate text-sm mt-2 leading-relaxed font-body">{topic.short}</p>
                     {expanded === topic.id && (
@@ -50,7 +50,7 @@ export default function KnowledgeTopics() {
                         <div className="flex flex-wrap gap-1.5 mt-4">{topic.tags.map((tag) => (<span key={tag} className="text-xs bg-synapse-linen text-synapse-slate px-2 py-0.5 rounded-full font-body">{tag}</span>))}</div>
                       </motion.div>
                     )}
-                    <button onClick={() => setExpanded(expanded === topic.id ? null : topic.id)} className="flex items-center gap-1 text-[#00D1FF] text-xs font-medium mt-4 hover:gap-2 transition-all font-body">
+                    <button onClick={() => setExpanded(expanded === topic.id ? null : topic.id)} className="flex items-center gap-1 text-synapse-spark text-xs font-medium mt-4 hover:gap-2 transition-all font-body">
                       {expanded === topic.id ? t("knowledge.collapse") : t("knowledge.expand")}
                       <ArrowRight className={`w-3 h-3 transition-transform ${expanded === topic.id ? "rotate-90" : ""}`} />
                     </button>

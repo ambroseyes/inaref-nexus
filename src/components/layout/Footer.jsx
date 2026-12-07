@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Facebook, Linkedin, Twitter, ArrowRight } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
+import { Facebook, Linkedin, Twitter } from "@/components/icons/SocialIcons";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { insertNewsletter } from "@/lib/api";
@@ -70,7 +71,7 @@ export default function Footer() {
               placeholder={t("footer.newsletter.placeholder")}
               className="bg-white/10 border-white/20 text-white placeholder:text-white/40 rounded-full h-11 w-full lg:w-72 font-body"
             />
-            <Button type="submit" disabled={loading} className="bg-[#00D1FF] hover:bg-[#00D1FF]/90 text-synapse-deep font-semibold rounded-full px-6 h-11 shrink-0 font-body">
+            <Button type="submit" disabled={loading} className="bg-synapse-spark hover:bg-synapse-spark/90 text-synapse-deep font-semibold rounded-full px-6 h-11 shrink-0 font-body">
               <ArrowRight className="w-4 h-4" />
             </Button>
           </form>
@@ -85,13 +86,13 @@ export default function Footer() {
             <img src={LOGO} alt="INAREF" className="h-12 w-auto object-contain brightness-200 mb-5" onError={(e) => e.target.style.display = 'none'} />
             <p className="text-white/60 text-sm leading-relaxed font-body max-w-xs">{t("footer.brand.desc")}</p>
             <div className="flex items-center gap-3 mt-6">
-              <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-[#00D1FF]/20 transition-colors">
+              <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-synapse-spark/20 transition-colors">
                 <Facebook className="w-4 h-4 text-white/70" />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-[#00D1FF]/20 transition-colors">
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-synapse-spark/20 transition-colors">
                 <Linkedin className="w-4 h-4 text-white/70" />
               </a>
-              <a href="https://twitter.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-[#00D1FF]/20 transition-colors">
+              <a href="https://twitter.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-synapse-spark/20 transition-colors">
                 <Twitter className="w-4 h-4 text-white/70" />
               </a>
             </div>
@@ -102,7 +103,7 @@ export default function Footer() {
             <h4 className="font-heading font-semibold text-white mb-5">{t("footer.servicesTitle")}</h4>
             <ul className="space-y-2.5">
               {services.map((s) => (
-                <li key={s}><Link to="/services" className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">{s}</Link></li>
+                <li key={s}><Link to="/services" className="text-white/60 text-sm hover:text-synapse-spark transition-colors font-body">{s}</Link></li>
               ))}
             </ul>
           </div>
@@ -113,12 +114,12 @@ export default function Footer() {
             <div className="grid grid-cols-2 gap-x-8 gap-y-2.5">
               <ul className="space-y-2.5">
                 {linksColA.map((item) => (
-                  <li key={item.path}><Link to={item.path} className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">{item.label}</Link></li>
+                  <li key={item.path}><Link to={item.path} className="text-white/60 text-sm hover:text-synapse-spark transition-colors font-body">{item.label}</Link></li>
                 ))}
               </ul>
               <ul className="space-y-2.5">
                 {linksColB.map((item) => (
-                  <li key={item.path}><Link to={item.path} className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">{item.label}</Link></li>
+                  <li key={item.path}><Link to={item.path} className="text-white/60 text-sm hover:text-synapse-spark transition-colors font-body">{item.label}</Link></li>
                 ))}
               </ul>
             </div>
@@ -129,19 +130,19 @@ export default function Footer() {
             <h4 className="font-heading font-semibold text-white mb-5">{t("footer.contactTitle")}</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#00D1FF] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-synapse-spark shrink-0 mt-0.5" />
                 <span className="text-white/60 text-sm font-body">{t("footer.contact.address")}<br />{t("footer.contact.country")}</span>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="w-4 h-4 text-[#00D1FF] shrink-0 mt-0.5" />
+                <Phone className="w-4 h-4 text-synapse-spark shrink-0 mt-0.5" />
                 <div>
-                  <a href="tel:+237657751413" className="block text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">(+237) 657 751 413</a>
-                  <a href="tel:+237651681474" className="block text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">(+237) 651 681 474</a>
+                  <a href="tel:+237657751413" className="block text-white/60 text-sm hover:text-synapse-spark transition-colors font-body">(+237) 657 751 413</a>
+                  <a href="tel:+237651681474" className="block text-white/60 text-sm hover:text-synapse-spark transition-colors font-body">(+237) 651 681 474</a>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Mail className="w-4 h-4 text-[#00D1FF] shrink-0 mt-0.5" />
-                <a href="mailto:admissions@inaref.com" className="text-white/60 text-sm hover:text-[#00D1FF] transition-colors font-body">admissions@inaref.com</a>
+                <Mail className="w-4 h-4 text-synapse-spark shrink-0 mt-0.5" />
+                <a href="mailto:admissions@inaref.com" className="text-white/60 text-sm hover:text-synapse-spark transition-colors font-body">admissions@inaref.com</a>
               </li>
             </ul>
             <div className="mt-6 p-4 rounded-xl bg-white/5 border border-white/10">
@@ -161,7 +162,7 @@ export default function Footer() {
             <span className="hidden sm:block text-white/20">·</span>
             <p className="text-white/30 text-xs font-body">
               {t("footer.bottom.madeBy")}{" "}
-              <a href="https://dyvixitsolutions.com" target="_blank" rel="noreferrer" className="text-[#00D1FF]/60 hover:text-[#00D1FF] transition-colors underline underline-offset-2">
+              <a href="https://dyvixitsolutions.com" target="_blank" rel="noreferrer" className="text-synapse-spark/60 hover:text-synapse-spark transition-colors underline underline-offset-2">
                 D'Yvix IT Solutions
               </a>
             </p>

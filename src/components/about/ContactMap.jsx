@@ -16,15 +16,15 @@ export default function ContactMap() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-12">
           <div>
-            <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("contactMap.eyebrow")}</span>
+            <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("contactMap.eyebrow")}</span>
             <h2 className="font-heading text-3xl font-bold text-synapse-deep mt-3">{t("contactMap.title")}</h2>
             <div className="mt-8 space-y-6">
               {items.map((item, i) => (
                 <div key={i} className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-synapse-deep flex items-center justify-center shrink-0"><item.icon className="w-5 h-5 text-[#00D1FF]" /></div>
+                  <div className="w-11 h-11 rounded-xl bg-synapse-deep flex items-center justify-center shrink-0"><item.icon className="w-5 h-5 text-synapse-spark" /></div>
                   <div>
                     <p className="font-heading font-semibold text-synapse-deep">{item.title}</p>
-                    {item.lines.map((line, j) => item.links ? <a key={j} href={item.links[j]} className="block text-synapse-slate hover:text-[#00D1FF] transition-colors font-body text-sm mt-0.5">{line}</a> : <p key={j} className="text-synapse-slate font-body text-sm mt-0.5">{line}</p>)}
+                    {item.lines.map((line, j) => item.links ? <a key={j} href={item.links[j]} className="block text-synapse-slate hover:text-synapse-spark transition-colors font-body text-sm mt-0.5">{line}</a> : <p key={j} className="text-synapse-slate font-body text-sm mt-0.5">{line}</p>)}
                   </div>
                 </div>
               ))}

@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import { hashPassword, verifyPassword } from '@/lib/password';
+import { hashPassword, verifyAgainstDummy, verifyPassword } from '@/lib/password';
 import { signToken } from '@/lib/jwt';
 import { generatePasswordResetToken, hashResetToken } from '@/lib/resetToken';
 import { AppError } from '@/lib/AppError';
@@ -14,7 +14,11 @@ export async function login({ email, password }: LoginInput): Promise<{ user: Us
 
   // Seul un compte admin peut se connecter (back-office uniquement). Message générique
   // dans tous les cas d'échec pour ne pas révéler si l'email existe ou n'est pas admin.
-  if (!user || !(await verifyPassword(password, user.password)) || user.role !== 'admin') {
+  // Un seul bcrypt dans tous les cas (vrai hash, ou faux hash si le compte n'existe pas) : le temps de
+  // réponse ne distingue pas un email inconnu d'un mauvais mot de passe.
+  const passwordOk = user ? await verifyPassword(password, user.password) : await verifyAgainstDummy(password);
+
+  if (!user || !passwordOk || user.role !== 'admin') {
     throw AppError.validation(GENERIC_LOGIN_ERROR);
   }
 
@@ -39,22 +43,25 @@ export async function logout(user: User): Promise<void> {
 export async function forgotPassword({ email }: ForgotPasswordInput): Promise<void> {
   const user = await prisma.user.findUnique({ where: { email } });
 
-  if (!user) {
-    // Ne pas révéler si le compte existe : pas d'erreur, pas d'email, réponse générique côté controller.
-    return;
-  }
-
   const { token, tokenHash, expiresAt } = generatePasswordResetToken();
 
-  await prisma.user.update({
-    where: { id: user.id },
+  // Même travail en base que le compte existe ou non (sinon l'écriture en plus trahit l'existence du compte) ;
+  // l'envoi de l'email, lent et variable, n'est pas attendu. Réponse générique côté controller.
+  await prisma.user.updateMany({
+    where: { id: user?.id ?? '' },
     data: {
       passwordResetTokenHash: tokenHash,
       passwordResetExpiresAt: expiresAt,
     },
   });
 
-  await sendResetPasswordEmail(user.email, token);
+  if (user) {
+    Promise.resolve()
+      .then(() => sendResetPasswordEmail(user.email, token))
+      .catch((error) => {
+        console.error("Échec de l'envoi de l'email de réinitialisation", error);
+      });
+  }
 }
 
 export async function resetPassword({ token, password }: ResetPasswordInput): Promise<void> {

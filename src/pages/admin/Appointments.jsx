@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { adminGetAppointments, adminUpdateAppointment } from "@/lib/api";
-import { Calendar, Phone, Search } from "lucide-react";
+import { Phone, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
@@ -61,13 +61,13 @@ export default function AdminAppointments() {
           {filtered.length === 0 ? (
             <div className="text-center py-12 text-gray-400 font-body">{t("admin.appointments.empty")}</div>
           ) : filtered.map((apt) => (
-            <div key={apt.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+            <div key={apt.id} className="bg-white rounded-2xl border border-gray-100 shadow-xs p-5">
               <div className="flex flex-col lg:flex-row lg:items-start gap-4">
                 <div className="flex-1 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <div>
                     <p className="text-xs text-gray-400 font-body">{t("admin.appointments.patient")}</p>
                     <p className="font-medium text-synapse-deep font-body">{apt.civility ? `${apt.civility} ` : ""}{apt.patient_name}</p>
-                    <a href={`tel:${apt.patient_phone}`} className="flex items-center gap-1 text-xs text-[#00D1FF] font-body mt-0.5"><Phone className="w-3 h-3" /> {apt.patient_phone}</a>
+                    <a href={`tel:${apt.patient_phone}`} className="flex items-center gap-1 text-xs text-synapse-spark font-body mt-0.5"><Phone className="w-3 h-3" /> {apt.patient_phone}</a>
                   </div>
                   <div>
                     <p className="text-xs text-gray-400 font-body">{t("admin.appointments.service")}</p>

@@ -84,7 +84,7 @@ export default function AdminDashboard() {
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {cards.map((card, i) => (
-          <Link key={i} to={card.path} className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all">
+          <Link key={i} to={card.path} className="bg-white rounded-2xl p-5 border border-gray-100 shadow-xs hover:shadow-md transition-all">
             <div className="flex items-center justify-between mb-3">
               <div className={`w-10 h-10 rounded-xl ${card.color} flex items-center justify-center`} aria-hidden="true"><card.icon className="w-5 h-5" /></div>
               <ArrowRight className="w-4 h-4 text-gray-300" aria-hidden="true" />
@@ -97,7 +97,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xs p-5">
           <h2 className="font-heading font-semibold text-synapse-deep mb-4">{t("admin.dashboard.chartApptStatus")}</h2>
           {apptStatusData.length === 0 ? <p className="text-gray-400 text-sm text-center py-10 font-body">{t("admin.dashboard.noData")}</p> : (
             <ResponsiveContainer width="100%" height={220}>
@@ -105,7 +105,7 @@ export default function AdminDashboard() {
             </ResponsiveContainer>
           )}
         </div>
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xs p-5">
           <h2 className="font-heading font-semibold text-synapse-deep mb-4">{t("admin.dashboard.chartApptTrend")}</h2>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={apptTrend} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
@@ -116,7 +116,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xs p-5">
           <h2 className="font-heading font-semibold text-synapse-deep mb-4">{t("admin.dashboard.chartContactStatus")}</h2>
           {contactStatusData.length === 0 ? <p className="text-gray-400 text-sm text-center py-10 font-body">{t("admin.dashboard.noData")}</p> : (
             <ResponsiveContainer width="100%" height={220}>
@@ -124,7 +124,7 @@ export default function AdminDashboard() {
             </ResponsiveContainer>
           )}
         </div>
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xs p-5">
           <h2 className="font-heading font-semibold text-synapse-deep mb-4">{t("admin.dashboard.chartNewsletterTrend")}</h2>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={newsletterTrend} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
@@ -134,10 +134,10 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm">
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-xs">
         <div className="flex items-center justify-between p-5 border-b border-gray-50">
           <h2 className="font-heading font-semibold text-synapse-deep">{t("admin.dashboard.upcoming")}</h2>
-          <Link to="/admin/rendez-vous" className="text-xs text-[#00D1FF] font-body">{t("admin.dashboard.seeAll")}</Link>
+          <Link to="/admin/rendez-vous" className="text-xs text-synapse-spark font-body">{t("admin.dashboard.seeAll")}</Link>
         </div>
         <div className="p-4 space-y-2">
           {upcomingAppts.length === 0 ? <p className="text-gray-400 text-sm text-center py-6 font-body">{t("admin.dashboard.noUpcoming")}</p> : upcomingAppts.map((apt) => (
@@ -157,10 +157,10 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm">
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xs">
           <div className="flex items-center justify-between p-5 border-b border-gray-50">
             <h2 className="font-heading font-semibold text-synapse-deep">{t("admin.dashboard.pendingAppts")}</h2>
-            <Link to="/admin/rendez-vous" className="text-xs text-[#00D1FF] font-body">{t("admin.dashboard.seeAll")}</Link>
+            <Link to="/admin/rendez-vous" className="text-xs text-synapse-spark font-body">{t("admin.dashboard.seeAll")}</Link>
           </div>
           <div className="p-4 space-y-3">
             {pendingAppts.length === 0 ? <p className="text-gray-400 text-sm text-center py-6 font-body">{t("admin.dashboard.noPending")}</p> : pendingAppts.slice(0, 5).map((apt) => (
@@ -177,10 +177,10 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm">
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xs">
           <div className="flex items-center justify-between p-5 border-b border-gray-50">
             <h2 className="font-heading font-semibold text-synapse-deep">{t("admin.dashboard.recentContacts")}</h2>
-            <Link to="/admin/contacts" className="text-xs text-[#00D1FF] font-body">{t("admin.dashboard.seeAll")}</Link>
+            <Link to="/admin/contacts" className="text-xs text-synapse-spark font-body">{t("admin.dashboard.seeAll")}</Link>
           </div>
           <div className="p-4 space-y-3">
             {newContacts.length === 0 ? <p className="text-gray-400 text-sm text-center py-6 font-body">{t("admin.dashboard.noContacts")}</p> : newContacts.map((contact) => (
@@ -198,7 +198,7 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-xs p-5">
         <div className="flex items-center gap-2 mb-4"><ShieldCheck className="w-5 h-5 text-synapse-deep" aria-hidden="true" /><h2 className="font-heading font-semibold text-synapse-deep">{t("admin.dashboard.securityTitle")}</h2></div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {checklist.map((item, i) => (

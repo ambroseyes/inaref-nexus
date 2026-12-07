@@ -58,11 +58,11 @@ export default function ServiceDetail() {
 
       <PageBanner variant="services">
         <div className="max-w-4xl mx-auto px-6">
-          <p className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body mb-3">{deptLabels[service.department] || service.department}</p>
+          <p className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body mb-3">{deptLabels[service.department] || service.department}</p>
           <h1 className="font-heading text-3xl lg:text-5xl font-bold text-white leading-tight">{service.title}</h1>
           {service.description && <p className="text-white/70 text-xl mt-6 leading-relaxed font-body max-w-2xl">{service.description}</p>}
           <div className="flex gap-4 mt-10">
-            <Link to="/rendez-vous"><Button className="bg-[#00D1FF] hover:bg-[#00D1FF]/90 text-synapse-deep font-semibold rounded-full px-6 font-body"><Calendar className="w-4 h-4 mr-2" /> {t("serviceDetail.book")}</Button></Link>
+            <Link to="/rendez-vous"><Button className="bg-synapse-spark hover:bg-synapse-spark/90 text-synapse-deep font-semibold rounded-full px-6 font-body"><Calendar className="w-4 h-4 mr-2" /> {t("serviceDetail.book")}</Button></Link>
             <a href="tel:+237657751413"><Button variant="outline" className="border-white/25 text-white hover:bg-white/10 rounded-full px-6 font-body"><Phone className="w-4 h-4 mr-2" /> {t("serviceDetail.call")}</Button></a>
           </div>
         </div>
@@ -82,7 +82,7 @@ export default function ServiceDetail() {
                   <h2 className="font-heading text-2xl font-bold text-synapse-deep mb-5">{t("serviceDetail.conditionsTitle")}</h2>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {service.conditions_treated.split(",").map((cond, i) => (
-                      <div key={i} className="flex items-start gap-2 p-3 bg-synapse-linen rounded-xl"><CheckCircle className="w-4 h-4 text-[#00D1FF] shrink-0 mt-0.5" /><span className="text-sm text-synapse-slate font-body">{cond.trim()}</span></div>
+                      <div key={i} className="flex items-start gap-2 p-3 bg-synapse-linen rounded-xl"><CheckCircle className="w-4 h-4 text-synapse-spark shrink-0 mt-0.5" /><span className="text-sm text-synapse-slate font-body">{cond.trim()}</span></div>
                     ))}
                   </div>
                 </div>
@@ -100,8 +100,8 @@ export default function ServiceDetail() {
               <div className="bg-white border border-border/50 rounded-2xl p-6">
                 <h3 className="font-heading font-semibold text-synapse-deep mb-4">{t("serviceDetail.contactTitle")}</h3>
                 <div className="space-y-3">
-                  <a href="tel:+237657751413" className="flex items-center gap-2 text-synapse-slate hover:text-[#00D1FF] transition-colors font-body text-sm"><Phone className="w-4 h-4 text-[#00D1FF]" /> (+237) 657 751 413</a>
-                  <a href="tel:+237651681474" className="flex items-center gap-2 text-synapse-slate hover:text-[#00D1FF] transition-colors font-body text-sm"><Phone className="w-4 h-4 text-[#00D1FF]" /> (+237) 651 681 474</a>
+                  <a href="tel:+237657751413" className="flex items-center gap-2 text-synapse-slate hover:text-synapse-spark transition-colors font-body text-sm"><Phone className="w-4 h-4 text-synapse-spark" /> (+237) 657 751 413</a>
+                  <a href="tel:+237651681474" className="flex items-center gap-2 text-synapse-slate hover:text-synapse-spark transition-colors font-body text-sm"><Phone className="w-4 h-4 text-synapse-spark" /> (+237) 651 681 474</a>
                 </div>
               </div>
               {related.length > 0 && (
@@ -109,9 +109,9 @@ export default function ServiceDetail() {
                   <h3 className="font-heading font-semibold text-synapse-deep mb-4">{t("serviceDetail.relatedTitle")}</h3>
                   <div className="space-y-2">
                     {related.map((r) => (
-                      <Link key={r.id} to={`/services/${r.id}`} className="flex items-center justify-between py-2 border-b border-border/30 last:border-0 hover:text-[#00D1FF] transition-colors group">
-                        <span className="text-sm text-synapse-slate group-hover:text-[#00D1FF] font-body">{r.title}</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/40 group-hover:text-[#00D1FF]" />
+                      <Link key={r.id} to={`/services/${r.id}`} className="flex items-center justify-between py-2 border-b border-border/30 last:border-0 hover:text-synapse-spark transition-colors group">
+                        <span className="text-sm text-synapse-slate group-hover:text-synapse-spark font-body">{r.title}</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/40 group-hover:text-synapse-spark" />
                       </Link>
                     ))}
                   </div>
@@ -125,11 +125,11 @@ export default function ServiceDetail() {
 
       <section className="py-12 lg:py-16 bg-synapse-linen">
         <div className="max-w-3xl mx-auto px-6">
-          <div className="flex items-center gap-3 mb-8"><HelpCircle className="w-6 h-6 text-[#00D1FF]" /><h2 className="font-heading text-2xl font-bold text-synapse-deep">{t("serviceDetail.faqTitle")}</h2></div>
+          <div className="flex items-center gap-3 mb-8"><HelpCircle className="w-6 h-6 text-synapse-spark" /><h2 className="font-heading text-2xl font-bold text-synapse-deep">{t("serviceDetail.faqTitle")}</h2></div>
           {faqs.length > 0 ? (
             <Accordion type="single" collapsible className="space-y-3">
               {faqs.map((faq, i) => (
-                <AccordionItem key={faq.id || i} value={`faq-${i}`} className="bg-white rounded-2xl border border-border/50 shadow-sm px-6">
+                <AccordionItem key={faq.id || i} value={`faq-${i}`} className="bg-white rounded-2xl border border-border/50 shadow-xs px-6">
                   <AccordionTrigger className="text-left font-heading font-semibold text-synapse-deep hover:no-underline py-5 text-base">{faq.question}</AccordionTrigger>
                   <AccordionContent className="text-synapse-slate font-body pb-5 leading-relaxed text-sm">{faq.answer}</AccordionContent>
                 </AccordionItem>
@@ -138,7 +138,7 @@ export default function ServiceDetail() {
           ) : (
             <div className="text-center py-10 bg-white rounded-2xl border border-border/50"><HelpCircle className="w-8 h-8 text-synapse-slate/20 mx-auto mb-2" /><p className="text-synapse-slate/60 text-sm font-body">{t("serviceDetail.faqSoon")}</p></div>
           )}
-          <div className="mt-8 text-center"><Link to="/faq" className="inline-flex items-center gap-1.5 text-[#00D1FF] text-sm font-medium font-body hover:underline">{t("serviceDetail.seeAllFaq")} <ArrowRight className="w-4 h-4" /></Link></div>
+          <div className="mt-8 text-center"><Link to="/faq" className="inline-flex items-center gap-1.5 text-synapse-spark text-sm font-medium font-body hover:underline">{t("serviceDetail.seeAllFaq")} <ArrowRight className="w-4 h-4" /></Link></div>
         </div>
       </section>
     </>

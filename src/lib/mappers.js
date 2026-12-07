@@ -1,6 +1,6 @@
 /**
- * Le backend renvoie du camelCase (fullName, photoUrl...). Les pages, héritées du code
- * Base44 d'origine, attendent du snake_case (full_name, photo_url...). On convertit une seule
+ * Le backend renvoie du camelCase (fullName, photoUrl...). Les pages
+ * attendent du snake_case (full_name, photo_url...). On convertit une seule
  * fois ici plutôt que de retoucher chaque page.
  */
 
@@ -114,6 +114,7 @@ export function toAppointmentInput(a) {
     preferredDate: a.preferred_date || undefined,
     preferredTimeSlot: a.preferred_time_slot || undefined,
     notes: a.notes || undefined,
+    website: a.website || undefined,
   };
 }
 
@@ -146,8 +147,8 @@ export function mapArticle(a) {
     tags: a.tags,
     is_published: a.isPublished,
     is_featured: a.isFeatured,
-    // Même chose pour les dates : "publish_date"/"created_date" (convention Base44 d'origine)
-    // et "published_at"/"created_at" (convention plus récente) cohabitent selon les pages.
+    // Même chose pour les dates : "publish_date"/"created_date" et
+    // "published_at"/"created_at" cohabitent selon les pages.
     publish_date: a.publishDate,
     created_date: a.createdAt,
     published_at: a.publishDate,

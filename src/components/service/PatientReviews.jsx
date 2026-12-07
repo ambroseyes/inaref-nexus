@@ -7,6 +7,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
 
+/** @param {{ value: number, onChange?: (note: number) => void, readOnly?: boolean }} props */
 function StarRating({ value, onChange, readOnly = false }) {
   const [hovered, setHovered] = useState(0);
   return (
@@ -50,7 +51,7 @@ export default function PatientReviews({ serviceId }) {
     <section className="mt-12">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <MessageSquare className="w-6 h-6 text-[#00D1FF]" />
+          <MessageSquare className="w-6 h-6 text-synapse-spark" />
           <h2 className="font-heading text-2xl font-bold text-synapse-deep">{t("patientReviews.title")}</h2>
           {avgRating && (
             <div className="flex items-center gap-1.5 bg-synapse-linen rounded-full px-3 py-1">
@@ -92,7 +93,7 @@ export default function PatientReviews({ serviceId }) {
       ) : (
         <div className="grid sm:grid-cols-2 gap-4">
           {reviews.map((r, i) => (
-            <motion.div key={r.id} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }} className="bg-white border border-border/50 rounded-2xl p-5 shadow-sm">
+            <motion.div key={r.id} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }} className="bg-white border border-border/50 rounded-2xl p-5 shadow-xs">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <div className="w-9 h-9 rounded-full bg-synapse-linen flex items-center justify-center shrink-0"><User className="w-4 h-4 text-synapse-slate/50" /></div>

@@ -19,7 +19,7 @@ export default function NewsPreview() {
 
   const header = (
     <>
-      <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("home.news.eyebrow")}</span>
+      <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("home.news.eyebrow")}</span>
       <h2 className="font-heading text-3xl lg:text-5xl font-bold text-synapse-deep mt-3">{t("home.news.title")}</h2>
     </>
   );
@@ -55,7 +55,7 @@ export default function NewsPreview() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-16">
           <div>{header}</div>
-          <Link to="/actualites" className="inline-flex items-center gap-2 text-synapse-deep font-semibold hover:text-[#00D1FF] transition-colors font-body">
+          <Link to="/actualites" className="inline-flex items-center gap-2 text-synapse-deep font-semibold hover:text-synapse-spark transition-colors font-body">
             {t("home.news.seeAll")} <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
@@ -63,7 +63,7 @@ export default function NewsPreview() {
         <div className="grid md:grid-cols-3 gap-8">
           {articles.map((article, i) => (
             <motion.div key={article.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
-              <Link to={`/actualites/${article.id}`} className="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 h-full">
+              <Link to={`/actualites/${article.id}`} className="group block bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 h-full">
                 <div className="aspect-video overflow-hidden">
                   <img
                     src={article.image_url || PLACEHOLDER_IMAGE}
@@ -73,13 +73,13 @@ export default function NewsPreview() {
                 </div>
                 <div className="p-6">
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="text-xs bg-[#00D1FF]/10 text-[#00D1FF] px-3 py-1 rounded-full font-medium font-body">{article.category}</span>
+                    <span className="text-xs bg-synapse-spark/10 text-synapse-spark px-3 py-1 rounded-full font-medium font-body">{article.category}</span>
                     <span className="text-xs text-synapse-slate flex items-center gap-1 font-body">
                       <CalIcon className="w-3 h-3" />
                       {moment(article.publish_date || article.created_date).format("DD MMM YYYY")}
                     </span>
                   </div>
-                  <h3 className="font-heading text-lg font-semibold text-synapse-deep group-hover:text-[#00D1FF] transition-colors line-clamp-2">{article.title}</h3>
+                  <h3 className="font-heading text-lg font-semibold text-synapse-deep group-hover:text-synapse-spark transition-colors line-clamp-2">{article.title}</h3>
                   <p className="text-synapse-slate text-sm mt-2 line-clamp-3 font-body">{article.excerpt}</p>
                 </div>
               </Link>

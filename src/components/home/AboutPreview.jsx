@@ -17,7 +17,7 @@ export default function AboutPreview() {
           {/* Image */}
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative">
             <div className="rounded-3xl overflow-hidden shadow-2xl">
-              <img src={ABOUT_IMG} alt="INAREF" className="w-full aspect-[4/3] object-cover" />
+              <img src={ABOUT_IMG} alt="INAREF" className="w-full aspect-4/3 object-cover" />
             </div>
             <div className="absolute -bottom-5 -right-5 bg-white rounded-2xl p-5 shadow-xl">
               <div className="text-center">
@@ -29,14 +29,14 @@ export default function AboutPreview() {
 
           {/* Content */}
           <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-            <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("home.about.eyebrow")}</span>
+            <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("home.about.eyebrow")}</span>
             <h2 className="font-heading text-3xl lg:text-5xl font-bold text-synapse-deep mt-3 leading-tight">{t("home.about.title")}</h2>
             <p className="text-synapse-slate text-lg mt-6 leading-relaxed font-body">{t("home.about.p1")}</p>
             <p className="text-synapse-slate mt-4 leading-relaxed font-body">{t("home.about.p2")}</p>
             <ul className="mt-7 space-y-3">
               {features.map((f, i) => (
                 <li key={i} className="flex items-start gap-2.5">
-                  <CheckCircle className="w-5 h-5 text-[#00D1FF] shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-synapse-spark shrink-0 mt-0.5" />
                   <span className="text-synapse-slate font-body text-sm">{f}</span>
                 </li>
               ))}

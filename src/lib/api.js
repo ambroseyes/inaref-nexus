@@ -8,6 +8,7 @@ import { mapService, mapTherapist, toTherapistInput, mapAppointment, toAppointme
 
 // TODO: brancher ces domaines une fois le backend correspondant prêt (rendez-vous, articles,
 // contacts, newsletter, recherche...).
+/** @returns {Promise<any>} Rejette tant que le backend correspondant n'est pas branché. */
 async function invoke(action, payload = {}, filters = {}) {
   throw new Error("Backend non configuré");
 }

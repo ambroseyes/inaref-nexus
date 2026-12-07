@@ -50,7 +50,7 @@ export default function FAQ() {
 
       <PageBanner variant="faq">
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("faq.support")}</span>
+          <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("faq.support")}</span>
           <h1 className="font-heading text-4xl lg:text-5xl font-bold text-white mt-4">{t("faq.title")}</h1>
           <p className="text-white/70 text-lg mt-4 font-body">{t("faq.desc")}</p>
         </div>
@@ -67,7 +67,7 @@ export default function FAQ() {
           <Accordion type="single" collapsible className="space-y-3">
             {filtered.map((faq, i) => (
               <motion.div key={faq.id || i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.03 }}>
-                <AccordionItem value={faq.id || String(i)} className="bg-white rounded-2xl border border-border/50 shadow-sm px-6">
+                <AccordionItem value={faq.id || String(i)} className="bg-white rounded-2xl border border-border/50 shadow-xs px-6">
                   <AccordionTrigger className="text-left font-heading font-semibold text-synapse-deep hover:no-underline py-5 text-base">{faq.question}</AccordionTrigger>
                   <AccordionContent className="text-synapse-slate font-body pb-5 leading-relaxed text-sm">
                     {faq.answer}
@@ -79,7 +79,7 @@ export default function FAQ() {
           </Accordion>
 
           <div className="mt-12 text-center p-8 bg-synapse-linen rounded-2xl">
-            <HelpCircle className="w-10 h-10 text-[#00D1FF] mx-auto mb-4" aria-hidden="true" />
+            <HelpCircle className="w-10 h-10 text-synapse-spark mx-auto mb-4" aria-hidden="true" />
             <h2 className="font-heading text-xl font-semibold text-synapse-deep">{t("faq.notFoundTitle")}</h2>
             <p className="text-synapse-slate font-body text-sm mt-2 mb-5">{t("faq.notFoundDesc")}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">

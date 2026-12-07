@@ -73,7 +73,7 @@ export default function GlobalSearchBar({ onClose }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("searchBar.placeholder")}
           aria-label={t("searchBar.ariaLabel")}
-          className="flex-1 pl-12 pr-3 py-3.5 bg-transparent text-synapse-deep placeholder:text-synapse-slate/40 font-body text-base focus:outline-none"
+          className="flex-1 pl-12 pr-3 py-3.5 bg-transparent text-synapse-deep placeholder:text-synapse-slate/40 font-body text-base focus:outline-hidden"
         />
         <div ref={catRef} className="relative shrink-0 border-l border-border/60">
           <button type="button" onClick={() => setCatOpen((o) => !o)} className="flex items-center gap-1.5 px-3 py-3 text-sm font-medium text-synapse-slate hover:text-synapse-deep transition-colors font-body whitespace-nowrap">
@@ -84,7 +84,7 @@ export default function GlobalSearchBar({ onClose }) {
           {catOpen && (
             <div className="absolute right-0 top-full mt-1 w-40 bg-white border border-border rounded-xl shadow-xl z-10 overflow-hidden">
               {CATEGORY_KEYS.map((c) => (
-                <button key={c.value} type="button" onClick={() => { setCategory(c.value); setCatOpen(false); }} className={`w-full flex items-center gap-2 px-4 py-2.5 text-sm font-body hover:bg-synapse-linen transition-colors text-left ${category === c.value ? "text-[#00D1FF] font-semibold bg-synapse-linen" : "text-synapse-deep"}`}>
+                <button key={c.value} type="button" onClick={() => { setCategory(c.value); setCatOpen(false); }} className={`w-full flex items-center gap-2 px-4 py-2.5 text-sm font-body hover:bg-synapse-linen transition-colors text-left ${category === c.value ? "text-synapse-spark font-semibold bg-synapse-linen" : "text-synapse-deep"}`}>
                   {c.icon && <c.icon className="w-3.5 h-3.5 shrink-0" />}
                   {categoryLabels[c.value]}
                 </button>
@@ -109,9 +109,9 @@ export default function GlobalSearchBar({ onClose }) {
                   <div className="divide-y divide-border/40">
                     {services.slice(0, 3).map((s) => (
                       <button key={s.id} onClick={() => goTo(`/services/${s.id}`)} className="w-full flex items-center gap-3 px-4 py-3 hover:bg-synapse-linen transition-colors text-left group">
-                        <Stethoscope className="w-4 h-4 text-[#00D1FF] shrink-0" aria-hidden="true" />
+                        <Stethoscope className="w-4 h-4 text-synapse-spark shrink-0" aria-hidden="true" />
                         <div className="min-w-0 flex-1"><p className="text-sm font-medium text-synapse-deep font-body truncate">{s.name || s.title}</p><p className="text-xs text-synapse-slate/60 font-body">{s.category || s.department}</p></div>
-                        <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/30 group-hover:text-[#00D1FF] transition-colors shrink-0" />
+                        <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/30 group-hover:text-synapse-spark transition-colors shrink-0" />
                       </button>
                     ))}
                   </div>
@@ -123,9 +123,9 @@ export default function GlobalSearchBar({ onClose }) {
                   <div className="divide-y divide-border/40">
                     {therapists.slice(0, 3).map((d) => (
                       <button key={d.id} onClick={() => goTo(`/medecins/${d.id}`)} className="w-full flex items-center gap-3 px-4 py-3 hover:bg-synapse-linen transition-colors text-left group">
-                        {d.photo_url ? <img src={d.photo_url} alt="" className="w-7 h-7 rounded-full object-cover shrink-0" /> : <User className="w-4 h-4 text-[#00D1FF] shrink-0" aria-hidden="true" />}
+                        {d.photo_url ? <img src={d.photo_url} alt="" className="w-7 h-7 rounded-full object-cover shrink-0" /> : <User className="w-4 h-4 text-synapse-spark shrink-0" aria-hidden="true" />}
                         <div className="min-w-0 flex-1"><p className="text-sm font-medium text-synapse-deep font-body truncate">{d.title ? `${d.title} ` : ""}{d.full_name || d.name}</p><p className="text-xs text-synapse-slate/60 font-body">{d.specialty || d.specialty_category}</p></div>
-                        <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/30 group-hover:text-[#00D1FF] transition-colors shrink-0" />
+                        <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/30 group-hover:text-synapse-spark transition-colors shrink-0" />
                       </button>
                     ))}
                   </div>
@@ -137,9 +137,9 @@ export default function GlobalSearchBar({ onClose }) {
                   <div className="divide-y divide-border/40">
                     {articles.slice(0, 2).map((a) => (
                       <button key={a.id} onClick={() => goTo(`/actualites/${a.id}`)} className="w-full flex items-center gap-3 px-4 py-3 hover:bg-synapse-linen transition-colors text-left group">
-                        <FileText className="w-4 h-4 text-[#00D1FF] shrink-0" aria-hidden="true" />
+                        <FileText className="w-4 h-4 text-synapse-spark shrink-0" aria-hidden="true" />
                         <div className="min-w-0 flex-1"><p className="text-sm font-medium text-synapse-deep font-body truncate">{a.title}</p><p className="text-xs text-synapse-slate/60 font-body">{a.category}</p></div>
-                        <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/30 group-hover:text-[#00D1FF] transition-colors shrink-0" />
+                        <ArrowRight className="w-3.5 h-3.5 text-synapse-slate/30 group-hover:text-synapse-spark transition-colors shrink-0" />
                       </button>
                     ))}
                   </div>

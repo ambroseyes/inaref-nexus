@@ -1,6 +1,5 @@
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+// Client partagé : Prisma 7 exige un driver adapter, configuré une seule fois dans src/lib/prisma.ts.
+import { prisma } from '../src/lib/prisma';
 
 // Données réelles reprises de l'ancien site https://centre.inaref.com (nos-services/, nos-therapeutes/).
 // Les pages détail de services n'ont pas de description rédigée sur le site source — laissée

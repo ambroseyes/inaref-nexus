@@ -7,18 +7,15 @@ changes focused on the user's request, and preserve existing project conventions
 
 Start with `README.md` for local setup.
 
-The project previously ran on the Base44 platform; that integration has been removed. Only
-`base44/entities/*.jsonc` remains, kept as documentation of the existing data schemas. The
-backend (auth + data API) is being rewritten from scratch — look for `// TODO` markers in
-`src/lib/AuthContext.jsx`, `src/lib/supabaseApi.js`, and the pages/components that consume data,
-these are the seams where the new backend needs to be wired in.
+The frontend (Vite/React, repo root) talks to an Express/Prisma/MySQL API in `backend/`. Backend
+specification: `CAHIER_DES_CHARGES_BACKEND.md`.
 
 ## Key Files
 
 - `src/`: frontend application source.
-- `src/lib/supabaseApi.js`: frontend data API, currently a TODO stub awaiting the new backend.
-- `src/lib/AuthContext.jsx`: auth context, currently a TODO stub awaiting the new backend.
-- `base44/entities/*.jsonc`: reference documentation for the data schemas used across the app.
+- `src/lib/api.js`, `src/lib/apiClient.js`: frontend data API (base URL from `VITE_API_URL`).
+- `src/lib/authApi.js`, `src/lib/AuthContext.jsx`: admin authentication (httpOnly cookie).
+- `backend/`: Express + Prisma + MySQL API (`npm test` needs a MySQL test database, see `backend/.env.test`).
 
 ## Working Notes
 
