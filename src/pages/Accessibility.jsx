@@ -6,7 +6,7 @@ import useSEO from "@/hooks/useSEO";
 import PageBanner from "@/components/layout/PageBanner";
 import { useI18n } from "@/i18n/I18nContext";
 
-const SECTION_ICONS = [Keyboard, Eye, Accessibility, Code2, Volume2, Smartphone, MousePointerClick, Image, FormInput, Smartphone];
+const SECTION_ICONS = [Keyboard, Eye, AccessIcon, Code2, Volume2, Smartphone, MousePointerClick, Image, FormInput, Smartphone];
 
 export default function Accessibility() {
   const { t } = useI18n();
