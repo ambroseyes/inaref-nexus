@@ -8,7 +8,7 @@ export default function BreadcrumbJsonLd({ items = [] }) {
   useEffect(() => {
     if (!items.length) return;
     const id = "jsonld-breadcrumb";
-    let el = document.getElementById(id);
+    let el = /** @type {HTMLScriptElement | null} */ (document.getElementById(id));
     if (!el) { el = document.createElement("script"); el.id = id; el.type = "application/ld+json"; document.head.appendChild(el); }
     el.textContent = JSON.stringify({
       "@context": "https://schema.org",

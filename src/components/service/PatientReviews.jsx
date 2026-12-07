@@ -7,6 +7,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
 
+/** @param {{ value: number, onChange?: (note: number) => void, readOnly?: boolean }} props */
 function StarRating({ value, onChange, readOnly = false }) {
   const [hovered, setHovered] = useState(0);
   return (
