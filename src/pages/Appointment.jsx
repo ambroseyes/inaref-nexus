@@ -29,7 +29,7 @@ export default function Appointment() {
   const [form, setForm] = useState({
     civility: "", patient_name: "", patient_email: "", patient_phone: "",
     service_id: "", service: prefillService, therapist_id: prefillTherapistId,
-    preferred_date: "", preferred_time_slot: "",
+    preferred_date: "", preferred_time_slot: "", website: "",
     notes: prefillTherapistName ? `${t("appointment.therapist")}: ${prefillTherapistName}` : "",
   });
   const [submitted, setSubmitted] = useState(false);
@@ -64,6 +64,7 @@ export default function Appointment() {
       service: form.service || form.service_id || "", service_id: form.service_id || null,
       therapist_id: form.therapist_id || null, preferred_date: form.preferred_date || null,
       preferred_time_slot: form.preferred_time_slot || null, notes: form.notes?.trim() || null,
+      website: form.website,
     };
     try {
       await insertAppointment(payload);
@@ -103,6 +104,10 @@ export default function Appointment() {
           <div className="grid lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2">
               <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-sm space-y-6">
+              {/* Piège à robots : invisible et hors navigation clavier ; un humain ne le remplit jamais. */}
+              <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                <label>Ne pas remplir<input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => update("website", e.target.value)} /></label>
+              </div>
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div>
                     <Label className="font-body text-sm font-medium text-synapse-deep">{t("appointment.civility")}</Label>

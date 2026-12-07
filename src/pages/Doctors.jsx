@@ -8,6 +8,7 @@ import useSEO from "@/hooks/useSEO";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { useI18n } from "@/i18n/I18nContext";
 import { getTherapists } from "@/lib/api";
+import { safeJsonLd } from "@/utils/safeJsonLd";
 
 export default function Doctors() {
   const { t } = useI18n();
@@ -44,7 +45,7 @@ export default function Doctors() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: t("ui.home"), url: "/" }, { name: t("doctors.breadcrumb"), url: "/medecins" }]} />
-      {physicianJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(physicianJsonLd) }} />}
+      {physicianJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(physicianJsonLd) }} />}
       <PageBanner variant="doctors">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <span className="text-[#00D1FF] text-sm font-semibold uppercase tracking-wider font-body">{t("doctors.eyebrow")}</span>
