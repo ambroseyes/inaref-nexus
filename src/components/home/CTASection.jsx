@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Calendar, Phone, ArrowRight } from "lucide-react";
+import { Calendar, Phone } from "lucide-react";
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
 

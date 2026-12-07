@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Brain, Heart, Users, Activity, Bone, Stethoscope, ArrowRight } from "lucide-react";
+import { Brain, Heart, Users, Activity, Bone, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
 

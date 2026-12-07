@@ -2,10 +2,9 @@
 
 ## 1. Contexte
 
-Le frontend (Vite/React) est fonctionnel et déployé indépendamment. L'intégration Base44
-(auth + données) a été retirée du dépôt ; les points d'ancrage sont marqués `// TODO` dans le
-code (voir `src/lib/AuthContext.jsx`, `src/lib/supabaseApi.js`, et les pages qui consomment des
-données). Une intégration Supabase partielle existe déjà (`src/lib/supabase-schema.sql`) mais est
+Le frontend (Vite/React) est fonctionnel et déployé indépendamment. L'ancienne plateforme
+tierce (auth + données) a été retirée du dépôt ; l'API vit dans `backend/` et le frontend la consomme
+via `src/lib/apiClient.js`. Une intégration Supabase partielle existe déjà (`src/lib/supabase-schema.sql`) mais est
 incomplète par rapport à ce que le frontend attend réellement.
 
 Ce document liste, entité par entité et endpoint par endpoint, **ce que le frontend consomme

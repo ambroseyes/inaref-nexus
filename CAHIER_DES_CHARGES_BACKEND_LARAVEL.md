@@ -268,7 +268,7 @@ Toutes les routes sous `/api/auth/*` sauf mention contraire. Réponses JSON.
 ### 5.1 Login email/mot de passe
 
 `POST /api/auth/login` — `{ email, password }` → `{ user, token }` (401 si invalide).
-Consommé par `Login.jsx` (`base44.auth.loginViaEmailPassword`).
+Consommé par `Login.jsx` (via `src/lib/authApi.js`).
 
 ### 5.2 Inscription + vérification OTP
 

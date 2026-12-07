@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { adminGetAppointments, adminUpdateAppointment } from "@/lib/api";
-import { Calendar, Phone, Search } from "lucide-react";
+import { Phone, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";

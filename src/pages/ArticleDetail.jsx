@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ChevronRight, Calendar as CalIcon, User, ArrowLeft, Share2 } from "lucide-react";
+import { ChevronRight, Calendar as CalIcon, User, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ReactMarkdown from "react-markdown";
 import moment from "moment";

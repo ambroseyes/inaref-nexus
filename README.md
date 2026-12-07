@@ -1,7 +1,7 @@
 # INAREF Nexus
 
-Frontend Vite/React de l'application INAREF. Le backend est en cours de réécriture (voir
-`base44/entities/*.jsonc` pour la documentation des schémas de données existants).
+Application INAREF : frontend Vite/React (à la racine) et API Express/Prisma/MySQL (dossier `backend/`).
+Le cahier des charges du backend est dans `CAHIER_DES_CHARGES_BACKEND.md`.
 
 ## Prérequis
 
@@ -18,9 +18,16 @@ Ouvre l'URL locale affichée par Vite.
 
 ## Backend
 
-L'authentification et les appels de données (`src/lib/AuthContext.jsx`, `src/lib/supabaseApi.js`,
-et les pages qui consomment ces données) sont actuellement des points d'ancrage (`// TODO`) en
-attente d'un backend à écrire/brancher.
+API Express (TypeScript) + Prisma + MySQL, dans `backend/`. Le frontend l'appelle via `src/lib/apiClient.js`
+(URL dans `VITE_API_URL`) ; l'authentification admin passe par un cookie `httpOnly`
+(`src/lib/authApi.js`, `src/lib/AuthContext.jsx`).
+
+```bash
+cd backend && npm install
+npx prisma migrate deploy   # base MySQL (DATABASE_URL dans backend/.env)
+npm run dev                 # API en développement
+npm test                    # tests (base MySQL de test : backend/.env.test)
+```
 
 ## Scripts disponibles
 
@@ -29,3 +36,14 @@ attente d'un backend à écrire/brancher.
 - `npm run lint` / `npm run lint:fix` — vérification/correction du lint.
 - `npm run typecheck` — vérification des types.
 - `npm run preview` — prévisualisation du build de production.
+
+## Configuration de sécurité du backend (`backend/.env`)
+
+| Variable | Rôle |
+|---|---|
+| `JWT_SECRET` | Au moins 32 caractères aléatoires. Jamais dans git. |
+| `JWT_EXPIRES_IN` | Durée de la session (défaut `12h`). Le cookie a la même durée. |
+| `TRUST_PROXY` | Nombre exact de reverse proxys devant l'API (défaut `0`). À régler en production : trop bas, toutes les requêtes partagent la même IP et les limites de débit bloquent tout le monde ; trop haut, `X-Forwarded-For` devient falsifiable. |
+| `MAIL_DRIVER` | `smtp` obligatoire en production (le pilote `log` écrit les liens de réinitialisation dans les journaux ; le démarrage est refusé sinon). |
+
+Mots de passe administrateur : 12 caractères minimum.
