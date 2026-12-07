@@ -5,7 +5,10 @@ import type { AppointmentStatus, Prisma } from '@prisma/client';
 import type { CreateAppointmentInput, UpdateAppointmentStatusInput } from './appointments.validation';
 
 
-export function createAppointment(data: CreateAppointmentInput) {
+export function createAppointment(input: CreateAppointmentInput) {
+  // `website` est le piège à robots (déjà vérifié vide par la validation) : ce n'est pas une colonne.
+  const { website: _website, ...data } = input;
+
   return prisma.appointment.create({
     data: {
       ...data,

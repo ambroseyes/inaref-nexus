@@ -17,6 +17,12 @@ import { adminAppointmentsRouter } from '@/modules/appointments/appointments.adm
 import { adminArticlesRouter } from '@/modules/articles/articles.admin.routes';
 export const app = express();
 
+// Derrière un reverse proxy, req.ip doit venir de X-Forwarded-For (limites de débit par IP) : le nombre de
+// proxys de confiance est explicite (TRUST_PROXY), jamais « true ».
+if (env.TRUST_PROXY > 0) {
+  app.set('trust proxy', env.TRUST_PROXY);
+}
+
 app.use(helmet());
 app.use(
   cors({
@@ -28,7 +34,8 @@ app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 
 app.get('/up', (_req, res) => res.json({ status: 'ok' }));
-app.use('/storage', express.static('storage'));
+// Fichiers publics : pas de fichiers cachés, pas de listing, pas d'interprétation du type par le navigateur.
+app.use('/storage', express.static('storage', { dotfiles: 'deny', index: false, redirect: false }));
 
 app.use('/api/auth', authRouter);
 

@@ -9,6 +9,7 @@ import { createInterface } from 'node:readline/promises';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { hashPassword } from '@/lib/password';
+import { PASSWORD_MIN_LENGTH } from '@/modules/auth/auth.validation';
 
 function readArg(name: string): string | undefined {
   const prefix = `--${name}`;
@@ -37,7 +38,7 @@ async function prompt(question: string, hidden = false): Promise<string> {
 
 const credentialsSchema = z.object({
   email: z.string().email(),
-  password: z.string().min(8, 'Le mot de passe doit faire au moins 8 caractères.'),
+  password: z.string().min(PASSWORD_MIN_LENGTH, `Le mot de passe doit faire au moins ${PASSWORD_MIN_LENGTH} caractères.`),
 });
 
 async function main() {
