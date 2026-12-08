@@ -227,36 +227,39 @@
       }
     ],
     "services": {
-      "eyebrow": "Our specialties",
-      "title": "Medical services",
-      "desc": "A comprehensive multidisciplinary offer for neurological care, functional rehabilitation and recovery.",
-      "seeAll": "All services",
+      "eyebrow": "Neurological conditions",
+      "title": "Our specialties",
+      "desc": "Select a condition to learn how it is treated at the center.",
+      "seeAll": "All conditions",
       "learnMore": "Learn more",
-      "depts": [
-        {
-          "title": "Neuropathic Pain Rehabilitation",
-          "desc": "Specialized management of chronic neuropathic pain."
-        },
-        {
-          "title": "Adult Neurology",
-          "desc": "Consultation, neuromodulation, vascular ultrasound, neurophysiology, dietetics."
-        },
-        {
-          "title": "Pediatric Neurology",
-          "desc": "Specialized pediatric consultation and EEG unit."
-        },
-        {
-          "title": "Adult & Geriatric Rehab",
-          "desc": "Physiotherapy, massage therapy, occupational therapy, memory and cognition."
-        },
-        {
-          "title": "Pediatric Rehab",
-          "desc": "Physiotherapy, psychomotricity and speech therapy for children."
-        },
-        {
-          "title": "Osteoarticular Rehab",
-          "desc": "Adult physiotherapy and mechanotherapy for articular conditions."
-        }
+      "collapse": "Collapse"
+    },
+    "careUnits": {
+      "eyebrow": "How the center is organized",
+      "title": "Our care units",
+      "desc": "Each unit brings together a dedicated team and equipment. Select a unit to see what it covers.",
+      "expand": "See details",
+      "collapse": "Collapse",
+      "units": [
+        { "id": "neurologie", "title": "Neurology unit", "desc": "Neurological consultations, assessment and follow-up of nervous system conditions." },
+        { "id": "kine-adulte", "title": "Adult physiotherapy unit", "desc": "Motor rehabilitation for adults and older people." },
+        { "id": "kine-pediatrique", "title": "Pediatric physiotherapy unit", "desc": "Motor rehabilitation for infants and children." },
+        { "id": "apa", "title": "Adapted physical activity unit", "desc": "Supervised physical activity adapted to each patient's abilities and goals." },
+        { "id": "ergotherapie", "title": "Occupational therapy unit", "desc": "Re-learning daily-living tasks and regaining independence." },
+        { "id": "dos-rachis", "title": "Back and spine unit", "desc": "Care for back and spine conditions." },
+        { "id": "douleurs", "title": "Sensory pain rehabilitation unit", "desc": "Sensory rehabilitation for neuropathic pain." },
+        { "id": "appareillages", "title": "Functional orthotics unit", "desc": "Orthoses and devices fitted to each patient." },
+        { "id": "biomecanique", "title": "Biomechanics laboratory", "desc": "Movement and gait analysis." },
+        { "id": "neuromodulation", "title": "Neuromodulation laboratory", "desc": "Transcranial magnetic stimulation and functional electrical stimulation." }
+      ]
+    },
+    "careModes": {
+      "eyebrow": "Care pathway",
+      "title": "Care arrangements",
+      "modes": [
+        { "id": "ambulatoire", "title": "Outpatient care", "desc": "You come to the center for your sessions and go home the same day." },
+        { "id": "domicile", "title": "Home care", "desc": "Care is delivered at the patient's home." },
+        { "id": "hospitalisation", "title": "Accommodation / inpatient stay", "desc": "Care with a stay at the center." }
       ]
     },
     "about": {
@@ -1813,7 +1816,6 @@
         "contacts": "Contacts",
         "subscribers": "Newsletter subscribers",
         "recent": "Recent requests",
-        "pending": "{n} pending",
         "newContacts": "{n} new",
         "thisWeek": "+{n} this week",
         "last7": "Last 7 days"
@@ -1888,7 +1890,6 @@
         "Confirmé": "Confirmed",
         "Suivi": "Follow-up",
         "Annulé": "Cancelled",
-        "pending": "Pending",
         "confirmed": "Confirmed",
         "cancelled": "Cancelled",
         "Nouveau": "New",
@@ -1914,7 +1915,6 @@
       "statusUpdated": "Status updated",
       "empty": "No appointment found",
       "statusLabels": {
-        "pending": "Pending",
         "confirmed": "Confirmed",
         "cancelled": "Cancelled",
         "completed": "Completed"
@@ -1937,7 +1937,6 @@
         "contacted": "Contacted",
         "converted": "Converted",
         "lost": "Lost",
-        "pending": "Pending",
         "in-progress": "In progress",
         "resolved": "Resolved"
       }
