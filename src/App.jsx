@@ -29,6 +29,7 @@ import FAQ from '@/pages/FAQ';
 import DoctorProfile from '@/pages/DoctorProfile';
 import PatientResources from '@/pages/PatientResources';
 import Research from '@/pages/Research';
+import ResearchInnovation from '@/pages/ResearchInnovation';
 import Gallery from '@/pages/Gallery';
 import Careers from '@/pages/Careers';
 import Accessibility from '@/pages/Accessibility';
@@ -107,6 +108,7 @@ const AuthenticatedApp = () => {
         <Route path="/centre-de-formation" element={<TrainingCenter />} />
         <Route path="/patient-resources" element={<PatientResources />} />
         <Route path="/research" element={<Research />} />
+        <Route path="/recherche-et-innovation" element={<ResearchInnovation />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/services-medicaux" element={<Services />} />

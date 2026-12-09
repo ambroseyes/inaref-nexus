@@ -39,6 +39,7 @@ export default function Footer() {
   const linksColA = [
     { label: t("footer.links.institution"), path: "/a-propos" },
     { label: t("footer.links.training"), path: "/centre-de-formation" },
+    { label: t("nav.researchInnovation"), path: "/recherche-et-innovation" },
     { label: t("footer.links.team"), path: "/medecins" },
     { label: t("footer.links.gallery"), path: "/gallery" },
     { label: t("footer.links.careers"), path: "/careers" },
