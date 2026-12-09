@@ -34,6 +34,7 @@ export default function Navbar() {
         { label: t("nav.trainingMenu.register"), path: "/rendez-vous" },
       ],
     },
+    { label: t("nav.researchInnovationShort"), path: "/recherche-et-innovation" },
     { label: t("nav.news"), path: "/actualites" },
     {
       label: t("nav.resources"), hasDropdown: true, dropdownKey: "resources",

@@ -76,6 +76,8 @@
         }
       }
     },
+    "researchInnovation": "Recherche et innovation",
+    "researchInnovationShort": "Recherche",
     "resourcesMenu": {
       "patientJourney": "Parcours patient",
       "patientResources": "Ressources patients",
@@ -1021,6 +1023,20 @@
     "successDesc": "Notre équipe vous recontactera pour finaliser votre admission.",
     "errorTitle": "Erreur",
     "errorDesc": "Veuillez réessayer."
+  },
+  "researchInnovation": {
+    "seo": {
+      "title": "Recherche et innovation | INAREF",
+      "description": "Le centre de recherche et d'innovation en neuroréhabilitation de l'INAREF : présentation, organigramme, axes de recherche et essais."
+    },
+    "title": "Recherche et innovation",
+    "desc": "Centre de recherche et d'innovation en neuroréhabilitation : présentation, organisation et travaux de recherche de l'INAREF.",
+    "tabs": {
+      "overview": "Présentation générale",
+      "orgChart": "Organigramme du centre de recherche",
+      "axes": "Axes de recherche et essais"
+    },
+    "pending": "Ce document sera publié prochainement."
   },
   "research": {
     "seo": {
