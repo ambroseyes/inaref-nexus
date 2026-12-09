@@ -1,22 +1,62 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Download, GraduationCap } from "lucide-react";
 import { STAGE } from "@/data/stagePerfectionnement";
 import { FORMATION_PARTNERS } from "@/data/formationPartners";
+import { MINEFOP } from "@/data/minefopFormation";
 import AccessibleTabs from "@/components/ui/AccessibleTabs";
 
 const CATALOGUE_URL = "/formation/catalogue-formations-2026.pdf";
-const RENTREE_DATE = "20 octobre 2026";
 
 function MinefopPanel() {
   return (
-    <div className="bg-white rounded-2xl border border-border/50 p-8">
-      <h3 className="font-heading text-xl font-semibold text-synapse-deep">Centre de formation professionnelle (MINEFOP)</h3>
-      <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-synapse-spark/10 px-4 py-2 text-synapse-deep font-body font-semibold">
-        <GraduationCap className="w-5 h-5 text-synapse-spark" aria-hidden="true" /> Date de rentrée : {RENTREE_DATE}
-      </p>
-      <p className="mt-6 text-synapse-slate font-body text-sm leading-relaxed">
-        Le détail des filières, des conditions d'admission et des frais de formation sera publié ici à partir du contenu de l'ancienne page « Formation ».
-      </p>
+    <div className="space-y-8">
+      <div className="bg-white rounded-2xl border border-border/50 p-8">
+        <h3 className="font-heading text-xl font-semibold text-synapse-deep">Centre de formation professionnelle (MINEFOP)</h3>
+        <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-synapse-spark/10 px-4 py-2 text-synapse-deep font-body font-semibold">
+          <GraduationCap className="w-5 h-5 text-synapse-spark" aria-hidden="true" /> Date de rentrée : {MINEFOP.rentree}
+        </p>
+        <p className="mt-6 text-synapse-slate font-body text-sm leading-relaxed">{MINEFOP.intro}</p>
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-8">
+        <section className="bg-white rounded-2xl border border-border/50 p-8" aria-labelledby="minefop-categories">
+          <h4 id="minefop-categories" className="font-heading text-lg font-semibold text-synapse-deep">Nos catégories de formations</h4>
+          <BulletList items={MINEFOP.categories} />
+        </section>
+        <section className="bg-white rounded-2xl border border-border/50 p-8" aria-labelledby="minefop-strengths">
+          <h4 id="minefop-strengths" className="font-heading text-lg font-semibold text-synapse-deep">Les atouts de la formation</h4>
+          <BulletList items={MINEFOP.strengths} />
+        </section>
+      </div>
+
+      <section className="bg-white rounded-2xl border border-border/50 p-8" aria-labelledby="minefop-info">
+        <h4 id="minefop-info" className="font-heading text-lg font-semibold text-synapse-deep">Informations générales</h4>
+        <dl className="mt-4 grid sm:grid-cols-[12rem_1fr] gap-x-6 gap-y-3 text-sm font-body">
+          {MINEFOP.generalInfo.map(({ label, value }) => (
+            <React.Fragment key={label}>
+              <dt className="font-semibold text-synapse-deep">{label}</dt>
+              <dd className="text-synapse-slate">{value}</dd>
+            </React.Fragment>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="minefop-courses">
+        <h4 id="minefop-courses" className="font-heading text-lg font-semibold text-synapse-deep mb-4">Formations à la une</h4>
+        <ul className="grid md:grid-cols-3 gap-6">
+          {MINEFOP.featuredCourses.map((course) => (
+            <li key={course.title} className="bg-white rounded-2xl border border-border/50 p-6 flex flex-col">
+              <h5 className="font-heading font-semibold text-synapse-deep">{course.title}</h5>
+              <p className="mt-2 flex-1 text-synapse-slate font-body text-sm leading-relaxed">{course.description}</p>
+              <p className="mt-4 font-body font-semibold text-synapse-deep">{course.price}</p>
+            </li>
+          ))}
+        </ul>
+        <Link to="/rendez-vous" className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 bg-synapse-deep text-white rounded-full text-sm font-body font-semibold hover:bg-synapse-deep/90">
+          S'inscrire à une formation
+        </Link>
+      </section>
     </div>
   );
 }
