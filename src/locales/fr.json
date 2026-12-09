@@ -227,36 +227,39 @@
       }
     ],
     "services": {
-      "eyebrow": "Nos spécialités",
-      "title": "Services médicaux",
-      "desc": "Une offre pluridisciplinaire complète pour la prise en charge neurologique, la rééducation fonctionnelle et la réadaptation.",
-      "seeAll": "Tous les services",
+      "eyebrow": "Pathologies neurologiques",
+      "title": "Nos spécialités",
+      "desc": "Sélectionnez une pathologie pour en savoir plus sur sa prise en charge au centre.",
+      "seeAll": "Toutes les pathologies",
       "learnMore": "En savoir plus",
-      "depts": [
-        {
-          "title": "Rééducation des Douleurs Neuropathiques",
-          "desc": "Prise en charge spécialisée des douleurs neuropathiques chroniques."
-        },
-        {
-          "title": "Neurologie Adulte",
-          "desc": "Consultation, neuromodulation, échographie vasculaire, neurophysiologie, diététique."
-        },
-        {
-          "title": "Neurologie Pédiatrique",
-          "desc": "Consultation pédiatrique spécialisée et unité d'EEG."
-        },
-        {
-          "title": "Rééducation Adulte & Gériatrie",
-          "desc": "Kinésithérapie, massothérapie, ergothérapie, mémoire et cognition."
-        },
-        {
-          "title": "Rééducation Pédiatrique",
-          "desc": "Kinésithérapie, psychomotricité et orthophonie pour enfants."
-        },
-        {
-          "title": "Rééducation Ostéoarticulaire",
-          "desc": "Kinésithérapie adulte et mécanothérapie pour les pathologies articulaires."
-        }
+      "collapse": "Réduire"
+    },
+    "careUnits": {
+      "eyebrow": "Organisation du centre",
+      "title": "Nos unités de soins",
+      "desc": "Chaque unité regroupe une équipe et un plateau technique dédiés. Sélectionnez une unité pour voir ce qu'elle comprend.",
+      "expand": "Voir le détail",
+      "collapse": "Réduire",
+      "units": [
+        { "id": "neurologie", "title": "Unité de neurologie", "desc": "Consultations neurologiques, bilan et suivi des pathologies du système nerveux." },
+        { "id": "kine-adulte", "title": "Unité de kinésithérapie adulte", "desc": "Rééducation motrice des adultes et des personnes âgées." },
+        { "id": "kine-pediatrique", "title": "Unité de kinésithérapie pédiatrique", "desc": "Rééducation motrice des nourrissons et des enfants." },
+        { "id": "apa", "title": "Unité d'activités physiques adaptées", "desc": "Activité physique encadrée, adaptée aux capacités et aux objectifs de chaque patient." },
+        { "id": "ergotherapie", "title": "Unité d'ergothérapie", "desc": "Réadaptation aux gestes de la vie quotidienne et à l'autonomie." },
+        { "id": "dos-rachis", "title": "Unité dos et rachis", "desc": "Prise en charge des pathologies du dos et du rachis." },
+        { "id": "douleurs", "title": "Unité de rééducation sensitive des douleurs", "desc": "Rééducation sensitive des douleurs neuropathiques." },
+        { "id": "appareillages", "title": "Unité d'appareillages fonctionnels", "desc": "Orthèses et appareillages adaptés à chaque patient." },
+        { "id": "biomecanique", "title": "Laboratoire de biomécanique", "desc": "Analyse du mouvement et de la marche." },
+        { "id": "neuromodulation", "title": "Laboratoire de neuromodulation", "desc": "Stimulation magnétique transcrânienne et stimulation électrique fonctionnelle." }
+      ]
+    },
+    "careModes": {
+      "eyebrow": "Parcours de soins",
+      "title": "Modalités de prise en charge",
+      "modes": [
+        { "id": "ambulatoire", "title": "Soin ambulatoire", "desc": "Vous venez au centre pour vos séances et rentrez chez vous le jour même." },
+        { "id": "domicile", "title": "Soin à domicile", "desc": "Les soins sont délivrés chez le patient." },
+        { "id": "hospitalisation", "title": "Hébergement / hospitalisation", "desc": "Prise en charge avec séjour au centre." }
       ]
     },
     "about": {
@@ -1813,7 +1816,6 @@
         "contacts": "Contacts",
         "subscribers": "Abonnés newsletter",
         "recent": "Demandes récentes",
-        "pending": "{n} en attente",
         "newContacts": "{n} nouveaux",
         "thisWeek": "+{n} cette semaine",
         "last7": "7 derniers jours"
@@ -1888,7 +1890,6 @@
         "Confirmé": "Confirmé",
         "Suivi": "Suivi",
         "Annulé": "Annulé",
-        "pending": "En attente",
         "confirmed": "Confirmé",
         "cancelled": "Annulé",
         "Nouveau": "Nouveau",
@@ -1914,7 +1915,6 @@
       "statusUpdated": "Statut mis à jour",
       "empty": "Aucun rendez-vous trouvé",
       "statusLabels": {
-        "pending": "En attente",
         "confirmed": "Confirmé",
         "cancelled": "Annulé",
         "completed": "Terminé"
@@ -1937,7 +1937,6 @@
         "contacted": "Contacté",
         "converted": "Converti",
         "lost": "Perdu",
-        "pending": "En attente",
         "in-progress": "En cours",
         "resolved": "Résolu"
       }

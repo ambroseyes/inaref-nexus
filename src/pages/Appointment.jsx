@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { insertAppointment, getServices, getTherapistsForServiceRdv, getTherapists } from "@/lib/api";
+import { insertAppointment, getTherapistsForServiceRdv, getTherapists } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,10 +12,11 @@ import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
 import useSEO from "@/hooks/useSEO";
 
-const FALLBACK_SERVICES = [
-  "Consultations externes", "Soins infirmiers", "Neurologie Adulte - Consultation",
-  "Neuromodulation", "Neurologie Pédiatrique - Consultation", "Kinésithérapie adulte et gériatrique",
-  "Kinésithérapie pédiatrique", "Psychomotricité", "Orthophonie", "Mécanothérapie"
+// Options du champ « Services souhaités » (cahier des modifications §2.1) : liste fermée,
+// volontairement indépendante des services renvoyés par l'API.
+const REQUESTED_SERVICES = [
+  "Neurologie adulte", "Neurologie pédiatrique", "Rééducation adulte et gériatrique",
+  "Rééducation pédiatrique", "Rééducation dos et rachis", "Rééducation uro-gynécologique", "Autre",
 ];
 
 export default function Appointment() {
@@ -34,13 +35,11 @@ export default function Appointment() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [services, setServices] = useState([]);
   const [therapists, setTherapists] = useState([]);
   const [allTherapists, setAllTherapists] = useState([]);
   const { toast } = useToast();
 
   useEffect(() => {
-    getServices().then((d) => setServices(d || [])).catch(() => {});
     getTherapists().then((d) => setAllTherapists(d || [])).catch(() => {});
   }, []);
 
@@ -143,9 +142,9 @@ export default function Appointment() {
                 </div>
                 <div>
                   <Label className="font-body text-sm font-medium text-synapse-deep">{t("appointment.service")}</Label>
-                  <Select onValueChange={(v) => { const svc = services.find((s) => s.id === v); update("service_id", v); update("service", svc?.name || v); update("therapist_id", ""); }} defaultValue={form.service_id || undefined}>
+                  <Select onValueChange={(v) => { update("service_id", ""); update("service", v); update("therapist_id", ""); }} defaultValue={form.service || undefined}>
                     <SelectTrigger className="mt-1.5 rounded-xl h-12"><SelectValue placeholder={prefillService || t("appointment.servicePlaceholder")} /></SelectTrigger>
-                    <SelectContent>{(services.length > 0 ? services : FALLBACK_SERVICES.map((s) => ({ id: s, name: s }))).map((s) => <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>)}</SelectContent>
+                    <SelectContent>{REQUESTED_SERVICES.map((name) => <SelectItem key={name} value={name}>{name}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
                 <div>

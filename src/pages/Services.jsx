@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
 import { getServices } from "@/lib/api";
+import CareUnits from "@/components/service/CareUnits";
+import CareModes from "@/components/service/CareModes";
 
 const deptMeta = {
   "Médecine Générale": { icon: Stethoscope, color: "bg-blue-50 text-blue-600", border: "border-blue-100" },
@@ -126,6 +128,9 @@ export default function Services() {
           )}
         </div>
       </section>
+
+      <CareUnits />
+      <CareModes />
 
       <section className="py-16 bg-synapse-deep text-center">
         <div className="max-w-2xl mx-auto px-6">
