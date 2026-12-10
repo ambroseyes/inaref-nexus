@@ -32,8 +32,10 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
     });
   }
 
-  // Ne jamais renvoyer le détail d'une erreur inattendue au client (fuite d'infos internes).
+  // Ne jamais renvoyer le détail d'une erreur inattendue au client (fuite d'infos internes) :
+  // il reste dans les journaux. Seul DEBUG_ERRORS=true l'expose, et jamais en production.
   console.error(err);
-  const message = env.NODE_ENV === 'production' ? 'Erreur interne.' : String((err as Error)?.message ?? err);
+  const exposeDetail = env.DEBUG_ERRORS && env.NODE_ENV !== 'production';
+  const message = exposeDetail ? String((err as Error)?.message ?? err) : 'Erreur interne.';
   res.status(500).json({ message });
 }
