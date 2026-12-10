@@ -436,6 +436,8 @@
     "title": "Nous contacter",
     "desc": "Nous sommes à votre écoute. N'hésitez pas à nous contacter pour toute question.",
     "requiredDesc": "Veuillez indiquer votre nom et votre message.",
+    "sendErrorTitle": "Message non envoyé",
+    "sendErrorDesc": "Votre message n'a pas pu être envoyé. Réessayez plus tard ou appelez-nous au (+237) 657 751 413.",
     "sentTitle": "Message envoyé",
     "sentDesc": "Nous avons bien reçu votre message et vous répondrons dans les plus brefs délais.",
     "formTitle": "Envoyez-nous un message",

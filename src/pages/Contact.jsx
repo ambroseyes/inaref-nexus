@@ -28,9 +28,15 @@ export default function Contact() {
       return;
     }
     setLoading(true);
-    await insertContact({ ...form, source: "Site web", status: "lead" });
-    setSubmitted(true);
-    setLoading(false);
+    try {
+      await insertContact({ ...form, source: "Site web", status: "lead" });
+      setSubmitted(true);
+    } catch {
+      // Ne jamais afficher « envoyé » ni laisser le bouton figé quand l'envoi échoue : le visiteur doit le savoir.
+      toast({ title: t("contact.sendErrorTitle"), description: t("contact.sendErrorDesc"), variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const infoItems = [
