@@ -436,6 +436,8 @@
     "title": "Contact us",
     "desc": "We are here to listen. Do not hesitate to contact us with any question.",
     "requiredDesc": "Please provide your name and your message.",
+    "sendErrorTitle": "Message not sent",
+    "sendErrorDesc": "Your message could not be sent. Please try again later or call us at (+237) 657 751 413.",
     "sentTitle": "Message sent",
     "sentDesc": "We have received your message and will reply as soon as possible.",
     "formTitle": "Send us a message",
