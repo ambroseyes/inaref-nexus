@@ -9,6 +9,10 @@ datasource db {
 enum Role {
   user
   admin
+  editor
+  sales_manager
+  collaborator
+  viewer
 }
 
 model User {
@@ -20,8 +24,12 @@ model User {
   passwordResetTokenHash String?   @unique @map("password_reset_token_hash")
   passwordResetExpiresAt DateTime? @map("password_reset_expires_at")
   tokenVersion           Int       @default(0) @map("token_version")
+  // Un compte désactivé ne peut plus se connecter et ses sessions existantes sont refusées.
+  isActive               Boolean   @default(true) @map("is_active")
   createdAt              DateTime  @default(now()) @map("created_at")
   updatedAt              DateTime  @updatedAt @map("updated_at")
+
+  auditLogs AuditLog[]
 
   @@map("users")
 }
@@ -154,4 +162,22 @@ model Appointment {
   therapistRef Therapist? @relation(fields: [therapistId], references: [id], onDelete: SetNull)
 
   @@map("appointments")
+}
+
+// Journal des opérations sensibles (connexions, gestion des comptes, écritures du back-office).
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?  @map("user_id")
+  action    String
+  entity    String
+  entityId  String?  @map("entity_id")
+  meta      Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("audit_logs")
 }

@@ -26,7 +26,8 @@ export async function requireAuth(req: Request, _res: Response, next: NextFuncti
     const user = await prisma.user.findUnique({ where: { id: payload.sub } });
 
     // tokenVersion différent : le token a été émis avant un changement de mot de passe.
-    if (!user || user.tokenVersion !== payload.tokenVersion) {
+    // Compte désactivé : ses sessions existantes sont refusées immédiatement.
+    if (!user || !user.isActive || user.tokenVersion !== payload.tokenVersion) {
       return next(AppError.unauthorized());
     }
 

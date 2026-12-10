@@ -5,7 +5,9 @@ import cookieParser from 'cookie-parser';
 import { env } from '@/config/env';
 import { errorHandler, notFoundHandler } from '@/middleware/errorHandler';
 import { requireAuth } from '@/middleware/requireAuth';
-import { requireAdmin } from '@/middleware/requireAdmin';
+import { requireAccess, requirePermission } from '@/middleware/requirePermission';
+import { adminUsersRouter } from '@/modules/users/users.admin.routes';
+import { adminAuditRouter } from '@/modules/audit/audit.admin.routes';
 import { authRouter } from '@/modules/auth/auth.routes';
 import { therapistsRouter } from '@/modules/therapists/therapists.routes';
 import { adminTherapistsRouter } from '@/modules/therapists/therapists.admin.routes';
@@ -44,11 +46,13 @@ app.use('/api/services', servicesRouter);
 app.use('/api/appointments', appointmentsRouter);
 app.use('/api/articles', articlesRouter);
 
-// Toutes les routes /api/admin/* exigent d'être connecté ET admin — vérifié une seule fois
+// Toutes les routes /api/admin/* exigent d'être connecté ET d'avoir la permission du module — vérifié une seule fois
 // ici plutôt que route par route, impossible à oublier sur une nouvelle route admin.
-app.use('/api/admin/therapists', requireAuth, requireAdmin, adminTherapistsRouter);
-app.use('/api/admin/services', requireAuth, requireAdmin, adminServicesRouter);
-app.use('/api/admin/appointments', requireAuth, requireAdmin, adminAppointmentsRouter);
-app.use('/api/admin/articles', requireAuth, requireAdmin, adminArticlesRouter);
+app.use('/api/admin/therapists', requireAuth, requireAccess({ read: 'content:read', write: 'content:write' }), adminTherapistsRouter);
+app.use('/api/admin/services', requireAuth, requireAccess({ read: 'content:read', write: 'content:write' }), adminServicesRouter);
+app.use('/api/admin/appointments', requireAuth, requireAccess({ read: 'crm:read', write: 'crm:write' }), adminAppointmentsRouter);
+app.use('/api/admin/articles', requireAuth, requireAccess({ read: 'content:read', write: 'content:write' }), adminArticlesRouter);
+app.use('/api/admin/users', requireAuth, requirePermission('users:manage'), adminUsersRouter);
+app.use('/api/admin/audit-logs', requireAuth, requirePermission('audit:read'), adminAuditRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);
