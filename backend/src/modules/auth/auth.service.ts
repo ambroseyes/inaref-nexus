@@ -3,6 +3,8 @@ import { hashPassword, verifyAgainstDummy, verifyPassword } from '@/lib/password
 import { signToken } from '@/lib/jwt';
 import { generatePasswordResetToken, hashResetToken } from '@/lib/resetToken';
 import { AppError } from '@/lib/AppError';
+import { isStaffRole } from '@/lib/permissions';
+import { recordAudit } from '@/lib/audit';
 import { sendResetPasswordEmail } from '@/notifications/mailer';
 import type { User } from '@prisma/client';
 import type { ForgotPasswordInput, LoginInput, ResetPasswordInput } from './auth.validation';
@@ -12,17 +14,18 @@ const GENERIC_LOGIN_ERROR = { email: ['Identifiants incorrects.'] };
 export async function login({ email, password }: LoginInput): Promise<{ user: User; token: string }> {
   const user = await prisma.user.findUnique({ where: { email } });
 
-  // Seul un compte admin peut se connecter (back-office uniquement). Message générique
+  // Seul un compte actif de l'équipe (rôle avec permissions) peut se connecter (back-office uniquement). Message générique
   // dans tous les cas d'échec pour ne pas révéler si l'email existe ou n'est pas admin.
   // Un seul bcrypt dans tous les cas (vrai hash, ou faux hash si le compte n'existe pas) : le temps de
   // réponse ne distingue pas un email inconnu d'un mauvais mot de passe.
   const passwordOk = user ? await verifyPassword(password, user.password) : await verifyAgainstDummy(password);
 
-  if (!user || !passwordOk || user.role !== 'admin') {
+  if (!user || !passwordOk || !user.isActive || !isStaffRole(user.role)) {
     throw AppError.validation(GENERIC_LOGIN_ERROR);
   }
 
   const token = signToken({ sub: user.id, tokenVersion: user.tokenVersion });
+  await recordAudit({ userId: user.id, action: 'auth.login', entity: 'user', entityId: user.id });
 
   return { user, token };
 }

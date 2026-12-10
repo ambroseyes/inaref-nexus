@@ -14,7 +14,8 @@ export function validateBody(schema: ZodType) {
 
 export function validateQuery(schema: ZodType) {
   return (req: Request, _res: Response, next: NextFunction) => {
-    req.query = schema.parse(req.query) as Request['query'];
+    // Express 5 : `req.query` est un accesseur en lecture seule, on le redéfinit avec la version parsée.
+    Object.defineProperty(req, 'query', { value: schema.parse(req.query) as Request['query'], writable: true, configurable: true });
     next();
   };
 }

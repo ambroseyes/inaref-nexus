@@ -4,7 +4,7 @@ import type { Role, User } from '@prisma/client';
 
 let counter = 0;
 
-export async function createUser(overrides: Partial<{ email: string; password: string; role: Role; name: string }> = {}): Promise<User & { plainPassword: string }> {
+export async function createUser(overrides: Partial<{ email: string; password: string; role: Role; name: string; isActive: boolean }> = {}): Promise<User & { plainPassword: string }> {
   counter += 1;
   const plainPassword = overrides.password ?? 'password123';
 
@@ -14,6 +14,7 @@ export async function createUser(overrides: Partial<{ email: string; password: s
       email: overrides.email ?? `user${counter}@inaref-test.com`,
       password: await hashPassword(plainPassword),
       role: overrides.role ?? 'user',
+      isActive: overrides.isActive ?? true,
     },
   });
 
