@@ -45,5 +45,6 @@ npm test                    # tests (base MySQL de test : backend/.env.test)
 | `JWT_EXPIRES_IN` | Durée de la session (défaut `12h`). Le cookie a la même durée. |
 | `TRUST_PROXY` | Nombre exact de reverse proxys devant l'API (défaut `0`). À régler en production : trop bas, toutes les requêtes partagent la même IP et les limites de débit bloquent tout le monde ; trop haut, `X-Forwarded-For` devient falsifiable. |
 | `MAIL_DRIVER` | `smtp` obligatoire en production (le pilote `log` écrit les liens de réinitialisation dans les journaux ; le démarrage est refusé sinon). |
+| `DEBUG_ERRORS` | `true` pour renvoyer le message brut des erreurs 500 dans la réponse HTTP (diagnostic ponctuel). Défaut `false` : le client reçoit « Erreur interne. » et le détail reste dans les journaux. Sans effet en production. |
 
 Mots de passe administrateur : 12 caractères minimum.

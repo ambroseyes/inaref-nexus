@@ -19,6 +19,13 @@ const envSchema = z
   MAIL_PASSWORD: z.string().optional(),
   MAIL_FROM: z.string().default('INAREF Nexus <no-reply@inaref.com>'),
   MAIL_DRIVER: z.enum(['log', 'smtp']).default('log'),
+  // Renvoie le message brut des erreurs inattendues dans la réponse HTTP (diagnostic uniquement).
+  // Ignoré en production. Désactivé par défaut : ces messages peuvent révéler des chemins, des
+  // noms d'hôte ou des requêtes internes à n'importe quel visiteur.
+  DEBUG_ERRORS: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
 })
   .refine((e) => e.NODE_ENV !== 'production' || e.MAIL_DRIVER === 'smtp', {
     // Le pilote 'log' écrit les liens de réinitialisation (valides) dans les journaux et n'envoie aucun email.
