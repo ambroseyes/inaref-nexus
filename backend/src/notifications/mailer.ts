@@ -1,11 +1,18 @@
 import nodemailer from 'nodemailer';
 import { env } from '@/config/env';
+import { escapeHtml } from '@/lib/escapeHtml';
+
+const MAIL_TIMEOUT_MS = 8_000;
 
 const transporter =
   env.MAIL_DRIVER === 'smtp'
     ? nodemailer.createTransport({
         host: env.MAIL_HOST,
         port: env.MAIL_PORT,
+        // Un serveur SMTP lent ne doit pas garder une requête publique ouverte : délais courts.
+        connectionTimeout: MAIL_TIMEOUT_MS,
+        greetingTimeout: MAIL_TIMEOUT_MS,
+        socketTimeout: MAIL_TIMEOUT_MS,
         auth: env.MAIL_USER ? { user: env.MAIL_USER, pass: env.MAIL_PASSWORD } : undefined,
       })
     : null;
@@ -30,5 +37,27 @@ export async function sendResetPasswordEmail(to: string, token: string): Promise
      <p><a href="${url}">Réinitialiser le mot de passe</a></p>
      <p>Ce lien expire dans 30 minutes.</p>
      <p>Si vous n'êtes pas à l'origine de cette demande, aucune action n'est requise.</p>`,
+  );
+}
+
+export interface InboundRequestNotice {
+  kind: string;
+  name: string;
+  email?: string | null;
+  phone?: string | null;
+  subject?: string | null;
+  message?: string | null;
+}
+
+/** Prévient l'équipe d'une demande reçue. Tout le contenu visiteur est échappé. */
+export async function sendInboundRequestNotification(to: string, notice: InboundRequestNotice): Promise<void> {
+  const line = (label: string, value?: string | null) => (value ? `<p><strong>${label} :</strong> ${escapeHtml(value)}</p>` : '');
+  const adminUrl = `${env.FRONTEND_URL.replace(/\/$/, '')}/admin/requests`;
+
+  await send(
+    to,
+    `Nouvelle demande (${notice.kind}) — ${notice.name}`.replace(/[\r\n]+/g, ' '),
+    `${line('Nom', notice.name)}${line('Email', notice.email)}${line('Téléphone', notice.phone)}${line('Objet', notice.subject)}${line('Message', notice.message)}
+     <p><a href="${adminUrl}">Ouvrir dans le back-office</a></p>`,
   );
 }

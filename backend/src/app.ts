@@ -8,6 +8,11 @@ import { requireAuth } from '@/middleware/requireAuth';
 import { requireAccess, requirePermission } from '@/middleware/requirePermission';
 import { adminUsersRouter } from '@/modules/users/users.admin.routes';
 import { adminAuditRouter } from '@/modules/audit/audit.admin.routes';
+import { adminContactsRouter } from '@/modules/contacts/contacts.admin.routes';
+import { adminRequestsRouter } from '@/modules/requests/requests.admin.routes';
+import { adminNewsletterRouter } from '@/modules/newsletter/newsletter.admin.routes';
+import { adminDashboardRouter } from '@/modules/dashboard/dashboard.admin.routes';
+import { contactRequestsRouter, newsletterRouter } from '@/modules/crm/publicForms.routes';
 import { authRouter } from '@/modules/auth/auth.routes';
 import { therapistsRouter } from '@/modules/therapists/therapists.routes';
 import { adminTherapistsRouter } from '@/modules/therapists/therapists.admin.routes';
@@ -45,6 +50,8 @@ app.use('/api/therapists', therapistsRouter);
 app.use('/api/services', servicesRouter);
 app.use('/api/appointments', appointmentsRouter);
 app.use('/api/articles', articlesRouter);
+app.use('/api/contact-requests', contactRequestsRouter);
+app.use('/api/newsletter', newsletterRouter);
 
 // Toutes les routes /api/admin/* exigent d'être connecté ET d'avoir la permission du module — vérifié une seule fois
 // ici plutôt que route par route, impossible à oublier sur une nouvelle route admin.
@@ -54,5 +61,9 @@ app.use('/api/admin/appointments', requireAuth, requireAccess({ read: 'crm:read'
 app.use('/api/admin/articles', requireAuth, requireAccess({ read: 'content:read', write: 'content:write' }), adminArticlesRouter);
 app.use('/api/admin/users', requireAuth, requirePermission('users:manage'), adminUsersRouter);
 app.use('/api/admin/audit-logs', requireAuth, requirePermission('audit:read'), adminAuditRouter);
+app.use('/api/admin/contacts', requireAuth, requireAccess({ read: 'crm:read', write: 'crm:write' }), adminContactsRouter);
+app.use('/api/admin/requests', requireAuth, requireAccess({ read: 'crm:read', write: 'crm:write' }), adminRequestsRouter);
+app.use('/api/admin/newsletter', requireAuth, requirePermission('newsletter:manage'), adminNewsletterRouter);
+app.use('/api/admin/dashboard', requireAuth, requirePermission('content:read'), adminDashboardRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);
