@@ -49,6 +49,11 @@ export interface InboundRequestNotice {
   message?: string | null;
 }
 
+/** Objet du mail d'alerte : texte brut, sans saut de ligne (injection d'en-tête) ni balise issue du visiteur. */
+export function buildNotificationSubject(kind: string, visitorName: string): string {
+  return `Nouvelle demande (${kind}) — ${visitorName}`.replace(/[\r\n]+/g, ' ').replace(/[<>]/g, '');
+}
+
 /** Prévient l'équipe d'une demande reçue. Tout le contenu visiteur est échappé. */
 export async function sendInboundRequestNotification(to: string, notice: InboundRequestNotice): Promise<void> {
   const line = (label: string, value?: string | null) => (value ? `<p><strong>${label} :</strong> ${escapeHtml(value)}</p>` : '');
@@ -56,7 +61,7 @@ export async function sendInboundRequestNotification(to: string, notice: Inbound
 
   await send(
     to,
-    `Nouvelle demande (${notice.kind}) — ${notice.name}`.replace(/[\r\n]+/g, ' '),
+    buildNotificationSubject(notice.kind, notice.name),
     `${line('Nom', notice.name)}${line('Email', notice.email)}${line('Téléphone', notice.phone)}${line('Objet', notice.subject)}${line('Message', notice.message)}
      <p><a href="${adminUrl}">Ouvrir dans le back-office</a></p>`,
   );
