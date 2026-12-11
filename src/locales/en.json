@@ -435,7 +435,7 @@
     "eyebrow": "Contact",
     "title": "Contact us",
     "desc": "We are here to listen. Do not hesitate to contact us with any question.",
-    "requiredDesc": "Please provide your name and your message.",
+    "requiredDesc": "Please provide your name, your email and your message.",
     "sendErrorTitle": "Message not sent",
     "sendErrorDesc": "Your message could not be sent. Please try again later or call us at (+237) 657 751 413.",
     "sentTitle": "Message sent",

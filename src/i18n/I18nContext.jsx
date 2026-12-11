@@ -3,8 +3,10 @@ import fr from "@/locales/fr.json";
 import en from "@/locales/en.json";
 import pagesFr from "@/locales/pages.fr.json";
 import pagesEn from "@/locales/pages.en.json";
+import crmFr from "@/locales/crm.fr.json";
+import crmEn from "@/locales/crm.en.json";
 
-const translations = { fr: { ...fr, ...pagesFr }, en: { ...en, ...pagesEn } };
+const translations = { fr: { ...fr, ...pagesFr, ...crmFr }, en: { ...en, ...pagesEn, ...crmEn } };
 const STORAGE_KEY = "inaref_lang";
 const SUPPORTED = ["fr", "en"];
 

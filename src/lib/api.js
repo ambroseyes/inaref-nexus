@@ -23,8 +23,10 @@ export const getArticle = (id) => apiFetch(`/api/articles/${id}`).then(mapArticl
 
 export const insertAppointment = (data) =>
   apiFetch("/api/appointments", { method: "POST", body: toAppointmentInput(data) }).then(mapAppointment);
-export const insertContact = (data) => invoke("insert_contact", data);
-export const insertNewsletter = (email) => invoke("insert_newsletter", { email });
+/** Formulaire de contact : enregistre la demande côté serveur (fiche contact + demande entrante). */
+export const insertContact = ({ name, email, phone, subject, message, website }) =>
+  apiFetch("/api/contact-requests", { method: "POST", body: { name, email, phone, subject, message, website } });
+export const insertNewsletter = (email, website) => apiFetch("/api/newsletter", { method: "POST", body: { email, website } });
 
 // ── Admin ─────────────────────────────────────────────────────────────────────
 
@@ -32,8 +34,6 @@ export const adminGetAppointments = (filters = {}) => {
   const qs = filters.status ? `?status=${encodeURIComponent(filters.status)}` : "";
   return apiFetch(`/api/admin/appointments${qs}`).then((data) => data.map(mapAppointment));
 };
-export const adminGetContacts = (filters = {}) => invoke("list_contacts", {}, filters);
-export const adminGetNewsletter = () => invoke("list_newsletter");
 export const adminGetServices = () => invoke("list_services_admin");
 export const adminGetArticles = () => apiFetch("/api/admin/articles").then((data) => data.map(mapArticle));
 
@@ -41,7 +41,6 @@ export const adminGetArticles = () => apiFetch("/api/admin/articles").then((data
 // charges) — les autres `fields` éventuels sont ignorés plutôt que silencieusement acceptés.
 export const adminUpdateAppointment = (id, { status }) =>
   apiFetch(`/api/admin/appointments/${id}`, { method: "PATCH", body: { status } }).then(mapAppointment);
-export const adminUpdateContact = (id, fields) => invoke("update_contact", { id, ...fields });
 
 export const adminUpsertService = (data) => invoke("upsert_service", data);
 export const adminCreateArticle = (data) =>
@@ -49,10 +48,39 @@ export const adminCreateArticle = (data) =>
 export const adminUpdateArticle = (id, data) =>
   apiFetch(`/api/admin/articles/${id}`, { method: "PUT", body: toArticleInput(data) }).then(mapArticle);
 export const adminDeleteArticle = (id) => apiFetch(`/api/admin/articles/${id}`, { method: "DELETE" });
-export const adminDeleteNewsletter = (id) => invoke("delete_newsletter", { id });
 
 export const searchAll = (query, category) => invoke("search", { query, category });
-export const adminDashboardStats = () => invoke("dashboard_stats");
+
+// ── CRM & administration (admin, REST — contrat du backend, sans conversion de casse) ──────────
+
+/** Construit `?a=1&b=2` en ignorant les valeurs vides, pour ne pas envoyer de filtres inutiles. */
+function toQuery(params = {}) {
+  const search = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== "") search.set(key, String(value));
+  });
+  const qs = search.toString();
+  return qs ? `?${qs}` : "";
+}
+
+export const adminDashboard = () => apiFetch("/api/admin/dashboard");
+
+export const adminListContacts = (params) => apiFetch(`/api/admin/contacts${toQuery(params)}`);
+export const adminGetContact = (id) => apiFetch(`/api/admin/contacts/${id}`);
+export const adminCreateContact = (data) => apiFetch("/api/admin/contacts", { method: "POST", body: data });
+export const adminUpdateContact = (id, data) => apiFetch(`/api/admin/contacts/${id}`, { method: "PATCH", body: data });
+
+export const adminListRequests = (params) => apiFetch(`/api/admin/requests${toQuery(params)}`);
+export const adminUpdateRequest = (id, data) => apiFetch(`/api/admin/requests/${id}`, { method: "PATCH", body: data });
+
+export const adminListSubscribers = (params) => apiFetch(`/api/admin/newsletter${toQuery(params)}`);
+export const adminUpdateSubscriber = (id, data) => apiFetch(`/api/admin/newsletter/${id}`, { method: "PATCH", body: data });
+
+export const adminListUsers = (params) => apiFetch(`/api/admin/users${toQuery(params)}`);
+export const adminCreateUser = (data) => apiFetch("/api/admin/users", { method: "POST", body: data });
+export const adminUpdateUser = (id, data) => apiFetch(`/api/admin/users/${id}`, { method: "PATCH", body: data });
+
+export const adminListAuditLogs = (params) => apiFetch(`/api/admin/audit-logs${toQuery(params)}`);
 
 // ── Médecins (admin, REST) ──────────────────────────────────────────────────────
 export const adminGetTherapists = () => apiFetch("/api/admin/therapists").then((data) => data.map(mapTherapist));

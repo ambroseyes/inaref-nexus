@@ -14,7 +14,7 @@ import useSEO from "@/hooks/useSEO";
 export default function Contact() {
   const { t } = useI18n();
   useSEO({ title: t("contact.seo.title"), description: t("contact.seo.description"), canonical: "/contact" });
-  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "", website: "" });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
@@ -23,13 +23,13 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name || !form.message) {
+    if (!form.name || !form.email || !form.message) {
       toast({ title: t("ui.requiredTitle"), description: t("contact.requiredDesc"), variant: "destructive" });
       return;
     }
     setLoading(true);
     try {
-      await insertContact({ ...form, source: "Site web", status: "lead" });
+      await insertContact(form);
       setSubmitted(true);
     } catch {
       // Ne jamais afficher « envoyé » ni laisser le bouton figé quand l'envoi échoue : le visiteur doit le savoir.
@@ -83,6 +83,10 @@ export default function Contact() {
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-xs space-y-6">
+                {/* Piège à robots : invisible et hors tabulation pour un humain, le serveur ignore silencieusement toute soumission qui le remplit. */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                  <label>Website<input type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => update("website", e.target.value)} /></label>
+                </div>
                   <h2 className="font-heading text-2xl font-bold text-synapse-deep mb-2">{t("contact.formTitle")}</h2>
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div><Label className="font-body text-sm font-medium text-synapse-deep">{t("contact.name")}</Label><Input value={form.name} onChange={(e) => update("name", e.target.value)} placeholder={t("contact.namePlaceholder")} className="mt-1.5 rounded-xl h-12" /></div>
