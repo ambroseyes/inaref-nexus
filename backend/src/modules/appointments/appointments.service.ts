@@ -1,25 +1,44 @@
 import { prisma } from '@/lib/prisma';
 import { AppError } from '@/lib/AppError';
+import { notifyTeam, recordInbound, type IntakeInput } from '@/modules/crm/intake';
 import type { AppointmentStatus, Prisma } from '@prisma/client';
 
 import type { CreateAppointmentInput, UpdateAppointmentStatusInput } from './appointments.validation';
 
 
-export function createAppointment(input: CreateAppointmentInput) {
+export async function createAppointment(input: CreateAppointmentInput) {
   // `website` est le piège à robots (déjà vérifié vide par la validation) : ce n'est pas une colonne.
   const { website: _website, ...data } = input;
 
-  return prisma.appointment.create({
-    data: {
-      ...data,
-      // Prisma attend un vrai objet Date (ou une chaîne ISO complète avec l'heure) pour un
-      // champ DateTime — une simple chaîne "2026-07-02" fait planter son parseur.
-      preferredDate: data.preferredDate ? new Date(data.preferredDate) : undefined,
-    } as Prisma.AppointmentUncheckedCreateInput,
+  const intake: IntakeInput = {
+    kind: 'appointment',
+    name: data.patientName,
+    email: data.patientEmail,
+    phone: data.patientPhone,
+    source: 'appointment',
+    category: data.service,
+    subject: `Rendez-vous : ${data.service}`,
+    message: data.notes,
+  };
+
+  // Le rendez-vous et sa demande entrante sont enregistrés ensemble, ou pas du tout.
+  const appointment = await prisma.$transaction(async (tx) => {
+    const created = await tx.appointment.create({
+      data: {
+        ...data,
+        // Prisma attend un vrai objet Date (ou une chaîne ISO complète avec l'heure) pour un
+        // champ DateTime — une simple chaîne "2026-07-02" fait planter son parseur.
+        preferredDate: data.preferredDate ? new Date(data.preferredDate) : undefined,
+      } as Prisma.AppointmentUncheckedCreateInput,
+    });
+    await recordInbound(tx, { ...intake, appointmentId: created.id });
+
+    return created;
   });
+  await notifyTeam(intake);
+
+  return appointment;
 }
-
-
 
 export async function getAppointment(id: string) {
   const appointment = await prisma.appointment.findUnique({ where: { id } });

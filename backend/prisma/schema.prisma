@@ -29,7 +29,9 @@ model User {
   createdAt              DateTime  @default(now()) @map("created_at")
   updatedAt              DateTime  @updatedAt @map("updated_at")
 
-  auditLogs AuditLog[]
+  auditLogs        AuditLog[]
+  ownedContacts    Contact[]        @relation("ContactOwner")
+  assignedRequests InboundRequest[] @relation("RequestAssignee")
 
   @@map("users")
 }
@@ -160,6 +162,7 @@ model Appointment {
 
   serviceRef   Service?   @relation(fields: [serviceId], references: [id], onDelete: SetNull)
   therapistRef Therapist? @relation(fields: [therapistId], references: [id], onDelete: SetNull)
+  inboundRequests InboundRequest[]
 
   @@map("appointments")
 }
@@ -180,4 +183,104 @@ model AuditLog {
   @@index([userId])
   @@index([createdAt])
   @@map("audit_logs")
+}
+
+enum ContactType {
+  visitor
+  prospect
+  client
+  partner
+  supplier
+  institutional
+}
+
+enum RequestKind {
+  contact_form
+  appointment
+  newsletter
+}
+
+enum RequestStatus {
+  new
+  in_progress
+  processed
+  archived
+}
+
+enum SubscriberStatus {
+  subscribed
+  unsubscribed
+}
+
+// Fiche CRM. L'email n'est volontairement pas unique : les doublons sont détectés et signalés,
+// jamais fusionnés automatiquement. On archive (archivedAt) plutôt que de supprimer.
+model Contact {
+  id           String      @id @default(uuid())
+  type         ContactType @default(visitor)
+  name         String
+  email        String?
+  phone        String?
+  organization String?
+  position     String?
+  city         String?
+  country      String?
+  notes        String?     @db.Text
+  source       String      @default("manual")
+  ownerId      String?     @map("owner_id")
+  archivedAt   DateTime?   @map("archived_at")
+  createdAt    DateTime    @default(now()) @map("created_at")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+
+  owner       User?                  @relation("ContactOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  requests    InboundRequest[]
+  subscribers NewsletterSubscriber[]
+
+  @@index([email])
+  @@index([type])
+  @@index([ownerId])
+  @@index([archivedAt])
+  @@map("contacts")
+}
+
+// Toute demande reçue par un formulaire public. Rien n'est perdu : elle est enregistrée
+// avant toute notification et rattachée à une fiche contact.
+model InboundRequest {
+  id            String        @id @default(uuid())
+  kind          RequestKind
+  status        RequestStatus @default(new)
+  category      String?
+  subject       String?
+  message       String?       @db.Text
+  contactId     String?       @map("contact_id")
+  appointmentId String?       @map("appointment_id")
+  assignedToId  String?       @map("assigned_to_id")
+  handledAt     DateTime?     @map("handled_at")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+
+  contact     Contact?     @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  assignedTo  User?        @relation("RequestAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([kind])
+  @@index([contactId])
+  @@index([assignedToId])
+  @@index([createdAt])
+  @@map("inbound_requests")
+}
+
+model NewsletterSubscriber {
+  id             String           @id @default(uuid())
+  email          String           @unique
+  status         SubscriberStatus @default(subscribed)
+  source         String           @default("site")
+  contactId      String?          @map("contact_id")
+  subscribedAt   DateTime         @default(now()) @map("subscribed_at")
+  unsubscribedAt DateTime?        @map("unsubscribed_at")
+
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@map("newsletter_subscribers")
 }

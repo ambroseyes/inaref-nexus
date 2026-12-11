@@ -5,6 +5,9 @@ import { prisma } from '@/lib/prisma';
  * Base de test dédiée (inaref_nexus_test) — jamais la base de dev/prod.
  */
 export async function resetDb(): Promise<void> {
+  await prisma.inboundRequest.deleteMany();
+  await prisma.newsletterSubscriber.deleteMany();
+  await prisma.contact.deleteMany();
   await prisma.auditLog.deleteMany();
   await prisma.appointment.deleteMany();
   await prisma.therapistService.deleteMany();

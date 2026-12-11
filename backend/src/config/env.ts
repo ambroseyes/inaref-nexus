@@ -19,6 +19,8 @@ const envSchema = z
   MAIL_PASSWORD: z.string().optional(),
   MAIL_FROM: z.string().default('INAREF Nexus <no-reply@inaref.com>'),
   MAIL_DRIVER: z.enum(['log', 'smtp']).default('log'),
+  // Adresse qui reçoit un email à chaque demande entrante (contact, rendez-vous, newsletter). Vide = pas d'email.
+  NOTIFY_EMAIL: z.string().email().optional(),
   // Renvoie le message brut des erreurs inattendues dans la réponse HTTP (diagnostic uniquement).
   // Ignoré en production. Désactivé par défaut : ces messages peuvent révéler des chemins, des
   // noms d'hôte ou des requêtes internes à n'importe quel visiteur.
