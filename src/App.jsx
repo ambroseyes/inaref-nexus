@@ -58,6 +58,9 @@ import AdminContacts from '@/pages/admin/Contacts';
 import AdminArticles from '@/pages/admin/Articles';
 import AdminDoctors from '@/pages/admin/Doctors';
 import AdminNewsletter from '@/pages/admin/Newsletter';
+import AdminRequests from '@/pages/admin/Requests';
+import AdminTeam from '@/pages/admin/Team';
+import RequirePermission from '@/components/admin/RequirePermission';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -136,12 +139,22 @@ const AuthenticatedApp = () => {
       {/* Admin routes — protected by AdminGuard (backend session check) */}
       <Route element={<AdminGuard />}>
         <Route element={<AdminLayout />}>
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/rendez-vous" element={<AdminAppointments />} />
-          <Route path="/admin/contacts" element={<AdminContacts />} />
-          <Route path="/admin/articles" element={<AdminArticles />} />
-          <Route path="/admin/medecins" element={<AdminDoctors />} />
-          <Route path="/admin/newsletter" element={<AdminNewsletter />} />
+          <Route element={<RequirePermission permission="content:read" />}>
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/articles" element={<AdminArticles />} />
+            <Route path="/admin/medecins" element={<AdminDoctors />} />
+          </Route>
+          <Route element={<RequirePermission permission="crm:read" />}>
+            <Route path="/admin/demandes" element={<AdminRequests />} />
+            <Route path="/admin/rendez-vous" element={<AdminAppointments />} />
+            <Route path="/admin/contacts" element={<AdminContacts />} />
+          </Route>
+          <Route element={<RequirePermission permission="newsletter:manage" />}>
+            <Route path="/admin/newsletter" element={<AdminNewsletter />} />
+          </Route>
+          <Route element={<RequirePermission permission="users:manage" />}>
+            <Route path="/admin/equipe" element={<AdminTeam />} />
+          </Route>
         </Route>
       </Route>
 

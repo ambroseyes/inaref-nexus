@@ -1,23 +1,28 @@
 import React, { useState } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Calendar, Users, FileText, UserCog, Mail, Menu, X, ExternalLink, LogOut } from "lucide-react";
+import { LayoutDashboard, Calendar, Users, FileText, UserCog, Mail, Menu, X, ExternalLink, LogOut, Inbox, ShieldCheck } from "lucide-react";
 import { useI18n } from "@/i18n/I18nContext";
 import { useAuth } from "@/lib/AuthContext";
+import { hasPermission } from "@/lib/permissions";
 
 export default function AdminLayout() {
   const { t } = useI18n();
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
 
-  const navItems = [
-    { path: "/admin", icon: LayoutDashboard, label: t("admin.nav.dashboard"), exact: true },
-    { path: "/admin/rendez-vous", icon: Calendar, label: t("admin.nav.appointments") },
-    { path: "/admin/contacts", icon: Users, label: t("admin.nav.contacts") },
-    { path: "/admin/articles", icon: FileText, label: t("admin.nav.articles") },
-    { path: "/admin/medecins", icon: UserCog, label: t("admin.nav.doctors") },
-    { path: "/admin/newsletter", icon: Mail, label: t("admin.nav.newsletter") },
+  // Le menu n'affiche que ce que le rôle peut ouvrir (le serveur re-vérifie chaque appel).
+  const allNavItems = [
+    { path: "/admin", icon: LayoutDashboard, label: t("admin.nav.dashboard"), exact: true, permission: "content:read" },
+    { path: "/admin/demandes", icon: Inbox, label: t("crm.nav.requests"), permission: "crm:read" },
+    { path: "/admin/rendez-vous", icon: Calendar, label: t("admin.nav.appointments"), permission: "crm:read" },
+    { path: "/admin/contacts", icon: Users, label: t("admin.nav.contacts"), permission: "crm:read" },
+    { path: "/admin/newsletter", icon: Mail, label: t("admin.nav.newsletter"), permission: "newsletter:manage" },
+    { path: "/admin/articles", icon: FileText, label: t("admin.nav.articles"), permission: "content:read" },
+    { path: "/admin/medecins", icon: UserCog, label: t("admin.nav.doctors"), permission: "content:read" },
+    { path: "/admin/equipe", icon: ShieldCheck, label: t("crm.nav.team"), permission: "users:manage" },
   ];
+  const navItems = allNavItems.filter((item) => hasPermission(user?.role, item.permission));
 
   const isActive = (item) => item.exact ? location.pathname === item.path : location.pathname.startsWith(item.path);
 

@@ -1,90 +1,131 @@
-import React, { useState, useEffect } from "react";
-import { adminGetNewsletter, adminDeleteNewsletter } from "@/lib/api";
-import { Mail, Search, Trash2, Download } from "lucide-react";
+import React, { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useAdminMutation } from "@/hooks/useAdminMutation";
+import { Mail, Search, Download } from "lucide-react";
+import moment from "moment";
+import { adminListSubscribers, adminUpdateSubscriber } from "@/lib/api";
+import { useI18n } from "@/i18n/I18nContext";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
-import moment from "moment";
-import { useI18n } from "@/i18n/I18nContext";
+import QueryState from "@/components/admin/QueryState";
+import Pagination from "@/components/admin/Pagination";
+
+const PER_PAGE = 25;
+const STATUSES = ["subscribed", "unsubscribed"];
+const STATUS_COLORS = { subscribed: "bg-emerald-100 text-emerald-700", unsubscribed: "bg-gray-100 text-gray-600" };
+
+/** Échappe une cellule CSV et neutralise les formules (=, +, -, @) pour éviter l'injection dans un tableur. */
+function csvCell(value) {
+  const text = String(value ?? "");
+  const safe = /^[=+\-@]/.test(text) ? `'${text}` : text;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
 
 export default function AdminNewsletter() {
   const { t, locale } = useI18n();
   moment.locale(locale === "en" ? "en-gb" : "fr");
-  const [subscribers, setSubscribers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
   const { toast } = useToast();
+  const queryClient = useQueryClient();
 
-  const load = () => adminGetNewsletter().then((d) => { setSubscribers(d || []); setLoading(false); }).catch(() => setLoading(false));
-  useEffect(() => { load(); }, []);
+  const [search, setSearch] = useState("");
+  const [status, setStatus] = useState("all");
+  const [page, setPage] = useState(1);
+  const q = useDebouncedValue(search.trim());
 
-  const remove = async (id) => { if (!confirm(t("admin.newsletter.confirmDelete"))) return; await adminDeleteNewsletter(id); toast({ title: t("admin.newsletter.deleted") }); load(); };
+  const query = useQuery({
+    queryKey: ["subscribers", { q, status, page }],
+    queryFn: () => adminListSubscribers({ q, status: status === "all" ? "" : status, page, perPage: PER_PAGE }),
+    placeholderData: (previous) => previous,
+  });
 
-  const exportCSV = () => {
-    const csv = ["Email,Date"].concat(subscribers.map((s) => `${s.email},${s.subscribed_at || s.created_at}`)).join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a"); a.href = url; a.download = "newsletter_inaref.csv"; a.click(); URL.revokeObjectURL(url);
+  const update = useAdminMutation({
+    mutationFn: ({ id, nextStatus }) => adminUpdateSubscriber(id, { status: nextStatus }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["subscribers"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      toast({ title: t("crm.newsletter.updated") });
+    },
+    onError: (error) => toast({ title: t("crm.common.saveError"), description: error.message, variant: "destructive" }),
+  });
+
+  const toggle = (subscriber) => {
+    const unsubscribing = subscriber.status === "subscribed";
+    const question = unsubscribing ? t("crm.newsletter.confirmUnsubscribe") : t("crm.newsletter.confirmResubscribe");
+    if (!window.confirm(question)) return;
+    update.mutate({ id: subscriber.id, nextStatus: unsubscribing ? "unsubscribed" : "subscribed" });
   };
 
-  const filtered = subscribers.filter((s) => !search || s.email.toLowerCase().includes(search.toLowerCase()));
-  const active = subscribers.filter((s) => s.is_active !== false);
+  const subscribers = query.data?.data ?? [];
 
-  const stats = [
-    { label: t("admin.newsletter.totalLabel"), value: subscribers.length, color: "bg-blue-50 text-blue-700" },
-    { label: t("admin.newsletter.activeLabel"), value: active.length, color: "bg-emerald-50 text-emerald-700" },
-    { label: t("admin.newsletter.monthLabel"), value: subscribers.filter((s) => moment(s.subscribed_at || s.created_at).isAfter(moment().startOf("month"))).length, color: "bg-violet-50 text-violet-700" },
-  ];
+  const exportCsv = () => {
+    const rows = [["Email", "Date", "Status"], ...subscribers.map((s) => [s.email, s.subscribedAt, s.status])];
+    const csv = rows.map((row) => row.map(csvCell).join(",")).join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "newsletter_inaref.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-heading text-xl font-bold text-synapse-deep">{t("admin.newsletter.title")}</h2>
-          <p className="text-gray-500 text-sm font-body">{t("admin.newsletter.total", { n: subscribers.length })}</p>
+          <h2 className="font-heading text-xl font-bold text-synapse-deep">{t("crm.newsletter.title")}</h2>
+          {query.data && <p className="text-gray-500 text-sm font-body">{t("crm.newsletter.total", { n: subscribers.length })}</p>}
         </div>
-        <Button onClick={exportCSV} variant="outline" className="rounded-xl font-body text-sm"><Download className="w-4 h-4 mr-1.5" /> {t("admin.newsletter.export")}</Button>
+        <Button onClick={exportCsv} disabled={subscribers.length === 0} variant="outline" className="rounded-xl font-body text-sm">
+          <Download className="w-4 h-4 mr-1.5" /> {t("crm.newsletter.export")}
+        </Button>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
-        {stats.map((stat, i) => (
-          <div key={i} className="bg-white rounded-2xl border border-gray-100 shadow-xs p-4 text-center">
-            <p className={`text-2xl font-heading font-bold ${stat.color.split(" ")[1]}`}>{stat.value}</p>
-            <p className="text-gray-500 text-xs font-body mt-1">{stat.label}</p>
-          </div>
-        ))}
+      <div className="flex flex-col sm:flex-row gap-3">
+        <div className="relative flex-1 max-w-sm">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" aria-hidden="true" />
+          <Input aria-label={t("crm.common.search")} placeholder={t("crm.newsletter.searchPlaceholder")} value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} className="pl-9 rounded-xl" />
+        </div>
+        <Select value={status} onValueChange={(value) => { setStatus(value); setPage(1); }}>
+          <SelectTrigger className="w-full sm:w-48 rounded-xl" aria-label={t("crm.newsletter.headerStatus")}><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">{t("crm.newsletter.allStatuses")}</SelectItem>
+            {STATUSES.map((value) => <SelectItem key={value} value={value}>{t(`crm.newsletter.statuses.${value}`)}</SelectItem>)}
+          </SelectContent>
+        </Select>
       </div>
 
-      <div className="relative max-w-sm"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" /><Input placeholder={t("admin.newsletter.searchPlaceholder")} value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9 rounded-xl" /></div>
-
-      {loading ? (
-        <div className="flex justify-center py-16"><div className="w-7 h-7 border-4 border-gray-200 border-t-synapse-deep rounded-full animate-spin" /></div>
-      ) : (
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
+      <QueryState query={query} isEmpty={subscribers.length === 0} emptyLabel={t("crm.newsletter.empty")}>
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-x-auto">
           <table className="w-full">
             <thead className="bg-gray-50 border-b border-gray-100">
               <tr>
-                <th className="text-left px-5 py-3 text-xs font-medium text-gray-500 font-body">{t("admin.newsletter.headerEmail")}</th>
-                <th className="text-left px-5 py-3 text-xs font-medium text-gray-500 font-body">{t("admin.newsletter.headerDate")}</th>
-                <th className="text-left px-5 py-3 text-xs font-medium text-gray-500 font-body">{t("admin.newsletter.headerStatus")}</th>
-                <th className="px-5 py-3" />
+                <th scope="col" className="text-left px-5 py-3 text-xs font-medium text-gray-500 font-body">{t("crm.newsletter.headerEmail")}</th>
+                <th scope="col" className="text-left px-5 py-3 text-xs font-medium text-gray-500 font-body">{t("crm.newsletter.headerDate")}</th>
+                <th scope="col" className="text-left px-5 py-3 text-xs font-medium text-gray-500 font-body">{t("crm.newsletter.headerStatus")}</th>
+                <th scope="col" className="px-5 py-3"><span className="sr-only">{t("crm.common.edit")}</span></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
-              {filtered.length === 0 ? (
-                <tr><td colSpan={4} className="text-center py-12 text-gray-400 font-body">{t("admin.newsletter.empty")}</td></tr>
-              ) : filtered.map((s) => (
-                <tr key={s.id} className="hover:bg-gray-50 transition-colors">
-                  <td className="px-5 py-3"><div className="flex items-center gap-2"><Mail className="w-4 h-4 text-synapse-spark" /><span className="text-sm text-synapse-deep font-body">{s.email}</span></div></td>
-                  <td className="px-5 py-3 text-xs text-gray-400 font-body">{moment(s.subscribed_at || s.created_at).format("DD/MM/YYYY")}</td>
-                  <td className="px-5 py-3"><span className="text-xs px-2 py-0.5 rounded-full font-body bg-emerald-100 text-emerald-700">{t("admin.newsletter.activeBadge")}</span></td>
-                  <td className="px-5 py-3 text-right"><button onClick={() => remove(s.id)} className="w-7 h-7 rounded-lg hover:bg-red-50 flex items-center justify-center ml-auto"><Trash2 className="w-3.5 h-3.5 text-red-400" /></button></td>
+              {subscribers.map((subscriber) => (
+                <tr key={subscriber.id} className="hover:bg-gray-50 transition-colors">
+                  <td className="px-5 py-3"><span className="flex items-center gap-2 text-sm text-synapse-deep font-body"><Mail className="w-4 h-4 text-synapse-spark" aria-hidden="true" />{subscriber.email}</span></td>
+                  <td className="px-5 py-3 text-xs text-gray-500 font-body">{moment(subscriber.subscribedAt).format("DD/MM/YYYY")}</td>
+                  <td className="px-5 py-3"><span className={`text-xs px-2 py-0.5 rounded-full font-body ${STATUS_COLORS[subscriber.status]}`}>{t(`crm.newsletter.statuses.${subscriber.status}`)}</span></td>
+                  <td className="px-5 py-3 text-right">
+                    <Button size="sm" variant="outline" className="rounded-lg h-8 text-xs" disabled={update.isPending} onClick={() => toggle(subscriber)}>
+                      {subscriber.status === "subscribed" ? t("crm.newsletter.unsubscribe") : t("crm.newsletter.resubscribe")}
+                    </Button>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
+          <div className="px-5 pb-3"><Pagination meta={query.data?.meta} onPage={setPage} /></div>
         </div>
-      )}
+      </QueryState>
     </div>
   );
 }

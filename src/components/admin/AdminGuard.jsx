@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import * as authApi from "@/lib/authApi";
+import { isStaffRole } from "@/lib/permissions";
 
 export default function AdminGuard() {
   const [status, setStatus] = useState("loading"); // loading | authed | unauthed
@@ -8,7 +9,7 @@ export default function AdminGuard() {
   useEffect(() => {
     authApi.me()
       .then(({ user }) => {
-        if (user && user.role === "admin") setStatus("authed");
+        if (user && isStaffRole(user.role)) setStatus("authed");
         else setStatus("unauthed");
       })
       .catch(() => setStatus("unauthed")); // fail-closed : toute erreur = accès refusé
