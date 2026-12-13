@@ -24,6 +24,10 @@ import { articlesRouter } from '@/modules/articles/articles.routes';
 import { adminAppointmentsRouter } from '@/modules/appointments/appointments.admin.routes';
 import { adminArticlesRouter } from '@/modules/articles/articles.admin.routes';
 import { searchRouter } from '@/modules/search/search.routes';
+import { prisma } from '@/lib/prisma';
+
+const HEALTH_TIMEOUT_MS = 2000;
+
 export const app = express();
 
 // Derrière un reverse proxy, req.ip doit venir de X-Forwarded-For (limites de débit par IP) : le nombre de
@@ -42,7 +46,23 @@ app.use(
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 
-app.get('/up', (_req, res) => res.json({ status: 'ok' }));
+// Santé : vérifie que la base répond (SELECT 1, délai court). Aucun détail d'erreur n'est renvoyé.
+app.get('/up', async (_req, res) => {
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    await Promise.race([
+      prisma.$queryRaw`SELECT 1`,
+      new Promise((_resolve, reject) => {
+        timer = setTimeout(() => reject(new Error('timeout')), HEALTH_TIMEOUT_MS);
+      }),
+    ]);
+    res.json({ status: 'ok' });
+  } catch {
+    res.status(503).json({ status: 'unavailable' });
+  } finally {
+    clearTimeout(timer);
+  }
+});
 // Fichiers publics : pas de fichiers cachés, pas de listing, pas d'interprétation du type par le navigateur.
 app.use('/storage', express.static('storage', { dotfiles: 'deny', index: false, redirect: false }));
 
