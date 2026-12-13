@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { searchAll } from "@/lib/api";
 import { Search, FileText, Stethoscope, User, ArrowRight, BookOpen } from "lucide-react";
@@ -19,6 +19,8 @@ export default function SearchResults() {
   const [activeCategory, setActiveCategory] = useState("Tous");
   const [results, setResults] = useState({ services: [], therapists: [], articles: [] });
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const latestRequest = useRef(0);
 
   useEffect(() => {
     if (!query || query.length < 2) return;
@@ -33,15 +35,17 @@ export default function SearchResults() {
   });
 
   const runSearch = async (q, cat) => {
-    if (!q || q.length < 2) return;
+    if (!q || q.trim().length < 2) return;
+    const requestId = ++latestRequest.current; // seule la dernière requête met à jour l'écran
     setLoading(true);
+    setError(null);
     try {
       const data = await searchAll(q, cat);
-      setResults(data || { services: [], therapists: [], articles: [] });
-    } catch {
-      setResults({ services: [], therapists: [], articles: [] });
+      if (requestId === latestRequest.current) setResults(data);
+    } catch (err) {
+      if (requestId === latestRequest.current) setError(err);
     }
-    setLoading(false);
+    if (requestId === latestRequest.current) setLoading(false);
   };
 
   useEffect(() => {
@@ -90,6 +94,11 @@ export default function SearchResults() {
           <div className="text-center py-20"><Search className="w-16 h-16 text-synapse-slate/20 mx-auto mb-4" aria-hidden="true" /><p className="text-synapse-slate font-body text-lg">{t("search.enterKeyword")}</p></div>
         ) : loading ? (
           <div className="text-center py-20"><div className="w-8 h-8 border-4 border-synapse-linen border-t-synapse-deep rounded-full animate-spin mx-auto" role="status" aria-label={t("common.loading")} /></div>
+        ) : error ? (
+          <div className="text-center py-20" role="alert">
+            <p className="text-synapse-slate font-body text-lg">{error.status === 429 ? t("searchState.tooManyRequests") : t("searchState.error")}</p>
+            <Button type="button" onClick={() => runSearch(query, activeCategory)} className="mt-6 bg-synapse-deep text-white rounded-full px-6">{t("searchState.retry")}</Button>
+          </div>
         ) : (
           <>
             <p className="text-synapse-slate font-body mb-8 text-sm" aria-live="polite">{t("search.resultsCount", { total })} <strong className="text-synapse-deep">"{query}"</strong></p>

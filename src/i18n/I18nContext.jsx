@@ -5,6 +5,8 @@ import pagesFr from "@/locales/pages.fr.json";
 import pagesEn from "@/locales/pages.en.json";
 import crmFr from "@/locales/crm.fr.json";
 import crmEn from "@/locales/crm.en.json";
+import searchFr from "@/locales/search.fr.json";
+import searchEn from "@/locales/search.en.json";
 
 import newsletterFr from "@/locales/newsletter.fr.json";
 import newsletterEn from "@/locales/newsletter.en.json";

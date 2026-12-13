@@ -1,0 +1,7 @@
+{
+  "searchState": {
+    "error": "La recherche a échoué. Vérifiez votre connexion puis réessayez.",
+    "tooManyRequests": "Trop de recherches en peu de temps. Patientez un instant puis réessayez.",
+    "retry": "Réessayer"
+  }
+}
