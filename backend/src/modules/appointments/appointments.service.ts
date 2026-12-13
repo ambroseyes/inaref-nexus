@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { prisma } from '@/lib/prisma';
 import { AppError } from '@/lib/AppError';
 import { notifyTeam, recordInbound, type IntakeInput } from '@/modules/crm/intake';
@@ -5,6 +6,28 @@ import type { AppointmentStatus, Prisma } from '@prisma/client';
 
 import type { CreateAppointmentInput, UpdateAppointmentStatusInput } from './appointments.validation';
 
+
+/** Réponse factice (même forme qu'un rendez-vous créé) renvoyée aux robots ; rien n'est écrit en base. */
+export function buildDecoyAppointment(input: CreateAppointmentInput) {
+  const now = new Date();
+
+  return {
+    id: randomUUID(),
+    patientName: input.patientName,
+    patientPhone: input.patientPhone,
+    patientEmail: input.patientEmail ?? null,
+    civility: input.civility ?? null,
+    service: input.service,
+    serviceId: input.serviceId ?? null,
+    therapistId: input.therapistId ?? null,
+    preferredDate: input.preferredDate ? new Date(input.preferredDate) : null,
+    preferredTimeSlot: input.preferredTimeSlot ?? null,
+    notes: input.notes ?? null,
+    status: 'pending' as const,
+    createdAt: now,
+    updatedAt: now,
+  };
+}
 
 export async function createAppointment(input: CreateAppointmentInput) {
   // `website` est le piège à robots (déjà vérifié vide par la validation) : ce n'est pas une colonne.
