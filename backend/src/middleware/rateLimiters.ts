@@ -59,3 +59,13 @@ export const publicWriteLimiter = rateLimit({
   keyGenerator: (req: Request) => ipKeyGenerator(req.ip ?? 'unknown'),
   message: jsonRateLimitMessage,
 });
+
+// Recherche publique : lecture seule mais interrogée à la frappe (avec anti-rebond côté UI) ; 30 req / 60s par IP.
+export const searchLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req: Request) => ipKeyGenerator(req.ip ?? 'unknown'),
+  message: jsonRateLimitMessage,
+});
