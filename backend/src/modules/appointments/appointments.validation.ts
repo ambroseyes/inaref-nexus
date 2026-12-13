@@ -9,7 +9,7 @@ function isRealCalendarDate(value: string): boolean {
 
 export const createAppointmentSchema= z.object({
   patientName: z.string().min(1).max(120),
-  patientPhone: z.string().regex(/^[0-9\s+\-()]{6,30}$/),
+  patientPhone: z.string().regex(/^[0-9\s+\-()]{6,30}$/, 'Numéro de téléphone invalide (6 à 30 caractères : chiffres, espaces, +, -, parenthèses).'),
   patientEmail: z.email().max(255).nullish(),
   civility: z.enum([ 'M', 'Mme', 'Mx', 'Mlle', 'Dr', 'Prof']).nullish(),
   service: z.string().min(1).max(200),

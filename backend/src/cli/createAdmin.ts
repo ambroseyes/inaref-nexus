@@ -29,10 +29,19 @@ async function prompt(question: string, hidden = false): Promise<string> {
     return answer;
   }
 
-  // readline n'a pas d'option "mot de passe masqué" native simple : on accepte l'affichage
-  // en clair dans ce contexte CLI local (pas une UI web), c'est un compromis assumé.
+  // Saisie masquée : on coupe l'écho des caractères tapés (readline n'a pas d'option native).
+  const out = rl as unknown as { _writeToOutput: (text: string) => void };
+  const write = out._writeToOutput.bind(rl);
+  let prompted = false;
+  out._writeToOutput = (text: string) => {
+    if (!prompted) {
+      prompted = true;
+      write(text);
+    }
+  };
   const answer = await rl.question(question);
   rl.close();
+  process.stdout.write('\n');
   return answer;
 }
 
@@ -58,8 +67,10 @@ async function main() {
     return;
   }
 
-  if (!password) {
-    password = await prompt('Mot de passe (min. 8 caractères) : ', true);
+  if (password) {
+    console.warn('Attention : un mot de passe passé en argument reste visible dans l\'historique du shell et la liste des processus. Préférez le mode interactif.');
+  } else {
+    password = await prompt(`Mot de passe (min. ${PASSWORD_MIN_LENGTH} caractères) : `, true);
   }
 
   const result = credentialsSchema.safeParse({ email, password });
