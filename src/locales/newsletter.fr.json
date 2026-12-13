@@ -6,7 +6,7 @@
     "confirm": "Me désinscrire",
     "loading": "Désinscription en cours…",
     "successTitle": "Désinscription prise en compte",
-    "successBody": "Vous ne recevrez plus notre newsletter. Si vous avez cliqué par erreur, vous pouvez vous réinscrire depuis le site.",
+    "successBody": "Vous ne recevrez plus notre newsletter. Si vous avez cliqué par erreur, contactez notre équipe : nous vous réinscrirons.",
     "errorTitle": "La désinscription a échoué",
     "errorGeneric": "Une erreur est survenue. Rien n'a pu être confirmé : merci de réessayer dans un instant.",
     "retry": "Réessayer",
