@@ -22,8 +22,9 @@ export default function SearchResults() {
   const [error, setError] = useState(null);
   const latestRequest = useRef(0);
 
+  // Seul déclencheur de recherche : l'état (query, activeCategory), initialisé depuis ?q=, modifié par la saisie et les filtres.
   useEffect(() => {
-    if (!query || query.length < 2) return;
+    if (!query || query.trim().length < 2) return;
     const timer = setTimeout(() => { runSearch(query, activeCategory); }, 350);
     return () => clearTimeout(timer);
   }, [query, activeCategory]);
@@ -48,13 +49,8 @@ export default function SearchResults() {
     if (requestId === latestRequest.current) setLoading(false);
   };
 
-  useEffect(() => {
-    const q = searchParams.get("q");
-    if (q) { setQuery(q); runSearch(q, activeCategory); }
-  }, []);
-
-  const handleSearch = (e) => { e.preventDefault(); setSearchParams({ q: query }); runSearch(query, activeCategory); };
-  const handleCategory = (cat) => { setActiveCategory(cat); if (query.length >= 2) runSearch(query, cat); };
+  // La soumission reflète seulement la requête dans l'URL ; la recherche est lancée par l'effet temporisé.
+  const handleSearch = (e) => { e.preventDefault(); setSearchParams({ q: query }); };
 
   const categoryLabels = t("search.categories");
   const staticConditions = t("search.staticConditions").map((c, i) => ({ ...c, path: CONDITION_PATHS[i] }));
@@ -80,9 +76,9 @@ export default function SearchResults() {
             <Button type="submit" className="bg-synapse-spark hover:bg-synapse-spark/90 text-synapse-deep font-semibold rounded-full px-6 h-12 shrink-0">{t("search.searchButton")}</Button>
           </form>
           {query.length >= 2 && (
-            <div className="flex flex-wrap gap-2 mt-5 justify-center" role="group" aria-label="Filter by category">
+            <div className="flex flex-wrap gap-2 mt-5 justify-center" role="group" aria-label={t("searchState.filterByCategory")}>
               {categoryKeys.map((c) => (
-                <button key={c} onClick={() => handleCategory(c)} className={`px-4 py-1.5 rounded-full text-sm font-body font-medium transition-colors ${activeCategory === c ? "bg-white text-synapse-deep" : "bg-white/10 text-white/80 hover:bg-white/20"}`}>{categoryLabels[c]}</button>
+                <button key={c} onClick={() => setActiveCategory(c)} className={`px-4 py-1.5 rounded-full text-sm font-body font-medium transition-colors ${activeCategory === c ? "bg-white text-synapse-deep" : "bg-white/10 text-white/80 hover:bg-white/20"}`}>{categoryLabels[c]}</button>
               ))}
             </div>
           )}
