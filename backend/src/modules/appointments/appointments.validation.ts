@@ -23,7 +23,8 @@ export const createAppointmentSchema= z.object({
     .nullish(),
   preferredTimeSlot: z.string().max(50).nullish(),
   // Piège à robots : champ invisible pour les humains, que le formulaire laisse vide. Rempli = robot.
-  website: z.string().max(0).optional(),
+  // Il n'est pas refusé ici (une erreur révélerait le piège) : le contrôleur feint le succès sans rien enregistrer.
+  website: z.string().max(200).optional(),
   notes: z.string().max(2000).nullish(),
 });
 

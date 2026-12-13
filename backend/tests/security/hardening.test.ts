@@ -106,11 +106,15 @@ describe('rendez-vous publics : validation', () => {
     expect(result.success).toBe(false);
   });
 
-  it('refuse (et n’enregistre rien) quand le champ piège à robots est rempli', async () => {
+  it('feint le succès face aux robots (champ piège rempli) sans rien enregistrer', async () => {
     const res = await request(app).post('/api/appointments').send({ ...valide, website: 'http://spam.example' });
 
-    expect(res.status).toBe(422);
+    expect(res.status).toBe(201);
+    expect(res.body.id).toEqual(expect.any(String));
+    expect(res.body.website).toBeUndefined();
     expect(await prisma.appointment.count()).toBe(0);
+    expect(await prisma.inboundRequest.count()).toBe(0);
+    expect(await prisma.contact.count()).toBe(0);
   });
 
   it('accepte le champ piège vide, sans le passer à la base', async () => {
