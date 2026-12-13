@@ -1,5 +1,6 @@
 // Client partagé : Prisma 7 exige un driver adapter, configuré une seule fois dans src/lib/prisma.ts.
 import { prisma } from '../src/lib/prisma';
+import { seedRefusal } from '../src/lib/seedGuard';
 
 // Données réelles reprises de l'ancien site https://centre.inaref.com (nos-services/, nos-therapeutes/).
 // Les pages détail de services n'ont pas de description rédigée sur le site source — laissée
@@ -58,6 +59,9 @@ const THERAPISTS = [
 ];
 
 async function main() {
+  const refusal = seedRefusal(process.env.NODE_ENV, process.env.ALLOW_PRODUCTION_SEED);
+  if (refusal) throw new Error(refusal);
+
   console.log('Nettoyage des tables...');
   await prisma.therapistService.deleteMany();
   await prisma.therapist.deleteMany();
