@@ -43,8 +43,6 @@ import Partners from '@/pages/Partners';
 import PatientRights from '@/pages/PatientRights';
 
 // Auth pages
-import Login from '@/pages/Login';
-import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
 import NewsletterUnsubscribe from '@/pages/NewsletterUnsubscribe';
@@ -89,8 +87,8 @@ const AuthenticatedApp = () => {
   return (
     <Routes>
       {/* Auth routes */}
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<Navigate to="/admin/login" replace />} />
+      <Route path="/register" element={<Navigate to="/admin/login" replace />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/newsletter/desinscription" element={<NewsletterUnsubscribe />} />

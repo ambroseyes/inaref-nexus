@@ -159,7 +159,7 @@ export const REDIRECT_MAP = {
 
   // WP admin / system paths → redirect away
   "/wp-admin": "/",
-  "/wp-login.php": "/login",
+  "/wp-login.php": "/admin/login",
   "/wp-content": "/",
   "/wp-json": "/",
   "/feed": "/",

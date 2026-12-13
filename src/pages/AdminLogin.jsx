@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,7 +13,7 @@ export default function AdminLogin() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
+  const passwordReset = useLocation().state?.passwordReset === true;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -38,7 +38,8 @@ export default function AdminLogin() {
         </div>
 
         <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-xs space-y-5">
-          {error && <div className="p-3 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm font-body">{error}</div>}
+          {passwordReset && !error && <div role="status" className="p-3 rounded-xl bg-green-50 border border-green-100 text-green-700 text-sm font-body">{t("admin.login.resetSuccess")}</div>}
+          {error && <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm font-body">{error}</div>}
           <div>
             <Label className="font-body text-sm font-medium text-synapse-deep">{t("admin.login.email")}</Label>
             <div className="relative mt-1.5">
@@ -56,6 +57,9 @@ export default function AdminLogin() {
           <Button type="submit" disabled={loading} className="w-full h-12 bg-synapse-deep hover:bg-synapse-deep/90 rounded-xl font-body">
             {loading ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> {t("admin.login.submitting")}</> : t("admin.login.submit")}
           </Button>
+          <p className="text-center text-sm font-body">
+            <Link to="/forgot-password" className="text-synapse-slate hover:text-synapse-deep underline">{t("admin.login.forgot")}</Link>
+          </p>
         </form>
 
         <p className="text-center text-xs text-synapse-slate/50 mt-6 font-body">{t("admin.login.note")}</p>
