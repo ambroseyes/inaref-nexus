@@ -32,6 +32,12 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
     });
   }
 
+  // Clé étrangère inexistante (ex. serviceId/therapistId inconnu) : erreur du client, pas du serveur.
+  // Le nom de la contrainte reste côté journaux.
+  if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2003') {
+    return res.status(422).json({ message: 'Une ressource référencée est introuvable.' });
+  }
+
   // Ne jamais renvoyer le détail d'une erreur inattendue au client (fuite d'infos internes) :
   // il reste dans les journaux. Seul DEBUG_ERRORS=true l'expose, et jamais en production.
   console.error(err);
