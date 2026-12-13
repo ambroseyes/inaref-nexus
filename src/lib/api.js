@@ -6,8 +6,7 @@
 import { apiFetch } from "@/lib/apiClient";
 import { mapService, mapTherapist, toTherapistInput, mapAppointment, toAppointmentInput, mapArticle, toArticleInput } from "@/lib/mappers";
 
-// TODO: brancher ces domaines une fois le backend correspondant prêt (rendez-vous, articles,
-// contacts, newsletter, recherche...).
+// TODO: la recherche (searchAll) n'est pas encore branchée sur le backend.
 /** @returns {Promise<any>} Rejette tant que le backend correspondant n'est pas branché. */
 async function invoke(action, payload = {}, filters = {}) {
   throw new Error("Backend non configuré");
@@ -34,7 +33,6 @@ export const adminGetAppointments = (filters = {}) => {
   const qs = filters.status ? `?status=${encodeURIComponent(filters.status)}` : "";
   return apiFetch(`/api/admin/appointments${qs}`).then((data) => data.map(mapAppointment));
 };
-export const adminGetServices = () => invoke("list_services_admin");
 export const adminGetArticles = () => apiFetch("/api/admin/articles").then((data) => data.map(mapArticle));
 
 // Le backend n'accepte que `status` en écriture admin sur un rendez-vous (voir cahier des
@@ -42,7 +40,6 @@ export const adminGetArticles = () => apiFetch("/api/admin/articles").then((data
 export const adminUpdateAppointment = (id, { status }) =>
   apiFetch(`/api/admin/appointments/${id}`, { method: "PATCH", body: { status } }).then(mapAppointment);
 
-export const adminUpsertService = (data) => invoke("upsert_service", data);
 export const adminCreateArticle = (data) =>
   apiFetch("/api/admin/articles", { method: "POST", body: toArticleInput(data) }).then(mapArticle);
 export const adminUpdateArticle = (id, data) =>
@@ -100,7 +97,3 @@ export const getTherapistsForServiceRdv = (service_id) =>
 // Services linked to a therapist — for doctor profile page
 export const getServicesForTherapist = (therapist_id) =>
   apiFetch(`/api/therapists/${therapist_id}/services`).then((data) => data.map(mapService));
-// Admin CRUD (liaison médecin ↔ service) — pas encore d'UI admin dédiée
-export const adminListTherapistServices = () => invoke("list_therapist_services_admin");
-export const adminUpsertTherapistService = (data) => invoke("upsert_therapist_service", data);
-export const adminDeleteTherapistService = (id) => invoke("delete_therapist_service", { id });
