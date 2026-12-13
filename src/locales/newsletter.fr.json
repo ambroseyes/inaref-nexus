@@ -1,0 +1,18 @@
+{
+  "newsletterUnsub": {
+    "title": "Désinscription de la newsletter",
+    "subtitle": "Confirmez pour ne plus recevoir nos e-mails d'information.",
+    "body": "Cliquer sur le bouton ci-dessous met fin à l'envoi de la newsletter à l'adresse liée à ce lien.",
+    "confirm": "Me désinscrire",
+    "loading": "Désinscription en cours…",
+    "successTitle": "Désinscription prise en compte",
+    "successBody": "Vous ne recevrez plus notre newsletter. Si vous avez cliqué par erreur, vous pouvez vous réinscrire depuis le site.",
+    "errorTitle": "La désinscription a échoué",
+    "errorGeneric": "Une erreur est survenue. Rien n'a pu être confirmé : merci de réessayer dans un instant.",
+    "retry": "Réessayer",
+    "invalidTitle": "Lien invalide",
+    "invalidBody": "Ce lien de désinscription n'est pas valide ou est incomplet. Utilisez le lien présent dans le dernier e-mail reçu, ou contactez-nous.",
+    "home": "Retour à l'accueil",
+    "contact": "Nous contacter"
+  }
+}

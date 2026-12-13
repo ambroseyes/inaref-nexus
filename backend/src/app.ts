@@ -13,6 +13,7 @@ import { adminRequestsRouter } from '@/modules/requests/requests.admin.routes';
 import { adminNewsletterRouter } from '@/modules/newsletter/newsletter.admin.routes';
 import { adminDashboardRouter } from '@/modules/dashboard/dashboard.admin.routes';
 import { contactRequestsRouter, newsletterRouter } from '@/modules/crm/publicForms.routes';
+import { newsletterUnsubscribeRouter } from '@/modules/newsletter/newsletter.unsubscribe.routes';
 import { authRouter } from '@/modules/auth/auth.routes';
 import { therapistsRouter } from '@/modules/therapists/therapists.routes';
 import { adminTherapistsRouter } from '@/modules/therapists/therapists.admin.routes';
@@ -51,6 +52,7 @@ app.use('/api/services', servicesRouter);
 app.use('/api/appointments', appointmentsRouter);
 app.use('/api/articles', articlesRouter);
 app.use('/api/contact-requests', contactRequestsRouter);
+app.use('/api/newsletter/unsubscribe', newsletterUnsubscribeRouter);
 app.use('/api/newsletter', newsletterRouter);
 
 // Toutes les routes /api/admin/* exigent d'être connecté ET d'avoir la permission du module — vérifié une seule fois

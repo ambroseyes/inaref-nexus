@@ -1,0 +1,18 @@
+{
+  "newsletterUnsub": {
+    "title": "Newsletter unsubscribe",
+    "subtitle": "Confirm to stop receiving our information e-mails.",
+    "body": "Clicking the button below stops the newsletter being sent to the address linked to this link.",
+    "confirm": "Unsubscribe me",
+    "loading": "Unsubscribing…",
+    "successTitle": "Unsubscribe recorded",
+    "successBody": "You will no longer receive our newsletter. If you clicked by mistake, you can subscribe again from the website.",
+    "errorTitle": "Unsubscribe failed",
+    "errorGeneric": "Something went wrong and nothing could be confirmed. Please try again in a moment.",
+    "retry": "Try again",
+    "invalidTitle": "Invalid link",
+    "invalidBody": "This unsubscribe link is invalid or incomplete. Use the link in the latest e-mail you received, or contact us.",
+    "home": "Back to home",
+    "contact": "Contact us"
+  }
+}

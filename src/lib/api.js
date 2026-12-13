@@ -28,6 +28,9 @@ export const insertContact = ({ name, email, phone, subject, message, website })
   apiFetch("/api/contact-requests", { method: "POST", body: { name, email, phone, subject, message, website } });
 export const insertNewsletter = (email, website) => apiFetch("/api/newsletter", { method: "POST", body: { email, website } });
 
+/** Désinscription publique : le jeton signé vient du lien de l'e-mail ; l'adresse n'est jamais envoyée. */
+export const unsubscribeNewsletter = (token) => apiFetch("/api/newsletter/unsubscribe", { method: "POST", body: { token } });
+
 // ── Admin ─────────────────────────────────────────────────────────────────────
 
 export const adminGetAppointments = (filters = {}) => {
