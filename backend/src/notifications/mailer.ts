@@ -1,21 +1,36 @@
 import nodemailer from 'nodemailer';
+import type SMTPTransport from 'nodemailer/lib/smtp-transport';
 import { env } from '@/config/env';
 import { escapeHtml } from '@/lib/escapeHtml';
 
 const MAIL_TIMEOUT_MS = 8_000;
 
-const transporter =
-  env.MAIL_DRIVER === 'smtp'
-    ? nodemailer.createTransport({
-        host: env.MAIL_HOST,
-        port: env.MAIL_PORT,
-        // Un serveur SMTP lent ne doit pas garder une requête publique ouverte : délais courts.
-        connectionTimeout: MAIL_TIMEOUT_MS,
-        greetingTimeout: MAIL_TIMEOUT_MS,
-        socketTimeout: MAIL_TIMEOUT_MS,
-        auth: env.MAIL_USER ? { user: env.MAIL_USER, pass: env.MAIL_PASSWORD } : undefined,
-      })
-    : null;
+export interface SmtpSettings {
+  MAIL_HOST: string;
+  MAIL_PORT: number;
+  MAIL_USER?: string;
+  MAIL_PASSWORD?: string;
+  MAIL_SECURE: boolean;
+  MAIL_REQUIRE_TLS: boolean;
+}
+
+/** Options nodemailer : TLS implicite (465) ou STARTTLS obligatoire, jamais de bascule silencieuse en clair. */
+export function buildSmtpOptions(settings: SmtpSettings): SMTPTransport.Options {
+  return {
+    host: settings.MAIL_HOST,
+    port: settings.MAIL_PORT,
+    secure: settings.MAIL_SECURE,
+    // requireTLS n'a de sens qu'en mode STARTTLS ; en TLS implicite la connexion est déjà chiffrée.
+    requireTLS: !settings.MAIL_SECURE && settings.MAIL_REQUIRE_TLS,
+    // Un serveur SMTP lent ne doit pas garder une requête publique ouverte : délais courts.
+    connectionTimeout: MAIL_TIMEOUT_MS,
+    greetingTimeout: MAIL_TIMEOUT_MS,
+    socketTimeout: MAIL_TIMEOUT_MS,
+    auth: settings.MAIL_USER ? { user: settings.MAIL_USER, pass: settings.MAIL_PASSWORD } : undefined,
+  };
+}
+
+const transporter = env.MAIL_DRIVER === 'smtp' ? nodemailer.createTransport(buildSmtpOptions(env)) : null;
 
 async function send(to: string, subject: string, html: string): Promise<void> {
   if (!transporter) {
@@ -54,10 +69,15 @@ export function buildNotificationSubject(kind: string, visitorName: string): str
   return `Nouvelle demande (${kind}) — ${visitorName}`.replace(/[\r\n]+/g, ' ').replace(/[<>]/g, '');
 }
 
+/** Lien du back-office vers la liste des demandes (route frontend /admin/demandes). */
+export function buildAdminRequestsUrl(): string {
+  return `${env.FRONTEND_URL.replace(/\/$/, '')}/admin/demandes`;
+}
+
 /** Prévient l'équipe d'une demande reçue. Tout le contenu visiteur est échappé. */
 export async function sendInboundRequestNotification(to: string, notice: InboundRequestNotice): Promise<void> {
   const line = (label: string, value?: string | null) => (value ? `<p><strong>${label} :</strong> ${escapeHtml(value)}</p>` : '');
-  const adminUrl = `${env.FRONTEND_URL.replace(/\/$/, '')}/admin/requests`;
+  const adminUrl = buildAdminRequestsUrl();
 
   await send(
     to,

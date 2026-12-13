@@ -1,5 +1,19 @@
 import 'dotenv/config';
 import { z } from 'zod';
+import { explicitNodeEnvProblem } from '@/config/nodeEnvGuard';
+
+// Code compilé sans NODE_ENV : le défaut « development » serait dangereux en production (voir nodeEnvGuard).
+const nodeEnvProblem = explicitNodeEnvProblem(process.env.NODE_ENV, __filename);
+if (nodeEnvProblem) {
+  console.error(`Configuration invalide : ${nodeEnvProblem}`);
+  process.exit(1);
+}
+
+const booleanFlag = (defaultValue: 'true' | 'false') =>
+  z
+    .enum(['true', 'false'])
+    .default(defaultValue)
+    .transform((value) => value === 'true');
 
 const envSchema = z
   .object({
@@ -15,6 +29,12 @@ const envSchema = z
   TRUST_PROXY: z.coerce.number().int().min(0).max(10).default(0),
   MAIL_HOST: z.string().default('127.0.0.1'),
   MAIL_PORT: z.coerce.number().int().positive().default(1025),
+  // TLS implicite dès la connexion (port 465 typiquement). Faux = port 587/25 avec STARTTLS.
+  MAIL_SECURE: booleanFlag('false'),
+  // Exige STARTTLS (échec plutôt que bascule en clair) quand MAIL_SECURE=false. Ignoré si MAIL_SECURE=true.
+  // Vrai par défaut : un pilote SMTP distant ne doit pas pouvoir être rétrogradé en clair. Mettre false
+  // uniquement pour un relais local de développement sans TLS (MailHog, port 1025).
+  MAIL_REQUIRE_TLS: booleanFlag('true'),
   MAIL_USER: z.string().optional(),
   MAIL_PASSWORD: z.string().optional(),
   MAIL_FROM: z.string().default('INAREF Nexus <no-reply@inaref.com>'),

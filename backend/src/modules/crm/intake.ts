@@ -59,20 +59,25 @@ export async function recordInbound(
   return { request, contact };
 }
 
-/** Enregistre puis notifie. L'échec de l'email ne remet jamais en cause la demande, déjà enregistrée. */
+/** Enregistre puis notifie en arrière-plan. L'échec de l'email ne remet jamais en cause la demande, déjà enregistrée. */
 export async function submitInbound(input: IntakeInput): Promise<InboundRequest> {
   const { request } = await prisma.$transaction((tx) => recordInbound(tx, input));
-  await notifyTeam(input);
+  notifyTeam(input);
 
   return request;
 }
 
-export async function notifyTeam(input: IntakeInput): Promise<void> {
-  if (!env.NOTIFY_EMAIL) return;
+/**
+ * Envoie l'alerte sans la faire attendre au visiteur (délais SMTP jusqu'à 8 s par étape).
+ * Rien n'est attendu ni propagé : toute erreur, y compris synchrone, est journalisée avec son contexte.
+ */
+export function notifyTeam(input: IntakeInput): void {
+  const recipient = env.NOTIFY_EMAIL;
+  if (!recipient) return;
 
-  try {
-    await sendInboundRequestNotification(env.NOTIFY_EMAIL, input);
-  } catch (error) {
-    console.error('Notification de demande entrante non envoyée :', error);
-  }
+  Promise.resolve()
+    .then(() => sendInboundRequestNotification(recipient, input))
+    .catch((error: unknown) => {
+      console.error(`Notification de demande entrante non envoyée (kind=${input.kind}, source=${input.source}) :`, error);
+    });
 }
