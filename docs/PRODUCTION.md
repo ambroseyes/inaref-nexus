@@ -499,10 +499,12 @@ faites en local par leurs auteurs. Avant la mise en production, relancer à la m
 
 ## 11. Points connus à corriger (état de `main`)
 
-Écarts constatés entre le code et ce dont l'exploitation a besoin. Au moment de la rédaction, les PR ouvertes sont
-#17 (désinscription newsletter) et #18 (nettoyages avant mise en production : piège anti-robot du formulaire de
-rendez-vous, stubs inutilisés, clés de traduction mortes). Aucune des deux ne corrige les points ci-dessous, sauf
-mention. Si une autre PR de correction est ouverte depuis, la marquer ici : « corrigé par une PR ouverte, non fusionnée ».
+Écarts constatés entre le code et ce dont l'exploitation a besoin. Les PR ouvertes relevées pendant la rédaction : #17 (désinscription newsletter), #18 (nettoyages : piège anti-robot du
+rendez-vous, stubs inutilisés, clés de traduction mortes ; plus listée comme ouverte au dernier relevé, donc peut-être
+fusionnée ou fermée) et #19 (réinitialisation du mot de passe côté site, retrait des routes `/login` et `/register`
+factices ; cela concernerait la ligne `/register` ci-dessous, à revérifier une fois fusionnée). Aucune ne corrige les
+autres points du tableau d'après leur description. Si une autre PR de correction est ouverte, la marquer ici :
+« corrigé par une PR ouverte, non fusionnée ».
 
 | Point | État sur `main` | Correctif |
 |---|---|---|
