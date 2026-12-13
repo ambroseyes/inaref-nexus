@@ -16,6 +16,9 @@ afterEach(async () => {
 });
 afterAll(disconnectDb);
 
+// L'envoi de la notification part en arrière-plan : on laisse la file de tâches se vider avant de vérifier.
+const flushBackground = () => new Promise<void>((resolve) => setImmediate(resolve));
+
 const FORM = { name: 'Awa Mbarga', email: 'awa@example.com', phone: '+237 657 751 413', subject: 'Formation', message: 'Je souhaite des informations.' };
 
 describe('POST /api/contact-requests', () => {
@@ -59,13 +62,25 @@ describe('POST /api/contact-requests', () => {
 
     const res = await request(app).post('/api/contact-requests').send(FORM);
 
+    await flushBackground();
+
     expect(res.status).toBe(201);
     expect(await prisma.inboundRequest.count()).toBe(1);
+    expect(console.error).toHaveBeenCalledWith(expect.stringContaining('kind='), expect.any(Error));
+  });
+
+  it("répond sans attendre la fin de l'envoi de la notification", async () => {
+    jest.spyOn(mailer, 'sendInboundRequestNotification').mockReturnValue(new Promise(() => undefined));
+
+    const res = await request(app).post('/api/contact-requests').send(FORM);
+
+    expect(res.status).toBe(201);
   });
 
   it("notifie l'équipe quand une adresse est configurée", async () => {
     const spy = jest.spyOn(mailer, 'sendInboundRequestNotification').mockResolvedValue(undefined);
     await request(app).post('/api/contact-requests').send(FORM);
+    await flushBackground();
     expect(spy).toHaveBeenCalledTimes(1);
   });
 });
