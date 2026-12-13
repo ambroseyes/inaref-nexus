@@ -1545,7 +1545,10 @@
       "sent": "If an account exists with that email, you'll receive a password reset link shortly.",
       "emailLabel": "Email address",
       "sendBtn": "Send reset link",
-      "sending": "Sending..."
+      "sending": "Sending...",
+      "rateLimited": "Too many requests. Please wait a minute before trying again.",
+      "error": "Sending failed. Check your connection and try again.",
+      "retry": "Try again"
     },
     "reset": {
       "invalidTitle": "Invalid reset link",
@@ -1559,7 +1562,14 @@
       "mismatch": "Passwords do not match",
       "resetBtn": "Reset password",
       "resetting": "Resetting...",
-      "failed": "Failed to reset password"
+      "failed": "Failed to reset password",
+      "tooShort": "Password must be at least {min} characters.",
+      "tooLong": "Password must not exceed {max} characters.",
+      "hint": "At least {min} characters.",
+      "rateLimited": "Too many attempts. Please wait a minute before trying again.",
+      "invalidToken": "This reset link is invalid or has expired. Please request a new one.",
+      "error": "Password reset failed. Check your connection and try again.",
+      "retry": "Try again"
     }
   },
   "searchBar": {
@@ -1820,7 +1830,9 @@
       "submit": "Log in",
       "submitting": "Logging in...",
       "error": "Invalid credentials.",
-      "note": "No public registration — access by invitation only."
+      "note": "No public registration — access by invitation only.",
+      "forgot": "Forgot password?",
+      "resetSuccess": "Password reset. You can now log in with your new password."
     },
     "dashboard": {
       "title": "Dashboard",

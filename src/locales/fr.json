@@ -1545,7 +1545,10 @@
       "sent": "Si un compte existe pour cet email, vous recevrez un lien de réinitialisation sous peu.",
       "emailLabel": "Adresse email",
       "sendBtn": "Envoyer le lien",
-      "sending": "Envoi..."
+      "sending": "Envoi...",
+      "rateLimited": "Trop de demandes. Patientez une minute avant de réessayer.",
+      "error": "L'envoi a échoué. Vérifiez votre connexion puis réessayez.",
+      "retry": "Réessayer"
     },
     "reset": {
       "invalidTitle": "Lien invalide",
@@ -1559,7 +1562,14 @@
       "mismatch": "Les mots de passe ne correspondent pas",
       "resetBtn": "Réinitialiser le mot de passe",
       "resetting": "Réinitialisation...",
-      "failed": "Échec de la réinitialisation"
+      "failed": "Échec de la réinitialisation",
+      "tooShort": "Le mot de passe doit faire au moins {min} caractères.",
+      "tooLong": "Le mot de passe ne doit pas dépasser {max} caractères.",
+      "hint": "Au moins {min} caractères.",
+      "rateLimited": "Trop de tentatives. Patientez une minute avant de réessayer.",
+      "invalidToken": "Ce lien de réinitialisation est invalide ou a expiré. Demandez-en un nouveau.",
+      "error": "La réinitialisation a échoué. Vérifiez votre connexion puis réessayez.",
+      "retry": "Réessayer"
     }
   },
   "searchBar": {
@@ -1820,7 +1830,9 @@
       "submit": "Se connecter",
       "submitting": "Connexion...",
       "error": "Identifiants incorrects.",
-      "note": "Pas d'inscription publique — accès sur invitation uniquement."
+      "note": "Pas d'inscription publique — accès sur invitation uniquement.",
+      "forgot": "Mot de passe oublié ?",
+      "resetSuccess": "Mot de passe réinitialisé. Vous pouvez vous connecter avec le nouveau."
     },
     "dashboard": {
       "title": "Tableau de bord",
