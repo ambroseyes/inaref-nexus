@@ -23,6 +23,7 @@ import { appointmentsRouter } from '@/modules/appointments/appointments.routes';
 import { articlesRouter } from '@/modules/articles/articles.routes';
 import { adminAppointmentsRouter } from '@/modules/appointments/appointments.admin.routes';
 import { adminArticlesRouter } from '@/modules/articles/articles.admin.routes';
+import { searchRouter } from '@/modules/search/search.routes';
 export const app = express();
 
 // Derrière un reverse proxy, req.ip doit venir de X-Forwarded-For (limites de débit par IP) : le nombre de
@@ -51,6 +52,7 @@ app.use('/api/therapists', therapistsRouter);
 app.use('/api/services', servicesRouter);
 app.use('/api/appointments', appointmentsRouter);
 app.use('/api/articles', articlesRouter);
+app.use('/api/search', searchRouter);
 app.use('/api/contact-requests', contactRequestsRouter);
 app.use('/api/newsletter/unsubscribe', newsletterUnsubscribeRouter);
 app.use('/api/newsletter', newsletterRouter);
