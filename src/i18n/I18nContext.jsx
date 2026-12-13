@@ -6,7 +6,10 @@ import pagesEn from "@/locales/pages.en.json";
 import crmFr from "@/locales/crm.fr.json";
 import crmEn from "@/locales/crm.en.json";
 
-const translations = { fr: { ...fr, ...pagesFr, ...crmFr }, en: { ...en, ...pagesEn, ...crmEn } };
+import newsletterFr from "@/locales/newsletter.fr.json";
+import newsletterEn from "@/locales/newsletter.en.json";
+
+const translations = { fr: { ...fr, ...pagesFr, ...crmFr, ...newsletterFr }, en: { ...en, ...pagesEn, ...crmEn, ...newsletterEn } };
 const STORAGE_KEY = "inaref_lang";
 const SUPPORTED = ["fr", "en"];
 
