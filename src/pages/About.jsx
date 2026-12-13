@@ -54,10 +54,10 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 overflow-x-clip">
+      <section className="py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
               <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("about.preamble.eyebrow")}</span>
               <h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3 leading-tight">{t("about.preamble.title")}</h2>
               <div className="mt-6 space-y-4 text-synapse-slate font-body leading-relaxed">
@@ -66,7 +66,7 @@ export default function About() {
                 <p>{t("about.preamble.p3")}</p>
               </div>
             </motion.div>
-            <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="grid grid-cols-2 gap-4">
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="grid grid-cols-2 gap-4">
               <img src={IMG1} alt="INAREF" className="rounded-2xl w-full aspect-square object-cover shadow-lg" />
               <img src={IMG2} alt="INAREF" className="rounded-2xl w-full aspect-square object-cover shadow-lg mt-8" />
             </motion.div>
@@ -74,14 +74,14 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-synapse-linen overflow-x-clip">
+      <section className="py-16 lg:py-24 bg-synapse-linen">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="grid grid-cols-2 gap-4 order-2 lg:order-1">
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="grid grid-cols-2 gap-4 order-2 lg:order-1">
               <img src={IMG3} alt="INAREF" className="rounded-2xl w-full aspect-square object-cover shadow-lg" />
               <img src={IMG4} alt="INAREF" className="rounded-2xl w-full aspect-square object-cover shadow-lg mt-8" />
             </motion.div>
-            <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="order-1 lg:order-2">
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="order-1 lg:order-2">
               <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("about.medical.eyebrow")}</span>
               <h2 className="font-heading text-3xl lg:text-4xl font-bold text-synapse-deep mt-3">{t("about.medical.title")}</h2>
               <div className="mt-6 space-y-4 text-synapse-slate font-body leading-relaxed">

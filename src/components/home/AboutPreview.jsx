@@ -11,11 +11,11 @@ export default function AboutPreview() {
   const features = t("home.about.features");
 
   return (
-    <section className="py-20 lg:py-28 bg-synapse-linen overflow-x-clip">
+    <section className="py-20 lg:py-28 bg-synapse-linen">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Image */}
-          <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative">
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="relative">
             <div className="rounded-3xl overflow-hidden shadow-2xl">
               <img src={ABOUT_IMG} alt="INAREF" className="w-full aspect-4/3 object-cover" />
             </div>
@@ -28,7 +28,7 @@ export default function AboutPreview() {
           </motion.div>
 
           {/* Content */}
-          <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <span className="text-synapse-spark text-sm font-semibold uppercase tracking-wider font-body">{t("home.about.eyebrow")}</span>
             <h2 className="font-heading text-3xl lg:text-5xl font-bold text-synapse-deep mt-3 leading-tight">{t("home.about.title")}</h2>
             <p className="text-synapse-slate text-lg mt-6 leading-relaxed font-body">{t("home.about.p1")}</p>

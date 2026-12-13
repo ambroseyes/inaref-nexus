@@ -32,7 +32,7 @@ export default function PatientJourney() {
         </div>
       </PageBanner>
 
-      <section className="py-16 lg:py-24 overflow-x-clip">
+      <section className="py-16 lg:py-24">
         <div className="max-w-5xl mx-auto px-6">
           <div className="space-y-8">
             {steps.map((step, i) => (
@@ -55,7 +55,7 @@ export default function PatientJourney() {
         </div>
       </section>
 
-      <section className="py-16 bg-synapse-linen overflow-x-clip">
+      <section className="py-16 bg-synapse-linen">
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div>
