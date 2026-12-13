@@ -2,6 +2,7 @@
 
 Application INAREF : frontend Vite/React (à la racine) et API Express/Prisma/MySQL (dossier `backend/`).
 Le cahier des charges du backend est dans `CAHIER_DES_CHARGES_BACKEND.md`.
+Pour déployer et exploiter l'application : voir [`docs/PRODUCTION.md`](docs/PRODUCTION.md).
 
 ## Prérequis
 
