@@ -11,7 +11,7 @@ import searchEn from "@/locales/search.en.json";
 import newsletterFr from "@/locales/newsletter.fr.json";
 import newsletterEn from "@/locales/newsletter.en.json";
 
-const translations = { fr: { ...fr, ...pagesFr, ...crmFr, ...newsletterFr }, en: { ...en, ...pagesEn, ...crmEn, ...newsletterEn } };
+const translations = { fr: { ...fr, ...pagesFr, ...crmFr, ...searchFr, ...newsletterFr }, en: { ...en, ...pagesEn, ...crmEn, ...searchEn, ...newsletterEn } };
 const STORAGE_KEY = "inaref_lang";
 const SUPPORTED = ["fr", "en"];
 
