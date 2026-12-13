@@ -11,7 +11,7 @@ export default function AboutPreview() {
   const features = t("home.about.features");
 
   return (
-    <section className="py-20 lg:py-28 bg-synapse-linen">
+    <section className="py-20 lg:py-28 bg-synapse-linen overflow-x-clip">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Image */}

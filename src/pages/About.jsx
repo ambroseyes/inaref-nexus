@@ -54,7 +54,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24">
+      <section className="py-16 lg:py-24 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
@@ -74,7 +74,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-synapse-linen">
+      <section className="py-16 lg:py-24 bg-synapse-linen overflow-x-clip">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="grid grid-cols-2 gap-4 order-2 lg:order-1">

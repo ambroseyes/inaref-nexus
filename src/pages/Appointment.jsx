@@ -100,14 +100,14 @@ export default function Appointment() {
 
       <section className="py-16 lg:py-24 bg-synapse-linen">
         <div className="max-w-5xl mx-auto px-6">
-          <div className="grid lg:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2">
               <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-xs space-y-6">
               {/* Piège à robots : invisible et hors navigation clavier ; un humain ne le remplit jamais. */}
               <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
                 <label>Ne pas remplir<input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => update("website", e.target.value)} /></label>
               </div>
-                <div className="grid sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <Label className="font-body text-sm font-medium text-synapse-deep">{t("appointment.civility")}</Label>
                     <Select onValueChange={(v) => update("civility", v)}>
@@ -130,7 +130,7 @@ export default function Appointment() {
                     <Input value={form.patient_name} onChange={(e) => update("patient_name", e.target.value)} placeholder={t("appointment.fullNamePlaceholder")} className="mt-1.5 rounded-xl h-12" />
                   </div>
                 </div>
-                <div className="grid sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <Label className="font-body text-sm font-medium text-synapse-deep">{t("appointment.email")}</Label>
                     <Input type="email" value={form.patient_email} onChange={(e) => update("patient_email", e.target.value)} placeholder="email@exemple.com" className="mt-1.5 rounded-xl h-12" />
@@ -158,7 +158,7 @@ export default function Appointment() {
                     </Select>
                   )}
                 </div>
-                <div className="grid sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <Label className="font-body text-sm font-medium text-synapse-deep">{t("appointment.date")}</Label>
                     <Input type="date" value={form.preferred_date} onChange={(e) => update("preferred_date", e.target.value)} className="mt-1.5 rounded-xl h-12" />
