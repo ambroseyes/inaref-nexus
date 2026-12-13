@@ -6,12 +6,6 @@
 import { apiFetch } from "@/lib/apiClient";
 import { mapService, mapTherapist, toTherapistInput, mapAppointment, toAppointmentInput, mapArticle, toArticleInput } from "@/lib/mappers";
 
-// TODO: la recherche (searchAll) n'est pas encore branchée sur le backend.
-/** @returns {Promise<any>} Rejette tant que le backend correspondant n'est pas branché. */
-async function invoke(action, payload = {}, filters = {}) {
-  throw new Error("Backend non configuré");
-}
-
 // ── Public ────────────────────────────────────────────────────────────────────
 
 export const getServices = () => apiFetch("/api/services").then((data) => data.map(mapService));
@@ -49,7 +43,24 @@ export const adminUpdateArticle = (id, data) =>
   apiFetch(`/api/admin/articles/${id}`, { method: "PUT", body: toArticleInput(data) }).then(mapArticle);
 export const adminDeleteArticle = (id) => apiFetch(`/api/admin/articles/${id}`, { method: "DELETE" });
 
-export const searchAll = (query, category) => invoke("search", { query, category });
+// Catégories de l'interface (libellés français) -> paramètre `category` du backend. "Tous" : aucun filtre.
+const SEARCH_CATEGORY_PARAM = { Services: "services", "Médecins": "therapists", Articles: "articles" };
+
+/**
+ * Recherche globale publique (GET /api/search). Rejette en cas d'erreur réseau/serveur/limite de débit
+ * (error.status = 429 quand trop de requêtes) : l'appelant doit afficher l'erreur, jamais la taire.
+ */
+export const searchAll = (query, category) => {
+  const params = new URLSearchParams({ q: query.trim() });
+  const categoryParam = SEARCH_CATEGORY_PARAM[category];
+  if (categoryParam) params.set("category", categoryParam);
+
+  return apiFetch(`/api/search?${params.toString()}`).then((data) => ({
+    services: data.services.map(mapService),
+    therapists: data.therapists.map(mapTherapist),
+    articles: data.articles.map(mapArticle),
+  }));
+};
 
 // ── CRM & administration (admin, REST — contrat du backend, sans conversion de casse) ──────────
 

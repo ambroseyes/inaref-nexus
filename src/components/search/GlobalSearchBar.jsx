@@ -27,6 +27,8 @@ export default function GlobalSearchBar({ onClose }) {
   const [catOpen, setCatOpen] = useState(false);
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [retryCount, setRetryCount] = useState(0);
   const debouncedQuery = useDebouncedValue(query);
   const navigate = useNavigate();
   const inputRef = useRef(null);
@@ -42,10 +44,15 @@ export default function GlobalSearchBar({ onClose }) {
   }, []);
 
   useEffect(() => {
-    if (!debouncedQuery || debouncedQuery.length < 2) { setResults(null); return; }
+    if (!debouncedQuery || debouncedQuery.trim().length < 2) { setResults(null); setError(null); return; }
+    let cancelled = false; // ignore une réponse devenue obsolète (requête ou catégorie changée entre-temps)
     setLoading(true);
-    searchAll(debouncedQuery, category).then((data) => { setResults(data); setLoading(false); }).catch(() => { setResults(null); setLoading(false); });
-  }, [debouncedQuery, category]);
+    setError(null);
+    searchAll(debouncedQuery, category)
+      .then((data) => { if (!cancelled) { setResults(data); setLoading(false); } })
+      .catch((err) => { if (!cancelled) { setResults(null); setError(err); setLoading(false); } });
+    return () => { cancelled = true; };
+  }, [debouncedQuery, category, retryCount]);
 
   const handleSubmit = (e) => {
     e?.preventDefault();
@@ -93,15 +100,21 @@ export default function GlobalSearchBar({ onClose }) {
           )}
         </div>
         {query && (
-          <button type="button" onClick={() => { setQuery(""); setResults(null); }} aria-label={t("searchBar.clear")} className="px-3 text-synapse-slate/40 hover:text-synapse-slate transition-colors"><X className="w-4 h-4" /></button>
+          <button type="button" onClick={() => { setQuery(""); setResults(null); setError(null); }} aria-label={t("searchBar.clear")} className="px-3 text-synapse-slate/40 hover:text-synapse-slate transition-colors"><X className="w-4 h-4" /></button>
         )}
       </form>
 
       {query.length >= 2 && (
         <div className="mt-2 bg-white rounded-2xl shadow-2xl border border-border overflow-hidden">
           {loading && <div className="p-4 text-center"><div className="w-5 h-5 border-2 border-synapse-linen border-t-synapse-deep rounded-full animate-spin mx-auto" /></div>}
-          {!loading && !hasResults && results !== null && <p className="p-4 text-center text-synapse-slate/60 font-body text-sm">{t("searchBar.noResults", { query })}</p>}
-          {!loading && hasResults && (
+          {!loading && error && (
+            <div className="p-4 text-center" role="alert">
+              <p className="text-synapse-slate font-body text-sm">{error.status === 429 ? t("searchState.tooManyRequests") : t("searchState.error")}</p>
+              <button type="button" onClick={() => setRetryCount((n) => n + 1)} className="mt-2 text-sm font-medium text-synapse-deep underline font-body">{t("searchState.retry")}</button>
+            </div>
+          )}
+          {!loading && !error && !hasResults && results !== null && <p className="p-4 text-center text-synapse-slate/60 font-body text-sm">{t("searchBar.noResults", { query })}</p>}
+          {!loading && !error && hasResults && (
             <div className="max-h-80 overflow-y-auto">
               {services.length > 0 && (
                 <div>
