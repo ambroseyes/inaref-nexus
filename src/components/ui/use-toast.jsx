@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 
 const TOAST_LIMIT = 20;
 const TOAST_REMOVE_DELAY = 1000000;
+const TOAST_AUTO_DISMISS_MS = 6000;
 
 const actionTypes = {
   ADD_TOAST: "ADD_TOAST",
@@ -133,6 +134,9 @@ function toast({ ...props }) {
       },
     },
   });
+
+  // Le composant Toast n'a pas de minuteur propre : sans ceci un toast reste affiché indéfiniment.
+  setTimeout(dismiss, TOAST_AUTO_DISMISS_MS);
 
   return {
     id,
