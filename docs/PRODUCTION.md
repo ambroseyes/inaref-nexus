@@ -1,6 +1,12 @@
 # Guide d'exploitation et de mise en production — INAREF Nexus
 
-> Ce document décrit l'état de la branche `main` au moment de sa rédaction (commit `8ee2a20`). Tout est tiré
+> **À lire d'abord : en production le cookie de session est `Secure`, donc HTTPS est obligatoire, y compris sur
+> une adresse IP privée (réseau local, serveur de test).** Sans HTTPS, le navigateur n'envoie jamais le cookie et la
+> connexion à `/admin/login` « réussit » puis échoue aussitôt. Pour un test en HTTP pur, il faut `NODE_ENV` autre
+> que `production` (ce qui impose alors de ne pas exposer le serveur). [VÉRIFIÉ : `backend/src/lib/cookies.ts`,
+> `secure: env.NODE_ENV === 'production'`]
+>
+> Ce document décrit l'état de la branche `main` au moment de sa rédaction (commit `c8fb7f2`). Tout est tiré
 > du code du dépôt, avec le fichier source indiqué. Quand le dépôt ne contient pas l'information (hébergeur,
 > domaine, fournisseur d'e-mail, politique de sauvegarde), c'est écrit **À DÉCIDER PAR LE PROPRIÉTAIRE**.
 > Les exemples de valeurs sont factices (`CHANGE_ME_...`) : ne jamais y mettre de vrai secret dans le dépôt.
@@ -62,27 +68,32 @@ Points qui découlent du code :
 
 ### 2.1 Backend (fichier `backend/.env`, jamais dans git)
 
-Source : `backend/src/config/env.ts`. Le dépôt ne contient pas de `backend/.env.example` : créez `backend/.env`
+Source : `backend/src/config/envSchema.ts` (schéma) et `backend/src/config/env.ts` (lecture). Le dépôt ne contient pas de `backend/.env.example` : créez `backend/.env`
 à la main avec le tableau ci-dessous. Si une valeur est invalide, l'API refuse de démarrer et affiche le nom de
 la variable en cause. `backend/.env` est ignoré par git (`backend/.gitignore`).
 
 | Variable | Obligatoire | Défaut | Exemple FACTICE | Risque si mal réglée |
 |---|---|---|---|---|
-| `NODE_ENV` | Oui en production (voir ci-dessous) | `development` | `production` | Si oubliée : cookie de session non `Secure`, `MAIL_DRIVER=smtp` non imposé, `DEBUG_ERRORS` actif possible. Voir 2.3. |
+| `NODE_ENV` | Fixée par `npm start` (voir 2.3) | `development` | `production` | Si le code compilé démarre sans elle (`node dist/server.js` direct), le démarrage est refusé (`nodeEnvGuard`). Voir 2.3. |
 | `PORT` | Non | `8000` | `8000` | Port occupé : l'API ne démarre pas. |
-| `FRONTEND_URL` | Oui | aucun | `https://CHANGE_ME.example` | Sert à CORS, aux liens des e-mails. Faux : le site est bloqué par le navigateur, les liens de réinitialisation sont cassés. |
+| `FRONTEND_URL` | Oui | aucun | `https://CHANGE_ME.example` | Doit être une URL `http(s)` valide (sinon refus de démarrer). Sert à CORS (seule l'origine est retenue) et aux liens des e-mails. Faux : le site est bloqué par le navigateur, les liens de réinitialisation sont cassés. |
 | `DATABASE_URL` | Oui | aucun | `mysql://CHANGE_ME_USER:CHANGE_ME_PASSWORD@127.0.0.1:3306/CHANGE_ME_DB` | Mauvaise valeur : API et migrations en échec. Caractères spéciaux du mot de passe à encoder en `%xx`. |
-| `JWT_SECRET` | Oui | aucun | `CHANGE_ME_64_hex_chars...` | Minimum 32 caractères (sinon refus de démarrer). Faible ou divulgué : n'importe qui peut forger une session. Voir 2.2. |
+| `JWT_SECRET` | Oui | aucun | `CHANGE_ME_64_hex_chars...` | Minimum 32 caractères et ne doit pas contenir `CHANGE_ME` (sinon refus de démarrer). Faible ou divulgué : n'importe qui peut forger une session. Voir 2.2. |
 | `JWT_EXPIRES_IN` | Non | `12h` | `12h` | Durée de session ; le cookie a la même durée. |
 | `TRUST_PROXY` | Non | `0` | `1` | Nombre exact de reverse proxys devant l'API. Voir 7.3. |
 | `MAIL_DRIVER` | Oui en production | `log` | `smtp` | Doit valoir `smtp` en production, sinon refus de démarrer. `log` n'envoie rien. |
 | `MAIL_HOST` | Oui si `smtp` | `127.0.0.1` | `smtp.CHANGE_ME.example` | Défaut inutilisable en production : aucun e-mail ne partirait. |
-| `MAIL_PORT` | Non | `1025` | `587` | Mauvais port : échecs d'envoi (voir 6.1, pas d'option TLS). |
-| `MAIL_USER` | Non | vide | `CHANGE_ME_USER` | Si vide, connexion SMTP sans authentification. |
+| `MAIL_PORT` | Non | `1025` | `587` | Mauvais port : échecs d'envoi (voir 6.1). |
+| `MAIL_SECURE` | Non | `false` | `false` | `true` = TLS implicite dès la connexion (port 465). `false` = STARTTLS (587/25). Valeurs : `true` ou `false`. |
+| `MAIL_REQUIRE_TLS` | Non | `true` | `true` | Exige STARTTLS quand `MAIL_SECURE=false` : échec plutôt que bascule en clair. Ignorée si `MAIL_SECURE=true`. Mettre `false` seulement pour un relais local sans TLS (MailHog, port 1025). |
+| `MAIL_USER` | Non | vide | `CHANGE_ME_USER` | Si vide, connexion SMTP sans authentification. **Doit être défini avec `MAIL_PASSWORD`** (l'un sans l'autre : refus de démarrer). |
 | `MAIL_PASSWORD` | Non | vide | `CHANGE_ME_PASSWORD` | Idem. Secret : jamais dans git. |
 | `MAIL_FROM` | Non | `INAREF Nexus <no-reply@inaref.com>` | `INAREF <no-reply@CHANGE_ME.example>` | Si le domaine ne correspond pas à SPF/DKIM/DMARC, les messages tombent en spam. |
 | `NOTIFY_EMAIL` | Non | vide | `equipe@CHANGE_ME.example` | Vide = aucun e-mail d'alerte (les demandes restent enregistrées en base). Doit être une adresse valide. |
 | `DEBUG_ERRORS` | Non | `false` | `false` | Voir 2.3. Valeurs acceptées : `true` ou `false` uniquement. |
+
+Variable lue uniquement par le script de seed (pas par l'API) : `ALLOW_PRODUCTION_SEED=1` autorise `npm run db:seed`
+en `NODE_ENV=production` (voir 3.4). À ne pas mettre dans `backend/.env` de façon permanente.
 
 Notes :
 
@@ -98,19 +109,20 @@ Notes :
   Copier le résultat dans `backend/.env` ; ne pas l'envoyer par e-mail ni le coller dans une conversation.
 - Conséquence d'un changement de `JWT_SECRET` : **toutes les sessions en cours sont invalidées** (chacun doit se
   reconnecter). [VÉRIFIÉ : `backend/src/lib/jwt.ts`]
-- Si la PR #17 (désinscription publique de la newsletter) est fusionnée, la clé des liens de désinscription
-  serait aussi dérivée de `JWT_SECRET` (d'après la description de cette PR, non fusionnée à ce jour) : changer le
-  secret invaliderait alors **aussi les liens de désinscription déjà envoyés**. À relire quand la PR sera fusionnée.
+- La PR #17 (désinscription publique de la newsletter) est fusionnée : la clé des liens de désinscription est
+  dérivée de `JWT_SECRET` (HMAC avec un contexte propre, `backend/src/modules/newsletter/unsubscribeToken.ts`).
+  Changer le secret invalide donc **aussi les liens de désinscription déjà envoyés**. [VÉRIFIÉ]
 - Autre mécanisme existant : chaque compte a un compteur `tokenVersion` ; il est incrémenté à la
   réinitialisation du mot de passe et à certaines modifications de compte, ce qui coupe les anciennes sessions
   de ce compte (`backend/src/middleware/requireAuth.ts`, `backend/src/modules/auth/auth.service.ts`).
 
 ### 2.3 `NODE_ENV` et `DEBUG_ERRORS`
 
-- **`NODE_ENV` vaut `development` si elle n'est pas définie, et le script `npm start` ne la fixe pas**
-  (`backend/package.json` : `"start": "node dist/server.js"`). Il faut donc **toujours** définir
-  `NODE_ENV=production` dans l'environnement du processus ou dans `backend/.env`. [VÉRIFIÉ] Effets de
-  `production` :
+- **`npm start` fixe `NODE_ENV=production`** (`backend/package.json` : `"start": "NODE_ENV=production node dist/server.js"`).
+  Si on lance `node dist/server.js` directement sans `NODE_ENV`, le garde `nodeEnvGuard`
+  (`backend/src/config/nodeEnvGuard.ts`, appelé au début de `env.ts`) **refuse le démarrage** avec un message clair,
+  au lieu de retomber sur `development`. Hors code compilé (`ts-node-dev`), le défaut reste `development`. [VÉRIFIÉ]
+  Effets de `production` :
   - le cookie de session est marqué `Secure` (envoyé seulement en HTTPS) (`backend/src/lib/cookies.ts`) ;
   - `MAIL_DRIVER=smtp` devient obligatoire (`env.ts`) ;
   - `DEBUG_ERRORS` est ignorée (`backend/src/middleware/errorHandler.ts`) ;
@@ -150,7 +162,8 @@ npm run build               # compile vers backend/dist/
 
 Note : `prisma` (outil de migration), `typescript` et `ts-node-dev` sont des **devDependencies**
 (`backend/package.json`). Une installation limitée à la production (`npm ci --omit=dev`) ne permettrait donc
-ni `prisma migrate deploy`, ni `prisma generate`, ni `npm run admin:create`. Soit installer complètement sur la
+ni `prisma migrate deploy` (`npm run db:deploy`), ni `prisma generate`, ni `npm run admin:create` (en revanche
+`npm run admin:create:prod` tourne sur le code compilé, voir 3.5). Soit installer complètement sur la
 machine qui construit et migre, soit faire ces étapes depuis une machine de confiance qui accède à la base.
 `npx prisma generate`, `npm run build` sont les commandes de la CI. [VÉRIFIÉ]
 
@@ -162,11 +175,11 @@ Remplir le tableau du paragraphe 2.1. Permissions restrictives sur le fichier (`
 ### 3.3 Appliquer les migrations (jamais `migrate dev` ni `reset` en production)
 
 ```bash
-npx prisma migrate deploy
+npm run db:deploy          # = prisma migrate deploy
 ```
 
-C'est la commande utilisée par la CI et par le `README.md`. **Il n'existe pas de script `npm` pour elle** : on
-passe par `npx`. `npm run prisma:migrate` lance `prisma migrate dev` : **ne jamais l'utiliser en production**
+`npm run db:deploy` (`backend/package.json`) équivaut à `npx prisma migrate deploy`, la commande utilisée par la CI
+et par le `README.md`. `npm run prisma:migrate` lance `prisma migrate dev` : **ne jamais l'utiliser en production**
 (il peut proposer de réinitialiser la base). `prisma migrate reset` détruit toutes les données : interdit en
 production. [VÉRIFIÉ : `backend/package.json`]
 
@@ -177,33 +190,37 @@ Migrations présentes (`backend/prisma/migrations/`) : `20260728125013_init`,
 
 `npm run db:seed` (`backend/prisma/seed.ts`) **supprime** toutes les lignes de `services`, `therapists` et
 `therapist_service` avant de les recréer (`deleteMany`). Utile pour un tout premier remplissage d'une base vide ;
-**à ne jamais relancer sur une base de production qui contient du contenu modifié par l'équipe.** Il ne crée aucun
+**à ne jamais relancer sur une base de production qui contient du contenu modifié par l'équipe.** En
+`NODE_ENV=production`, le script **refuse de s'exécuter** sauf si `ALLOW_PRODUCTION_SEED=1` est défini
+(`backend/src/lib/seedGuard.ts`, `backend/prisma/seed.ts`) ; ne l'ajouter que pour une base vide ou sauvegardée. Il ne crée aucun
 compte utilisateur. Il s'exécute via `ts-node-dev` (devDependency). Les images de ce contenu pointent vers
 `https://centre.inaref.com` (voir 11). [VÉRIFIÉ]
 
 ### 3.5 Créer le PREMIER compte administrateur
 
-Commande réelle : `npm run admin:create` (`backend/src/cli/createAdmin.ts`). Options : `--email`, `--password`,
-`--name` (défaut `Admin`). Le mot de passe fait **12 caractères minimum** (`PASSWORD_MIN_LENGTH`
-dans `backend/src/modules/auth/auth.validation.ts`) ; le texte d'invite du programme dit « min. 8 » : c'est une
-erreur d'affichage, la règle réelle est 12.
+Commande en production : `npm run admin:create:prod` (`NODE_ENV=production node dist/cli/createAdmin.js`, code
+compilé par `npm run build`, aucune dépendance de développement requise à l'exécution). En développement :
+`npm run admin:create` (`ts-node-dev`). Programme : `backend/src/cli/createAdmin.ts`. Options : `--email`,
+`--password`, `--name` (défaut `Admin`). Le mot de passe fait **12 caractères minimum** (`PASSWORD_MIN_LENGTH`
+dans `backend/src/modules/auth/auth.validation.ts`) ; l'invite affiche aussi 12.
 
 Pour ne pas laisser le mot de passe dans l'historique du shell, **ne pas utiliser `--password`**. Lancer
 seulement :
 
 ```bash
-npm run admin:create -- --email admin@CHANGE_ME.example --name "CHANGE_ME"
+npm run admin:create:prod -- --email admin@CHANGE_ME.example --name "CHANGE_ME"
 ```
 
-Le programme demande alors le mot de passe à l'écran. Limite connue : la saisie est **visible** à l'écran (le code
-l'indique : pas de masquage), mais n'est pas écrite dans l'historique. À faire dans un terminal privé. Si l'e-mail
+Le programme demande alors le mot de passe à l'écran. La saisie est **masquée** (l'écho des caractères est coupé
+dans `prompt(..., hidden = true)`) et n'est pas écrite dans l'historique. **Limite : ce masquage n'a pas été testé
+dans un vrai terminal** (vérifié par lecture du code seulement) ; faire la saisie dans un terminal privé. Si l'e-mail
 existe déjà, le programme **promeut** simplement ce compte en administrateur sans changer son mot de passe.
 Ensuite, créer les autres comptes depuis le back-office (menu équipe, route `/admin/equipe`), voir 7.5. [VÉRIFIÉ]
 
 ### 3.6 Démarrer l'API
 
 ```bash
-NODE_ENV=production npm start      # exécute: node dist/server.js
+npm start      # exécute: NODE_ENV=production node dist/server.js
 ```
 
 À lancer depuis `backend/` (le dossier `storage/` et `.env` sont lus relativement à ce dossier). Le processus doit
@@ -226,11 +243,29 @@ final diffère) et `public/formation/`. `index.html` référence `/manifest.json
 
 ### 3.8 Vérifier la santé
 
-- `GET /up` répond `{"status":"ok"}` (`backend/src/app.ts`). **Cette route ne teste pas la base de données** :
-  elle prouve seulement que le processus répond. Une API dont MySQL est tombé répond quand même « ok ».
-  Amélioration proposée (non codée) : une route de santé qui exécute une requête triviale sur la base.
+- `GET /up` répond `{"status":"ok"}` (200) quand la base répond, et `{"status":"unavailable"}` avec le code **503**
+  sinon (`backend/src/app.ts`). Elle exécute `SELECT 1` avec un délai de 2 s (`HEALTH_TIMEOUT_MS`) et **met le
+  résultat en cache 3 s** (`HEALTH_CACHE_MS`, `backend/src/lib/health.ts`) : une panne de MySQL peut donc mettre
+  jusqu'à 3 s à apparaître. La route est publique, limitée à **120 requêtes/min par IP** (`HEALTH_RATE_LIMIT`,
+  `backend/src/middleware/healthLimiter.ts`) ; au-delà : 429. Aucun détail d'erreur n'est renvoyé. [VÉRIFIÉ]
 - Vérifications manuelles après démarrage : ouvrir le site, se connecter sur `/admin/login`, envoyer le
   formulaire de contact, vérifier qu'une ligne apparaît dans `/admin/demandes` et que l'e-mail arrive (voir 6.3).
+
+### 3.9 Déploiement Docker + Caddy observé sur le serveur de test 192.168.88.148
+
+Structure seulement, telle que rapportée par le propriétaire du serveur de test (réseau privé). **Ces fichiers ne
+sont pas dans le dépôt et n'ont pas été relus ici** : aucune valeur de `.env`, aucun secret, et les noms exacts de
+services ou de volumes ne sont volontairement pas reproduits. Ce n'est pas une configuration de production validée.
+
+- **docker compose** : l'API tourne dans un conteneur, démarré par `docker compose`. Les variables viennent d'un
+  fichier `.env` hors dépôt.
+- **Caddyfile** : Caddy sert le site statique et fait un **reverse proxy de `/api` et de `/storage`** vers l'API : site
+  et API partagent la même origine, ce qui convient au cookie `sameSite=lax`. Un seul proxy devant l'API :
+  `TRUST_PROXY=1` (7.3). Caddy fournit aussi l'HTTPS, indispensable au cookie `Secure` même sur IP privée (note en tête).
+- **volumes** : les données persistantes (base MySQL, dossier `storage/`, état de Caddy) sont sur des volumes Docker,
+  pas dans les conteneurs. [À préciser par le propriétaire]
+- **migrations** : lancées à la demande, jamais au démarrage de l'API :
+  `docker compose run --rm api npx prisma migrate deploy` (l'image doit donc contenir la CLI `prisma`, voir 3.1).
 
 ## 4. Mises à jour et retour arrière
 
@@ -291,22 +326,21 @@ aucune route d'envoi de fichier n'existe aujourd'hui).
 
 ### 6.1 Réglages SMTP
 
-Variables : `MAIL_DRIVER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASSWORD`, `MAIL_FROM`
-(tableau 2.1). Fournisseur SMTP (serveur propre, service d'envoi transactionnel, messagerie de l'hébergeur) :
-**À DÉCIDER PAR LE PROPRIÉTAIRE.**
+Variables : `MAIL_DRIVER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_SECURE`, `MAIL_REQUIRE_TLS`, `MAIL_USER`,
+`MAIL_PASSWORD`, `MAIL_FROM` (tableau 2.1). Fournisseur SMTP (serveur propre, service d'envoi transactionnel,
+messagerie de l'hébergeur) : **À DÉCIDER PAR LE PROPRIÉTAIRE.**
 
-Limite de `main` : `backend/src/notifications/mailer.ts` ne définit **aucune option TLS** (`secure`,
-`requireTLS`). nodemailer applique alors son comportement par défaut : connexion directe chiffrée seulement sur
-le port 465 ; sur 587, chiffrement opportuniste (STARTTLS si le serveur le propose, mais rien n'oblige à
-l'utiliser). Choisir un fournisseur qui impose le chiffrement et utiliser 587 ou 465. Délais de 8 secondes sur la
-connexion SMTP. Le contenu de l'e-mail est envoyé en HTML uniquement. [VÉRIFIÉ]
+TLS (`backend/src/notifications/mailer.ts`) : `secure` = `MAIL_SECURE` ; `requireTLS` = `MAIL_REQUIRE_TLS` quand
+`MAIL_SECURE=false`. Par défaut (`MAIL_SECURE=false`, `MAIL_REQUIRE_TLS=true`) : port 587 en STARTTLS **obligatoire**
+(échec si le serveur ne le propose pas, pas de bascule en clair). Pour le port 465 : `MAIL_SECURE=true`. Délais de
+8 secondes sur la connexion SMTP. Le contenu de l'e-mail est envoyé en HTML uniquement. [VÉRIFIÉ]
 
 ### 6.2 Quels e-mails sont envoyés
 
 1. Lien de réinitialisation de mot de passe (valable 30 minutes), vers `FRONTEND_URL/reset-password?token=...`.
 2. Alerte à `NOTIFY_EMAIL` pour chaque demande entrante (contact, rendez-vous, newsletter). Le contenu visiteur est
-   échappé et l'objet est assaini. **Le lien « Ouvrir dans le back-office » de cet e-mail pointe vers
-   `/admin/requests`, alors que la page réelle est `/admin/demandes`** : le lien mène à une page introuvable (voir 11).
+   échappé et l'objet est assaini. Le lien « Ouvrir dans le back-office » de cet e-mail pointe vers
+   `FRONTEND_URL/admin/demandes`, la route réelle du site (`mailer.ts`, `src/App.jsx`). [VÉRIFIÉ]
 
 Aucun e-mail n'est envoyé aux abonnés de la newsletter ni aux patients.
 
@@ -342,7 +376,8 @@ le message reçu.
 | Cookie de session `httpOnly`, `sameSite=lax`, `Secure` en production, durée = durée du jeton | `backend/src/lib/cookies.ts` |
 | Jetons JWT HS256 imposés à la signature et à la vérification ; révocation par `tokenVersion` ; comptes désactivables (`isActive`) | `backend/src/lib/jwt.ts`, `backend/src/middleware/requireAuth.ts` |
 | Mots de passe hachés (bcrypt), minimum 12 caractères | `backend/src/lib/password.ts`, `backend/src/modules/auth/auth.validation.ts` |
-| Limitation de débit : connexion (20/min par IP, 5/min par e-mail+IP), mot de passe oublié (3/min), réinitialisation (10/min), formulaires publics (5/min par IP) | `backend/src/middleware/rateLimiters.ts` |
+| Limitation de débit : connexion (20/min par IP, 5/min par e-mail+IP), mot de passe oublié (10/min par IP, puis 3/min par e-mail+IP), réinitialisation (10/min), formulaires publics et désinscription newsletter (5/min par IP), recherche publique (30/min par IP), `/up` (120/min par IP) | `backend/src/middleware/rateLimiters.ts`, `backend/src/middleware/healthLimiter.ts` |
+| Audit des connexions, des demandes de réinitialisation (`auth.password_reset_requested`) et des réinitialisations effectives (`auth.password_reset`), sans jeton ; un compte désactivé ne peut pas réinitialiser son mot de passe | `backend/src/modules/auth/auth.service.ts` |
 | Validation des entrées avec zod, taille JSON limitée à 2 Mo | `backend/src/middleware/validate.ts`, `backend/src/app.ts` |
 | Erreurs 500 sans détail (« Erreur interne. ») | `backend/src/middleware/errorHandler.ts` |
 | Permissions par rôle appliquées une fois pour toutes les routes `/api/admin/*` | `backend/src/app.ts`, `backend/src/lib/permissions.ts` |
@@ -354,7 +389,12 @@ le message reçu.
 
 ### 7.2 À la charge de l'hébergeur / du propriétaire [À FAIRE]
 
-- **HTTPS** pour le site ET l'API (obligatoire : le cookie `Secure` n'est pas envoyé en HTTP). Certificats : **À DÉCIDER** (fournis par l'hébergeur, Let's Encrypt, etc.).
+- **HTTPS** pour le site ET l'API (obligatoire : le cookie `Secure` n'est pas envoyé en HTTP, même sur IP privée). Certificats : **À DÉCIDER** (fournis par l'hébergeur, Let's Encrypt, etc.).
+- **En-têtes de sécurité du site statique** : `helmet` ne protège que les réponses de l'API ; les fichiers de `dist/`
+  sont servis par l'hébergeur, et **aucune configuration d'en-têtes n'existe dans le dépôt** (`public/` ne contient
+  ni `_headers` ni équivalent). À configurer côté hébergeur : `Content-Security-Policy` (adapter aux sources réelles :
+  l'API, Google Fonts, `centre.inaref.com` pour les images), `Strict-Transport-Security` (HSTS), `Referrer-Policy`
+  (par exemple `strict-origin-when-cross-origin`), et au minimum `X-Content-Type-Options: nosniff`. [VÉRIFIÉ : absence]
 - Pare-feu : n'exposer que 80/443 ; MySQL non joignable depuis Internet ; port de l'API (`PORT`) joignable seulement par le reverse proxy.
 - Mises à jour de sécurité du système, de Node.js et des dépendances (`npm audit`, [NON VÉRIFIÉ]).
 - Sauvegardes (section 5), surveillance de disponibilité, rotation des journaux : **À DÉCIDER**.
@@ -393,14 +433,16 @@ Rôles (`backend/src/lib/permissions.ts`) :
 | `admin` | toutes (contenu, CRM, affectation, newsletter, gestion des comptes, journal d'audit) |
 | `editor` | lecture et écriture du contenu (médecins, services, articles) |
 | `sales_manager` | lecture du contenu, lecture/écriture/affectation CRM, newsletter |
-| `collaborator` | lecture du contenu, CRM limité à ses propres éléments (`crm:own`) |
+| `collaborator` | lecture du contenu uniquement **en pratique** : le rôle porte `crm:own`, mais aucune route ne l'exige (les routes CRM exigent `crm:read`/`crm:write`, `backend/src/app.ts`), donc **un collaborateur n'a aucun accès au CRM** aujourd'hui. Le filtrage « ses propres éléments » n'est pas appliqué. |
 | `viewer` | lecture du contenu et du CRM, aucune écriture |
 | `user` | aucun droit (compte public sans accès au back-office) |
 
 Recommandation : un seul ou deux comptes `admin` (créés par `admin:create`, 3.5) ; donner à chaque personne le rôle
 le plus faible qui suffit ; désactiver (`isActive`) les comptes des personnes qui partent plutôt que de partager un
 mot de passe. Les comptes d'équipe se créent dans le back-office (API `POST /api/admin/users`, réservée aux `admin`).
-La page publique `/register` existe côté site, mais **l'API n'a aucune route d'inscription** (`backend/src/modules/auth/auth.routes.ts` : login, forgot/reset password, me, logout seulement) : l'inscription publique ne fonctionne pas en l'état.
+La page `/register` a été supprimée (PR #19) : `/register` redirige vers `/admin/login` (`src/App.jsx`), et l'API n'a
+aucune route d'inscription (`backend/src/modules/auth/auth.routes.ts` : login, forgot/reset password, me, logout).
+Il n'y a pas d'inscription publique : les comptes sont créés par un `admin`.
 
 ## 8. RGPD et contenu légal
 
@@ -421,13 +463,12 @@ visiteur. [VÉRIFIÉ]
 
 ### 8.2 Désinscription de la newsletter : état réel
 
-- Sur `main` : **aucune désinscription publique**. Seule l'équipe peut passer un abonné en `unsubscribed` depuis
-  `/admin/newsletter` (`newsletter.admin.routes.ts`). Une personne déjà inscrite ou désinscrite ne peut pas se
-  réinscrire par le formulaire public (volontaire).
-- La PR #17 (ouverte, non fusionnée) ajoute un lien de désinscription publique. Elle précise qu'aucun envoi de
-  newsletter n'est créé : il n'y a donc, de toute façon, **aucun envoi d'e-mail aux abonnés** dans le code.
-  Avant d'envoyer la moindre newsletter (avec un outil externe ou du code futur), la désinscription doit être
-  en place.
+- La PR #17 est fusionnée : une **désinscription publique** existe (page `/newsletter/desinscription`, API
+  `POST /api/newsletter/unsubscribe`, limitée à 5/min par IP, jeton signé dérivé de `JWT_SECRET`, voir 2.2). L'équipe
+  peut aussi passer un abonné en `unsubscribed` depuis `/admin/newsletter`. Une personne déjà inscrite ou désinscrite
+  ne peut pas se réinscrire par le formulaire public (volontaire).
+- Le code ne contient **aucun envoi de newsletter** aux abonnés. **Double opt-in non implémenté** : un abonné est
+  enregistré dès la saisie de son e-mail, sans confirmation par lien ; décision produit en attente (voir 12).
 
 ### 8.3 Conservation
 
@@ -459,23 +500,23 @@ Cocher chaque ligne. **BLOQUANT** = ne pas ouvrir au public tant que ce n'est pa
 - [ ] **BLOQUANT** Fournisseur SMTP choisi, SPF/DKIM/DMARC publiés (6.3), test d'envoi réel réussi (6.4).
 - [ ] **BLOQUANT** Politique de sauvegarde décidée, première sauvegarde faite ET **restauration testée** (5).
 - [ ] **BLOQUANT** Mentions légales complétées (immatriculation, hébergeur, responsable des données) (8.4).
-- [ ] **BLOQUANT** Décision sur la désinscription newsletter avant tout envoi (8.2) ; décision sur la PR #17.
+- [ ] **BLOQUANT** Avant tout envoi de newsletter : décision sur le double opt-in (8.2, point ouvert). La désinscription publique existe (PR #17).
+- [ ] **BLOQUANT** HTTPS actif (cookie `Secure`) et en-têtes de sécurité (CSP, HSTS, Referrer-Policy) configurés côté hébergeur du site statique (7.2).
 - [ ] `VITE_API_URL` défini pour le build du site (2.4).
-- [ ] Lien « Ouvrir dans le back-office » corrigé ou connu (11).
 - [ ] Domaine de `public/sitemap.xml`, `public/robots.txt`, `index.html` vérifié (3.7).
 - [ ] Vérifié dans le dépôt : migrations, rôles, protections du chapitre 7.1, aucun `.env` versionné (`git ls-files` ne montre que `backend/src/config/env.ts`, `backend/tests/setupEnv.ts` et `backend/postman/INAREF-Nexus.postman_environment.json` comme fichiers au nom contenant « env » (ce dernier ne contient pas de valeur secrète : variables vides)).
 
 ### Pendant
 
 - [ ] Sauvegarde de la base juste avant.
-- [ ] `npm ci`, `npx prisma generate`, `npm run build` (backend), puis `npx prisma migrate deploy`.
-- [ ] Création du premier administrateur sans mot de passe en argument (3.5).
+- [ ] `npm ci`, `npx prisma generate`, `npm run build` (backend), puis `npm run db:deploy`.
+- [ ] Création du premier administrateur sans mot de passe en argument : `npm run admin:create:prod` (3.5).
 - [ ] Démarrage supervisé de l'API (redémarrage automatique) ; build du site avec `VITE_API_URL`, publication de `dist/`.
 - [ ] Renvoi de toutes les adresses vers `index.html` sur l'hébergement statique.
 
 ### Après
 
-- [ ] `GET /up` répond ; connexion à `/admin/login` OK ; cookie marqué `Secure` (outils du navigateur).
+- [ ] `GET /up` répond 200 (503 si la base est injoignable) ; connexion à `/admin/login` OK ; cookie marqué `Secure` (outils du navigateur).
 - [ ] Un formulaire de contact apparaît dans `/admin/demandes` et l'alerte e-mail arrive.
 - [ ] Réinitialisation de mot de passe : e-mail reçu, lien valide.
 - [ ] Deux visiteurs depuis deux IP n'ont pas la même limite de débit (7.3).
@@ -499,27 +540,22 @@ faites en local par leurs auteurs. Avant la mise en production, relancer à la m
 
 ## 11. Points connus à corriger (état de `main`)
 
-Écarts constatés entre le code et ce dont l'exploitation a besoin. Les PR ouvertes relevées pendant la rédaction : #17 (désinscription newsletter), #18 (nettoyages : piège anti-robot du
-rendez-vous, stubs inutilisés, clés de traduction mortes ; plus listée comme ouverte au dernier relevé, donc peut-être
-fusionnée ou fermée) et #19 (réinitialisation du mot de passe côté site, retrait des routes `/login` et `/register`
-factices ; cela concernerait la ligne `/register` ci-dessous, à revérifier une fois fusionnée). Aucune ne corrige les
-autres points du tableau d'après leur description. Si une autre PR de correction est ouverte, la marquer ici :
-« corrigé par une PR ouverte, non fusionnée ».
+Écarts constatés entre le code et ce dont l'exploitation a besoin. Les PR #17 (désinscription), #18, #19 (réinitialisation
+côté site, retrait de `/register`), #20, #21 (durcissement production) et #28 (`/up`, validations env) sont fusionnées ;
+la PR de cette série (auth, nettoyages, docs) aussi une fois fusionnée. Les points de l'ancienne liste désormais corrigés
+sont retirés ; restent :
 
 | Point | État sur `main` | Correctif |
 |---|---|---|
-| `NODE_ENV` vaut `development` par défaut et `npm start` ne la fixe pas | Vrai (2.3) | Aucune PR connue de l'auteur de ce guide ; à confirmer |
-| Lien d'alerte e-mail vers `/admin/requests` (route réelle `/admin/demandes`) | Vrai (`mailer.ts`) | À confirmer |
-| SMTP sans option TLS (`secure`, `requireTLS`) | Vrai (6.1) | À confirmer |
-| `/up` ne teste pas la base | Vrai (3.8) | À confirmer |
-| `prisma` en devDependency, pas de script `migrate deploy` | Vrai (3.1, 3.3) | À confirmer |
-| `TRUST_PROXY` = 0 par défaut | Vrai (7.3) | À confirmer |
-| Limitation de débit en mémoire (un seul processus) | Vrai (7.3) | À confirmer |
+| `prisma` en devDependency | Vrai (3.1) ; le script `npm run db:deploy` existe | Installer les devDependencies sur la machine de migration |
+| `TRUST_PROXY` = 0 par défaut | Vrai (7.3) | À régler selon l'hébergement |
+| Limitation de débit en mémoire (un seul processus) | Vrai (7.3) | Un seul processus d'API |
 | Images chargées depuis `https://centre.inaref.com` (ancien site) | Vrai : `index.html`, graines `backend/prisma/seed.ts` et 12 fichiers de `src/` y renvoient. Si l'ancien site disparaît, les images disparaissent. À rapatrier ou héberger : **À DÉCIDER** | n/a |
-| `/manifest.json` référencé mais absent | Vrai | À confirmer |
-| Invite `admin:create` dit « min. 8 » (règle réelle : 12) | Vrai | À confirmer |
-| Page `/register` sans route API correspondante | Vrai | À confirmer |
-| `npm run db:seed` supprime des données | Vrai (3.4) | n/a |
+| `/manifest.json` référencé mais absent | Vrai | Non corrigé |
+| En-têtes de sécurité du site statique absents du dépôt | Vrai (7.2) | À configurer chez l'hébergeur |
+| Permission `crm:own` non appliquée (collaborateur sans accès CRM) | Vrai (7.5) | Décision produit |
+| Double opt-in newsletter absent | Vrai (8.2) | Décision produit, non implémenté |
+| `npm run db:seed` supprime des données | Vrai (3.4), protégé par `ALLOW_PRODUCTION_SEED=1` | n/a |
 
 ### Écarts avec la documentation existante
 
@@ -543,7 +579,7 @@ autres points du tableau d'après leur description. Si une autre PR de correctio
 6. Fréquence, rétention, stockage et chiffrement des sauvegardes ; qui teste la restauration et quand.
 7. Fréquence de rotation de `JWT_SECRET` et des autres secrets ; qui les détient.
 8. Durées de conservation des données personnelles ; procédure d'effacement ; responsable du traitement ; contenu final des mentions légales ; utilisation de Google Fonts ; bandeau cookies si nécessaire.
-9. Fusion ou non de la PR #17 (désinscription) avant tout envoi de newsletter.
+9. Double opt-in de la newsletter (confirmation par lien) avant tout envoi : décision produit non prise, non implémenté.
 10. Rapatriement des images hébergées sur `centre.inaref.com`.
-11. Supervision / alertes de disponibilité (la route `/up` ne suffit pas, voir 3.8).
+11. Supervision / alertes de disponibilité (`/up` teste la base mais ne suffit pas à alerter, voir 3.8).
 12. Qui reçoit les comptes `admin` et quels rôles pour les autres personnes.
