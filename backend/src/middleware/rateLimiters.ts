@@ -29,6 +29,18 @@ export const loginLimiter = rateLimit({
   message: jsonRateLimitMessage,
 });
 
+// Plafond par IP seule sur forgot-password : le couple email+IP ci-dessous se contourne en changeant d'email.
+const FORGOT_PASSWORD_IP_LIMIT_PER_MINUTE = 10;
+
+export const forgotPasswordIpLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: FORGOT_PASSWORD_IP_LIMIT_PER_MINUTE,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req: Request) => ipKeyGenerator(req.ip ?? 'unknown'),
+  message: jsonRateLimitMessage,
+});
+
 // Anti spam d'emails de réinitialisation.
 export const forgotPasswordLimiter = rateLimit({
   windowMs: 60 * 1000,
