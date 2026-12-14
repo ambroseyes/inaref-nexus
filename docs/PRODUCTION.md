@@ -201,7 +201,7 @@ compte utilisateur. Il s'exécute via `ts-node-dev` (devDependency). Les images 
 Commande en production : `npm run admin:create:prod` (`NODE_ENV=production node dist/cli/createAdmin.js`, code
 compilé par `npm run build`, aucune dépendance de développement requise à l'exécution). En développement :
 `npm run admin:create` (`ts-node-dev`). Programme : `backend/src/cli/createAdmin.ts`. Options : `--email`,
-`--password`, `--name` (défaut `Admin`). Le mot de passe fait **12 caractères minimum** (`PASSWORD_MIN_LENGTH`
+`--password`, `--name` (défaut `Admin`), `--yes`. Le mot de passe fait **12 caractères minimum** (`PASSWORD_MIN_LENGTH`
 dans `backend/src/modules/auth/auth.validation.ts`) ; l'invite affiche aussi 12.
 
 Pour ne pas laisser le mot de passe dans l'historique du shell, **ne pas utiliser `--password`**. Lancer
@@ -214,7 +214,11 @@ npm run admin:create:prod -- --email admin@CHANGE_ME.example --name "CHANGE_ME"
 Le programme demande alors le mot de passe à l'écran. La saisie est **masquée** (l'écho des caractères est coupé
 dans `prompt(..., hidden = true)`) et n'est pas écrite dans l'historique. **Limite : ce masquage n'a pas été testé
 dans un vrai terminal** (vérifié par lecture du code seulement) ; faire la saisie dans un terminal privé. Si l'e-mail
-existe déjà, le programme **promeut** simplement ce compte en administrateur sans changer son mot de passe.
+existe déjà, le programme affiche son rôle et son état et **demande une confirmation** (`--yes` pour un usage non
+interactif) avant de le promouvoir administrateur ; la promotion ne change pas son mot de passe, **réactive** le compte,
+**révoque ses sessions** et est tracée dans l'audit (`admin.promoted_via_cli`, de même `admin.created_via_cli` à la
+création). L'e-mail est contrôlé (espaces, casse, format) avant toute requête en base. Si l'API privée de `readline`
+utilisée pour le masquage est absente (autre version de Node), la saisie est refusée plutôt qu'affichée en clair.
 Ensuite, créer les autres comptes depuis le back-office (menu équipe, route `/admin/equipe`), voir 7.5. [VÉRIFIÉ]
 
 ### 3.6 Démarrer l'API
@@ -253,19 +257,35 @@ final diffère) et `public/formation/`. `index.html` référence `/manifest.json
 
 ### 3.9 Déploiement Docker + Caddy observé sur le serveur de test 192.168.88.148
 
-Structure seulement, telle que rapportée par le propriétaire du serveur de test (réseau privé). **Ces fichiers ne
-sont pas dans le dépôt et n'ont pas été relus ici** : aucune valeur de `.env`, aucun secret, et les noms exacts de
-services ou de volumes ne sont volontairement pas reproduits. Ce n'est pas une configuration de production validée.
+Constaté le 14 décembre 2026 en lecture sur le serveur (Ubuntu, Docker, aucun Node ni MySQL installés sur l'hôte). **C'est un
+serveur de test sur réseau local, pas une configuration de production** : HTTP seulement (pas de HTTPS, donc le cookie
+`Secure` de la production n'y fonctionnerait pas), `NODE_ENV=development`, pilote d'e-mail `log` (aucun e-mail réel).
+Les fichiers de ce serveur ne sont pas dans le dépôt ; aucune valeur de `.env` ni aucun secret n'est reproduit ici.
 
-- **docker compose** : l'API tourne dans un conteneur, démarré par `docker compose`. Les variables viennent d'un
-  fichier `.env` hors dépôt.
-- **Caddyfile** : Caddy sert le site statique et fait un **reverse proxy de `/api` et de `/storage`** vers l'API : site
-  et API partagent la même origine, ce qui convient au cookie `sameSite=lax`. Un seul proxy devant l'API :
-  `TRUST_PROXY=1` (7.3). Caddy fournit aussi l'HTTPS, indispensable au cookie `Secure` même sur IP privée (note en tête).
-- **volumes** : les données persistantes (base MySQL, dossier `storage/`, état de Caddy) sont sur des volumes Docker,
-  pas dans les conteneurs. [À préciser par le propriétaire]
-- **migrations** : lancées à la demande, jamais au démarrage de l'API :
-  `docker compose run --rm api npx prisma migrate deploy` (l'image doit donc contenir la CLI `prisma`, voir 3.1).
+- **Reverse proxy commun** (`~/stack`, projet compose `edge`) : conteneur `caddy:2-alpine` qui publie le port 80. Son
+  `Caddyfile` écoute en `:80` (HTTP), envoie **`/api/*` et `/storage/*` vers le conteneur de l'API** (port 8000) et sert le
+  site statique pour le reste (`try_files {path} /index.html`, indispensable au routage côté navigateur). Le dossier du
+  site est monté en lecture seule depuis l'hôte (`~/inaref-site/dist`). Site et API partagent la même origine, ce qui
+  convient au cookie `sameSite=lax`. Un seul proxy devant l'API : `TRUST_PROXY=1` (7.3).
+- **Application** (`~/stack/inaref`, projet compose `inaref`) : deux conteneurs. `db` (`mysql:8.4`, volume nommé pour
+  les données, contrôle de santé) et `api` (image construite depuis `~/stack/inaref/api` avec un `Dockerfile` basé sur
+  `node:22-bookworm-slim`, qui installe tout, compile avec `npm run build` et lance `node dist/server.js`). Réseaux :
+  `internal` (API ↔ base) et `proxy` (API ↔ Caddy). La base n'est pas publiée sur l'hôte. Les secrets (mots de passe de
+  la base, `JWT_SECRET`) viennent d'un fichier `.env` hors dépôt, en droits 600.
+- **Volumes** : base MySQL, dossier d'envois de l'API (`uploads`) et état de Caddy sont sur des volumes Docker, pas dans
+  les conteneurs.
+- **Migrations** : jamais au démarrage de l'API. À lancer à la demande :
+  `docker compose run --rm api npx prisma migrate deploy` (la CLI `prisma` est dans l'image car les dépendances de
+  développement y sont installées). `npx prisma migrate status` indique s'il reste des migrations en attente (lecture seule).
+- **Mise à jour constatée** : (1) dump de la base avec `mysqldump` exécuté dans le conteneur `db` et copie des anciens
+  dossiers `api` et `dist` ; (2) envoi des nouvelles sources dans un dossier voisin, **construction de l'image de
+  prévisualisation sans toucher au service**, puis `migrate status` ; (3) remplacement du dossier `api`,
+  `docker compose build api` puis `docker compose up -d api` ; (4) remplacement du **contenu** de `dist/` sur place (le
+  dossier est monté dans Caddy : le renommer ne serait pas vu par le conteneur) ; (5) vérification de `/up` depuis le
+  conteneur et des routes publiques depuis un poste du réseau.
+- **À faire pour une vraie production** : HTTPS (par exemple un bloc Caddy avec un nom de domaine, ou un certificat
+  interne), `NODE_ENV=production`, `MAIL_DRIVER=smtp` avec les variables `MAIL_*`, `FRONTEND_URL` en `https://…`, sauvegarde
+  automatique de la base hors du serveur et test de restauration.
 
 ## 4. Mises à jour et retour arrière
 
