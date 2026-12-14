@@ -168,6 +168,9 @@ export default function Navbar() {
                   <Calendar className="w-4 h-4 mr-1.5" /> {t("nav.appointment")}
                 </Button>
               </Link>
+              <button onClick={() => setSearchOpen(true)} aria-label={t("nav.search")} className="lg:hidden w-11 h-11 flex items-center justify-center rounded-xl hover:bg-synapse-linen transition-colors text-synapse-deep">
+                <Search className="w-5 h-5" />
+              </button>
               <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl hover:bg-synapse-linen transition-colors text-synapse-deep">
                 {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
