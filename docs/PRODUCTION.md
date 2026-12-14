@@ -201,7 +201,7 @@ compte utilisateur. Il s'exécute via `ts-node-dev` (devDependency). Les images 
 Commande en production : `npm run admin:create:prod` (`NODE_ENV=production node dist/cli/createAdmin.js`, code
 compilé par `npm run build`, aucune dépendance de développement requise à l'exécution). En développement :
 `npm run admin:create` (`ts-node-dev`). Programme : `backend/src/cli/createAdmin.ts`. Options : `--email`,
-`--password`, `--name` (défaut `Admin`). Le mot de passe fait **12 caractères minimum** (`PASSWORD_MIN_LENGTH`
+`--password`, `--name` (défaut `Admin`), `--yes`. Le mot de passe fait **12 caractères minimum** (`PASSWORD_MIN_LENGTH`
 dans `backend/src/modules/auth/auth.validation.ts`) ; l'invite affiche aussi 12.
 
 Pour ne pas laisser le mot de passe dans l'historique du shell, **ne pas utiliser `--password`**. Lancer
@@ -214,7 +214,11 @@ npm run admin:create:prod -- --email admin@CHANGE_ME.example --name "CHANGE_ME"
 Le programme demande alors le mot de passe à l'écran. La saisie est **masquée** (l'écho des caractères est coupé
 dans `prompt(..., hidden = true)`) et n'est pas écrite dans l'historique. **Limite : ce masquage n'a pas été testé
 dans un vrai terminal** (vérifié par lecture du code seulement) ; faire la saisie dans un terminal privé. Si l'e-mail
-existe déjà, le programme **promeut** simplement ce compte en administrateur sans changer son mot de passe.
+existe déjà, le programme affiche son rôle et son état et **demande une confirmation** (`--yes` pour un usage non
+interactif) avant de le promouvoir administrateur ; la promotion ne change pas son mot de passe, **réactive** le compte,
+**révoque ses sessions** et est tracée dans l'audit (`admin.promoted_via_cli`, de même `admin.created_via_cli` à la
+création). L'e-mail est contrôlé (espaces, casse, format) avant toute requête en base. Si l'API privée de `readline`
+utilisée pour le masquage est absente (autre version de Node), la saisie est refusée plutôt qu'affichée en clair.
 Ensuite, créer les autres comptes depuis le back-office (menu équipe, route `/admin/equipe`), voir 7.5. [VÉRIFIÉ]
 
 ### 3.6 Démarrer l'API

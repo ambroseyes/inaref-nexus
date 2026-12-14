@@ -4,12 +4,15 @@
  * Usage :
  *   npm run admin:create -- --email admin@inaref.com --password "un-mot-de-passe-solide"
  *   npm run admin:create            (mode interactif si les flags sont omis)
+ *
+ * Si le compte existe déjà, une confirmation est demandée avant de le promouvoir administrateur
+ * (option --yes pour un usage non interactif). La promotion réactive le compte, révoque ses sessions
+ * et est tracée dans l'audit.
  */
 import { createInterface } from 'node:readline/promises';
-import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
-import { hashPassword } from '@/lib/password';
 import { PASSWORD_MIN_LENGTH } from '@/modules/auth/auth.validation';
+import { normalizeEmail, provisionAdmin } from '@/cli/adminAccount';
 
 function readArg(name: string): string | undefined {
   const prefix = `--${name}`;
@@ -30,7 +33,12 @@ async function prompt(question: string, hidden = false): Promise<string> {
   }
 
   // Saisie masquée : on coupe l'écho des caractères tapés (readline n'a pas d'option native).
-  const out = rl as unknown as { _writeToOutput: (text: string) => void };
+  const out = rl as unknown as { _writeToOutput?: (text: string) => void };
+  if (typeof out._writeToOutput !== 'function') {
+    // API privée de readline absente (version de Node différente) : on refuse plutôt que d'afficher le mot de passe.
+    rl.close();
+    throw new Error("Saisie masquée indisponible avec cette version de Node. Utilisez --password (visible dans l'historique du shell) ou une autre version de Node.");
+  }
   const write = out._writeToOutput.bind(rl);
   let prompted = false;
   out._writeToOutput = (text: string) => {
@@ -45,52 +53,56 @@ async function prompt(question: string, hidden = false): Promise<string> {
   return answer;
 }
 
-const credentialsSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(PASSWORD_MIN_LENGTH, `Le mot de passe doit faire au moins ${PASSWORD_MIN_LENGTH} caractères.`),
-});
+function hasFlag(name: string): boolean {
+  return process.argv.includes(`--${name}`);
+}
 
 async function main() {
-  let email = readArg('email');
-  let password = readArg('password');
+  const rawEmail = readArg('email') ?? (await prompt("Email de l'admin : "));
   const name = readArg('name') ?? 'Admin';
 
+  // Validation avant toute requête en base.
+  const email = normalizeEmail(rawEmail);
   if (!email) {
-    email = await prompt('Email de l\'admin : ');
-  }
-
-  const existing = await prisma.user.findUnique({ where: { email } });
-
-  if (existing) {
-    await prisma.user.update({ where: { id: existing.id }, data: { role: 'admin' } });
-    console.log(`Utilisateur existant ${email} promu administrateur.`);
-    return;
-  }
-
-  if (password) {
-    console.warn('Attention : un mot de passe passé en argument reste visible dans l\'historique du shell et la liste des processus. Préférez le mode interactif.');
-  } else {
-    password = await prompt(`Mot de passe (min. ${PASSWORD_MIN_LENGTH} caractères) : `, true);
-  }
-
-  const result = credentialsSchema.safeParse({ email, password });
-
-  if (!result.success) {
-    console.error('Erreur :', result.error.issues.map((i) => i.message).join(' '));
+    console.error("Erreur : l'adresse e-mail n'est pas valide.");
     process.exitCode = 1;
     return;
   }
 
-  await prisma.user.create({
-    data: {
-      name,
-      email: result.data.email,
-      password: await hashPassword(result.data.password),
-      role: 'admin',
+  const outcome = await provisionAdmin({
+    email,
+    name,
+    getPassword: async () => {
+      const fromArg = readArg('password');
+      if (fromArg) {
+        console.warn("Attention : un mot de passe passé en argument reste visible dans l'historique du shell et la liste des processus. Préférez le mode interactif.");
+        return fromArg;
+      }
+      return prompt(`Mot de passe (min. ${PASSWORD_MIN_LENGTH} caractères) : `, true);
+    },
+    confirmPromotion: async (existing) => {
+      if (hasFlag('yes')) return true;
+      const state = existing.isActive ? 'actif' : 'DÉSACTIVÉ (il sera réactivé)';
+      const answer = await prompt(`Le compte ${existing.email} existe déjà (rôle : ${existing.role}, ${state}). Le promouvoir administrateur ? [oui/non] : `);
+      return ['oui', 'o', 'yes', 'y'].includes(answer.trim().toLowerCase());
     },
   });
 
-  console.log(`Compte administrateur créé : ${email}`);
+  switch (outcome.kind) {
+    case 'created':
+      console.log(`Compte administrateur créé : ${email}`);
+      break;
+    case 'promoted':
+      console.log(`Utilisateur existant ${email} promu administrateur (compte réactivé, sessions révoquées).`);
+      break;
+    case 'declined':
+      console.log('Promotion annulée : aucun changement.');
+      break;
+    case 'invalid_password':
+      console.error('Erreur :', outcome.message);
+      process.exitCode = 1;
+      break;
+  }
 }
 
 main()
