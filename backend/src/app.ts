@@ -24,9 +24,8 @@ import { articlesRouter } from '@/modules/articles/articles.routes';
 import { adminAppointmentsRouter } from '@/modules/appointments/appointments.admin.routes';
 import { adminArticlesRouter } from '@/modules/articles/articles.admin.routes';
 import { searchRouter } from '@/modules/search/search.routes';
-import { prisma } from '@/lib/prisma';
-
-const HEALTH_TIMEOUT_MS = 2000;
+import { isDatabaseHealthy } from '@/lib/health';
+import { healthLimiter } from '@/middleware/healthLimiter';
 
 export const app = express();
 
@@ -39,7 +38,7 @@ if (env.TRUST_PROXY > 0) {
 app.use(helmet());
 app.use(
   cors({
-    origin: env.FRONTEND_URL, // doit être explicite (pas '*') : requis avec credentials: true
+    origin: new URL(env.FRONTEND_URL).origin, // origine seule (sans chemin ni « / » final) ; doit être explicite (pas '*') : requis avec credentials: true
     credentials: true, // autorise le navigateur à envoyer/recevoir le cookie httpOnly
   }),
 );
@@ -47,20 +46,12 @@ app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 
 // Santé : vérifie que la base répond (SELECT 1, délai court). Aucun détail d'erreur n'est renvoyé.
-app.get('/up', async (_req, res) => {
-  let timer: NodeJS.Timeout | undefined;
-  try {
-    await Promise.race([
-      prisma.$queryRaw`SELECT 1`,
-      new Promise((_resolve, reject) => {
-        timer = setTimeout(() => reject(new Error('timeout')), HEALTH_TIMEOUT_MS);
-      }),
-    ]);
+// Public : limité en débit par IP, résultat mis en cache quelques secondes (voir lib/health).
+app.get('/up', healthLimiter, async (_req, res) => {
+  if (await isDatabaseHealthy()) {
     res.json({ status: 'ok' });
-  } catch {
+  } else {
     res.status(503).json({ status: 'unavailable' });
-  } finally {
-    clearTimeout(timer);
   }
 });
 // Fichiers publics : pas de fichiers cachés, pas de listing, pas d'interprétation du type par le navigateur.
