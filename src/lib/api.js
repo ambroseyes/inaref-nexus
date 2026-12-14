@@ -9,7 +9,7 @@ import { mapService, mapTherapist, toTherapistInput, mapAppointment, toAppointme
 // ── Public ────────────────────────────────────────────────────────────────────
 
 export const getServices = () => apiFetch("/api/services").then((data) => data.map(mapService));
-export const getService = (id) => apiFetch(`/api/services/${id}`).then(mapService);
+export const getService = (id) => apiFetch(`/api/services/${encodeURIComponent(id)}`).then(mapService);
 export const getTherapists = () => apiFetch("/api/therapists").then((data) => data.map(mapTherapist));
 export const getArticles = () => apiFetch("/api/articles").then((data) => data.map(mapArticle));
 export const getArticle = (id) => apiFetch(`/api/articles/${id}`).then(mapArticle);

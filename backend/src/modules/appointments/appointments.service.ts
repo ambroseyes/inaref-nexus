@@ -58,7 +58,7 @@ export async function createAppointment(input: CreateAppointmentInput) {
 
     return created;
   });
-  await notifyTeam(intake);
+  notifyTeam(intake);
 
   return appointment;
 }

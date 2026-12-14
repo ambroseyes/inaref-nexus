@@ -25,11 +25,9 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
     return res.status(422).json({ message: 'Données invalides.', errors });
   }
 
+  // Doublon : message fixe. meta.target est le nom d'un index interne, il reste côté journaux.
   if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
-    return res.status(422).json({
-      message: 'Cette valeur est déjà utilisée.',
-      errors: { [String(err.meta?.target ?? 'champ')]: ['Déjà utilisé.'] },
-    });
+    return res.status(422).json({ message: 'Cette valeur est déjà utilisée.' });
   }
 
   // Clé étrangère inexistante (ex. serviceId/therapistId inconnu) : erreur du client, pas du serveur.

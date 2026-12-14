@@ -57,7 +57,7 @@ async function newsletterHandler(req: Request, res: Response) {
 
   const email = normalizeEmail(body.email);
   if (await subscribeIfNew(email)) {
-    await notifyTeam({ kind: 'newsletter', name: email, email, source: 'newsletter', subject: 'Inscription newsletter' });
+    notifyTeam({ kind: 'newsletter', name: email, email, source: 'newsletter', subject: 'Inscription newsletter' });
   }
 
   res.status(200).json(NEWSLETTER_ACK);
