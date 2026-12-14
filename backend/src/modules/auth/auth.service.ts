@@ -96,8 +96,10 @@ export async function resetPassword({ token, password }: ResetPasswordInput): Pr
   // Mot de passe et audit dans la même transaction : si la trace échoue, le changement est annulé
   // (le lien reste valable) au lieu de répondre en erreur alors que le mot de passe a déjà changé.
   await prisma.$transaction(async (tx) => {
-    await tx.user.update({
-      where: { id: user.id },
+    // Conditionné au jeton encore valide : deux requêtes simultanées avec le même lien ne peuvent pas réussir toutes les deux
+    // (la seconde attend le verrou de la première, ne retrouve plus le jeton et échoue ; la transaction est alors annulée).
+    const { count } = await tx.user.updateMany({
+      where: { id: user.id, passwordResetTokenHash: tokenHash, passwordResetExpiresAt: { gt: new Date() }, isActive: true },
       data: {
         password: passwordHash,
         passwordResetTokenHash: null,
@@ -105,6 +107,7 @@ export async function resetPassword({ token, password }: ResetPasswordInput): Pr
         tokenVersion: { increment: 1 }, // Révoque toutes les sessions existantes.
       },
     });
+    if (count !== 1) throw AppError.validation({ token: ['Ce lien de réinitialisation est invalide ou a expiré.'] });
 
     await recordAudit({ userId: user.id, action: 'auth.password_reset', entity: 'user', entityId: user.id }, tx);
   });
