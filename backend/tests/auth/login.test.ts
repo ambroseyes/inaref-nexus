@@ -101,6 +101,15 @@ describe('POST /api/auth/login', () => {
     expect(res.body.errors).toHaveProperty('password');
   });
 
+  it('rejects a password longer than 200 characters', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'admin-long-password@inaref-test.com', password: 'x'.repeat(201) });
+
+    expect(res.status).toBe(422);
+    expect(res.body.errors).toHaveProperty('password');
+  });
+
   it('rate limits after 5 attempts per email+ip', async () => {
     await createAdmin({ email: 'admin-ratelimit@inaref-test.com', password: 'secret-password' });
 

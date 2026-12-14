@@ -58,6 +58,15 @@ export async function forgotPassword({ email }: ForgotPasswordInput): Promise<vo
     },
   });
 
+  // Tracé dans les deux cas (compte inconnu : sans userId) pour garder le même travail et ne rien révéler.
+  // Ni l'email saisi ni le jeton ne sont écrits dans l'audit.
+  await recordAudit({
+    userId: user?.id ?? null,
+    action: 'auth.password_reset_requested',
+    entity: 'user',
+    entityId: user?.id ?? null,
+  });
+
   if (user) {
     Promise.resolve()
       .then(() => sendResetPasswordEmail(user.email, token))
@@ -74,6 +83,7 @@ export async function resetPassword({ token, password }: ResetPasswordInput): Pr
     where: {
       passwordResetTokenHash: tokenHash,
       passwordResetExpiresAt: { gt: new Date() },
+      isActive: true, // un compte désactivé ne peut pas se réactiver via un lien de réinitialisation
     },
   });
 
@@ -90,4 +100,6 @@ export async function resetPassword({ token, password }: ResetPasswordInput): Pr
       tokenVersion: { increment: 1 }, // Révoque toutes les sessions existantes.
     },
   });
+
+  await recordAudit({ userId: user.id, action: 'auth.password_reset', entity: 'user', entityId: user.id });
 }
