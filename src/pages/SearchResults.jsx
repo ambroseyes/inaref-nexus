@@ -10,13 +10,19 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
 
+// Catégories de l'interface ; `?cat=` (posé par la barre de recherche du menu) est repris s'il est valide.
+const CATEGORY_KEYS = ["Tous", "Services", "Médecins", "Articles"];
+
 const CONDITION_PATHS = ["/centre-de-connaissances", "/centre-de-connaissances", "/centre-de-connaissances", "/centre-de-connaissances", "/centre-de-connaissances", "/centre-de-connaissances", "/services", "/services", "/services", "/services", "/services", "/services"];
 
 export default function SearchResults() {
   const { t } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get("q") || "");
-  const [activeCategory, setActiveCategory] = useState("Tous");
+  const [activeCategory, setActiveCategory] = useState(() => {
+    const fromUrl = searchParams.get("cat");
+    return CATEGORY_KEYS.includes(fromUrl) ? fromUrl : "Tous";
+  });
   const [results, setResults] = useState({ services: [], therapists: [], articles: [] });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -50,7 +56,7 @@ export default function SearchResults() {
   };
 
   // La soumission reflète seulement la requête dans l'URL ; la recherche est lancée par l'effet temporisé.
-  const handleSearch = (e) => { e.preventDefault(); setSearchParams({ q: query }); };
+  const handleSearch = (e) => { e.preventDefault(); setSearchParams(activeCategory === "Tous" ? { q: query } : { q: query, cat: activeCategory }); };
 
   const categoryLabels = t("search.categories");
   const staticConditions = t("search.staticConditions").map((c, i) => ({ ...c, path: CONDITION_PATHS[i] }));
@@ -60,7 +66,7 @@ export default function SearchResults() {
 
   const { services = [], therapists = [], articles = [] } = results;
   const total = services.length + therapists.length + articles.length + matchedConditions.length;
-  const categoryKeys = ["Tous", "Services", "Médecins", "Articles"];
+  const categoryKeys = CATEGORY_KEYS;
 
   return (
     <div className="min-h-screen bg-synapse-linen">
