@@ -2,6 +2,7 @@
   "searchState": {
     "error": "The search failed. Check your connection and try again.",
     "tooManyRequests": "Too many searches in a short time. Please wait a moment and try again.",
+    "filterByCategory": "Filter by category",
     "retry": "Retry"
   }
 }
