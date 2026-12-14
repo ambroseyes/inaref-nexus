@@ -60,6 +60,42 @@ describe('provisionAdmin : nouveau compte', () => {
   });
 });
 
+describe('provisionAdmin : compte déjà administrateur', () => {
+  it('ne demande aucune confirmation et ne change rien (sessions conservées, aucune trace)', async () => {
+    const existing = await createUser({ email: 'cli-already@inaref-test.com', role: 'admin' });
+
+    const outcome = await provisionAdmin({
+      email: 'cli-already@inaref-test.com',
+      name: 'Admin',
+      getPassword: neverAskPassword,
+      confirmPromotion: neverConfirm,
+    });
+
+    expect(outcome).toEqual({ kind: 'already_admin' });
+    const after = await prisma.user.findUniqueOrThrow({ where: { id: existing.id } });
+    expect(after.tokenVersion).toBe(existing.tokenVersion);
+    expect(await prisma.auditLog.count()).toBe(0);
+  });
+
+  it('un administrateur DÉSACTIVÉ passe quand même par la confirmation de réactivation', async () => {
+    await createUser({ email: 'cli-already-off@inaref-test.com', role: 'admin', isActive: false });
+    let asked = false;
+
+    const outcome = await provisionAdmin({
+      email: 'cli-already-off@inaref-test.com',
+      name: 'Admin',
+      getPassword: neverAskPassword,
+      confirmPromotion: async () => {
+        asked = true;
+        return false;
+      },
+    });
+
+    expect(asked).toBe(true);
+    expect(outcome).toEqual({ kind: 'declined' });
+  });
+});
+
 describe('provisionAdmin : compte existant', () => {
   it('ne change rien si la promotion est refusée', async () => {
     const existing = await createUser({ email: 'cli-declined@inaref-test.com', role: 'viewer' });

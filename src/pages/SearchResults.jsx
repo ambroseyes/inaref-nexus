@@ -15,18 +15,25 @@ const CATEGORY_KEYS = ["Tous", "Services", "Médecins", "Articles"];
 
 const CONDITION_PATHS = ["/centre-de-connaissances", "/centre-de-connaissances", "/centre-de-connaissances", "/centre-de-connaissances", "/centre-de-connaissances", "/centre-de-connaissances", "/services", "/services", "/services", "/services", "/services", "/services"];
 
+const categoryFromUrl = (searchParams) => {
+  const fromUrl = searchParams.get("cat");
+  return CATEGORY_KEYS.includes(fromUrl) ? fromUrl : "Tous";
+};
+
 export default function SearchResults() {
   const { t } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get("q") || "");
-  const [activeCategory, setActiveCategory] = useState(() => {
-    const fromUrl = searchParams.get("cat");
-    return CATEGORY_KEYS.includes(fromUrl) ? fromUrl : "Tous";
-  });
+  const [activeCategory, setActiveCategory] = useState(() => categoryFromUrl(searchParams));
   const [results, setResults] = useState({ services: [], therapists: [], articles: [] });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const latestRequest = useRef(0);
+
+  // Une nouvelle recherche lancée depuis la barre du menu change l'URL sans remonter la page : l'état suit l'URL.
+  const urlQuery = searchParams.get("q") || "";
+  const urlCategory = categoryFromUrl(searchParams);
+  useEffect(() => { setQuery(urlQuery); setActiveCategory(urlCategory); }, [urlQuery, urlCategory]);
 
   // Seul déclencheur de recherche : l'état (query, activeCategory), initialisé depuis ?q=, modifié par la saisie et les filtres.
   useEffect(() => {

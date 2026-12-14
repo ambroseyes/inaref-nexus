@@ -95,6 +95,9 @@ async function main() {
     case 'promoted':
       console.log(`Utilisateur existant ${email} promu administrateur (compte réactivé, sessions révoquées).`);
       break;
+    case 'already_admin':
+      console.log(`Le compte ${email} est déjà administrateur et actif : aucun changement.`);
+      break;
     case 'declined':
       console.log('Promotion annulée : aucun changement.');
       break;

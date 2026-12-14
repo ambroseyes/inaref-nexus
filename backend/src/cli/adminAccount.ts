@@ -17,6 +17,7 @@ export function normalizeEmail(raw: string): string | null {
 export type ProvisionOutcome =
   | { kind: 'created' }
   | { kind: 'promoted' }
+  | { kind: 'already_admin' }
   | { kind: 'declined' }
   | { kind: 'invalid_password'; message: string };
 
@@ -39,6 +40,9 @@ export async function provisionAdmin({ email, name, getPassword, confirmPromotio
   const existing = await prisma.user.findUnique({ where: { email } });
 
   if (existing) {
+    // Déjà administrateur et actif : rien à promouvoir, et on ne révoque pas ses sessions pour rien.
+    if (existing.role === 'admin' && existing.isActive) return { kind: 'already_admin' };
+
     const confirmed = await confirmPromotion({ email: existing.email, role: existing.role, isActive: existing.isActive });
     if (!confirmed) return { kind: 'declined' };
 
