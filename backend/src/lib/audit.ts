@@ -1,4 +1,4 @@
-import type { Prisma } from '@prisma/client';
+import type { Prisma, PrismaClient } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 
 export interface AuditEntry {
@@ -10,9 +10,12 @@ export interface AuditEntry {
   meta?: Prisma.InputJsonValue;
 }
 
+/** Client Prisma ou client de transaction : permet d'écrire l'audit dans la même transaction que l'opération tracée. */
+type AuditClient = Pick<PrismaClient, 'auditLog'> | Prisma.TransactionClient;
+
 /** Trace une opération sensible. Une erreur d'écriture remonte : on ne perd pas la trace en silence. */
-export async function recordAudit(entry: AuditEntry): Promise<void> {
-  await prisma.auditLog.create({
+export async function recordAudit(entry: AuditEntry, client: AuditClient = prisma): Promise<void> {
+  await client.auditLog.create({
     data: {
       userId: entry.userId,
       action: entry.action,

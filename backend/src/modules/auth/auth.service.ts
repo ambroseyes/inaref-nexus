@@ -91,15 +91,21 @@ export async function resetPassword({ token, password }: ResetPasswordInput): Pr
     throw AppError.validation({ token: ['Ce lien de réinitialisation est invalide ou a expiré.'] });
   }
 
-  await prisma.user.update({
-    where: { id: user.id },
-    data: {
-      password: await hashPassword(password),
-      passwordResetTokenHash: null,
-      passwordResetExpiresAt: null,
-      tokenVersion: { increment: 1 }, // Révoque toutes les sessions existantes.
-    },
-  });
+  const passwordHash = await hashPassword(password);
 
-  await recordAudit({ userId: user.id, action: 'auth.password_reset', entity: 'user', entityId: user.id });
+  // Mot de passe et audit dans la même transaction : si la trace échoue, le changement est annulé
+  // (le lien reste valable) au lieu de répondre en erreur alors que le mot de passe a déjà changé.
+  await prisma.$transaction(async (tx) => {
+    await tx.user.update({
+      where: { id: user.id },
+      data: {
+        password: passwordHash,
+        passwordResetTokenHash: null,
+        passwordResetExpiresAt: null,
+        tokenVersion: { increment: 1 }, // Révoque toutes les sessions existantes.
+      },
+    });
+
+    await recordAudit({ userId: user.id, action: 'auth.password_reset', entity: 'user', entityId: user.id }, tx);
+  });
 }
