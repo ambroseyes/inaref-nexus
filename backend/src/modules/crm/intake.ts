@@ -20,19 +20,11 @@ export function normalizeEmail(email: string): string {
 }
 
 /**
- * Fiche existante (même email, non archivée) ou, à défaut d'email, même téléphone ET même nom ; sinon null.
- * Le nom est exigé avec le téléphone : sans cela, un visiteur pourrait rattacher ses demandes à la fiche d'un tiers.
- */
-async function findExistingContact(tx: Prisma.TransactionClient, name: string, email?: string | null, phone?: string | null) {
-  if (email) return tx.contact.findFirst({ where: { email, archivedAt: null }, orderBy: { createdAt: 'asc' } });
-  if (phone) return tx.contact.findFirst({ where: { phone, name, archivedAt: null }, orderBy: { createdAt: 'asc' } });
-
-  return null;
-}
-
-/**
- * Enregistre une demande publique : fiche contact (réutilisée si elle existe, jamais fusionnée) + demande.
- * Tout se passe dans la transaction passée en paramètre : si elle échoue, rien n'est à moitié écrit.
+ * Enregistre une demande publique : une NOUVELLE fiche contact + la demande.
+ * Un courriel ou un téléphone déclaré par un visiteur n'est pas vérifié : s'en servir pour retrouver une fiche
+ * existante permettrait de greffer des demandes sur le dossier d'un tiers (et de lui faire apparaître du contenu
+ * choisi par un inconnu). Les doublons sont signalés au personnel (`findDuplicates`) qui rapproche à la main
+ * (PATCH /api/admin/requests/:id { contactId }, audité). Tout se passe dans la transaction passée en paramètre.
  */
 export async function recordInbound(
   tx: Prisma.TransactionClient,
@@ -41,9 +33,7 @@ export async function recordInbound(
   const email = input.email ? normalizeEmail(input.email) : null;
   const phone = input.phone?.trim() || null;
 
-  const contact =
-    (await findExistingContact(tx, input.name.trim(), email, phone)) ??
-    (await tx.contact.create({ data: { name: input.name.trim(), email, phone, source: input.source } }));
+  const contact = await tx.contact.create({ data: { name: input.name.trim(), email, phone, source: input.source } });
 
   const request = await tx.inboundRequest.create({
     data: {
@@ -70,13 +60,15 @@ export async function submitInbound(input: IntakeInput): Promise<InboundRequest>
 /**
  * Envoie l'alerte sans la faire attendre au visiteur (délais SMTP jusqu'à 8 s par étape).
  * Rien n'est attendu ni propagé : toute erreur, y compris synchrone, est journalisée avec son contexte.
+ * Minimisation : seul le TYPE de demande part par courriel. Nom, courriel, téléphone, message et motif
+ * (potentiellement médical) restent dans le back-office, derrière l'authentification.
  */
 export function notifyTeam(input: IntakeInput): void {
   const recipient = env.NOTIFY_EMAIL;
   if (!recipient) return;
 
   Promise.resolve()
-    .then(() => sendInboundRequestNotification(recipient, input))
+    .then(() => sendInboundRequestNotification(recipient, { kind: input.kind }))
     .catch((error: unknown) => {
       console.error(`Notification de demande entrante non envoyée (kind=${input.kind}, source=${input.source}) :`, error);
     });

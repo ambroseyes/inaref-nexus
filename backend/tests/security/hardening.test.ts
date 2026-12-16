@@ -110,7 +110,7 @@ describe('rendez-vous publics : validation', () => {
     const res = await request(app).post('/api/appointments').send({ ...valide, website: 'http://spam.example' });
 
     expect(res.status).toBe(201);
-    expect(res.body.id).toEqual(expect.any(String));
+    expect(res.body.reference).toEqual(expect.any(String));
     expect(res.body.website).toBeUndefined();
     expect(await prisma.appointment.count()).toBe(0);
     expect(await prisma.inboundRequest.count()).toBe(0);

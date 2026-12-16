@@ -5,10 +5,10 @@ import type { CreateAppointmentInput } from './appointments.validation';
 export async function createHandler(req: Request, res: Response) {
   const input = req.body as CreateAppointmentInput;
   // Robot : on répond comme à une réussite, sans rien enregistrer ni notifier.
-  if (input.website) return void res.status(201).json(appointmentsService.buildDecoyAppointment(input));
+  if (input.website) return void res.status(201).json(appointmentsService.buildDecoyReceipt());
 
   const appointment = await appointmentsService.createAppointment(input);
-  res.status(201).json(appointment);
+  res.status(201).json(appointmentsService.toReceipt(appointment.id));
 }
 
 export async function listHandler(req: Request, res: Response) {

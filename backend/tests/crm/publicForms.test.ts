@@ -32,11 +32,12 @@ describe('POST /api/contact-requests', () => {
     expect(req).toMatchObject({ kind: 'contact_form', status: 'new', contactId: contact.id, subject: 'Formation', message: FORM.message });
   });
 
-  it("réutilise la fiche existante au lieu de la dupliquer (même email, casse ignorée)", async () => {
+  it("ne rattache pas automatiquement au même courriel : fiche distincte, doublon signalé (voir intakePrivacy.test.ts)", async () => {
     await request(app).post('/api/contact-requests').send(FORM);
     await request(app).post('/api/contact-requests').send({ ...FORM, email: 'AWA@Example.com', message: 'Deuxième message.' });
 
-    expect(await prisma.contact.count()).toBe(1);
+    expect(await prisma.contact.count()).toBe(2);
+    expect(await prisma.contact.count({ where: { email: 'awa@example.com' } })).toBe(2); // courriel normalisé (casse ignorée)
     expect(await prisma.inboundRequest.count()).toBe(2);
   });
 
@@ -134,14 +135,15 @@ describe('POST /api/appointments alimente aussi le CRM', () => {
     expect(res.status).toBe(201);
 
     const req = await prisma.inboundRequest.findFirstOrThrow({ include: { contact: true } });
-    expect(req).toMatchObject({ kind: 'appointment', appointmentId: res.body.id ?? res.body.data?.id });
+    expect(req).toMatchObject({ kind: 'appointment', appointmentId: res.body.reference });
     expect(req.contact).toMatchObject({ name: 'Jean Ndzi', email: 'jean@example.com' });
   });
 
-  it("rattache à la fiche existante quand l'email correspond", async () => {
-    await prisma.contact.create({ data: { name: 'Jean N.', email: 'jean@example.com', type: 'client' } });
+  it("ne se rattache pas à la fiche existante du même courriel (rapprochement humain)", async () => {
+    const existing = await prisma.contact.create({ data: { name: 'Jean N.', email: 'jean@example.com', type: 'client' } });
     await request(app).post('/api/appointments').send(RDV);
-    expect(await prisma.contact.count()).toBe(1);
+    expect(await prisma.contact.count()).toBe(2);
+    expect(await prisma.inboundRequest.count({ where: { contactId: existing.id } })).toBe(0);
   });
 
   it("ne rattache pas une demande sans email à la fiche d'une autre personne ayant le même téléphone", async () => {

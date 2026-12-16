@@ -14,8 +14,9 @@ export const getTherapists = () => apiFetch("/api/therapists").then((data) => da
 export const getArticles = () => apiFetch("/api/articles").then((data) => data.map(mapArticle));
 export const getArticle = (id) => apiFetch(`/api/articles/${id}`).then(mapArticle);
 
+/** Renvoie l'accusé public { reference, status } : le serveur ne renvoie jamais les données du patient. */
 export const insertAppointment = (data) =>
-  apiFetch("/api/appointments", { method: "POST", body: toAppointmentInput(data) }).then(mapAppointment);
+  apiFetch("/api/appointments", { method: "POST", body: toAppointmentInput(data) });
 /** Formulaire de contact : enregistre la demande côté serveur (fiche contact + demande entrante). */
 export const insertContact = ({ name, email, phone, subject, message, website }) =>
   apiFetch("/api/contact-requests", { method: "POST", body: { name, email, phone, subject, message, website } });

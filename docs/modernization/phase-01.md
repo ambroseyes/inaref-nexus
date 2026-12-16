@@ -11,6 +11,10 @@ Branche : `modernization/phase-01-secure` (créée sur `40b9266`, fin de la phas
 
 | 3 | CSRF : `originGuard` sur toutes les écritures `/api` (Origin, sinon Referer, sinon Sec-Fetch-Site ; origine exacte du frontend) ; jeton retiré du corps de `POST /api/auth/login` ; en-tête `Authorization: Bearer` n'est plus accepté (cookie HttpOnly seul) ; collection Postman adaptée | P1-4 | PASS | `backend/tests/security/csrf.test.ts` : 11 tests, RED avant (8 échecs) puis GREEN ; 6 tests existants migrés de Bearer vers cookie ; suite complète 38 suites / 271 tests ; `tsc` et lint : exit 0 |
 
+| 4 | CRM public : plus de rattachement automatique par courriel/téléphone non vérifié (fiche neuve à chaque envoi, doublons signalés au personnel qui rapproche à la main via `PATCH /api/admin/requests/:id`, audité) ; `POST /api/appointments` ne renvoie plus que `{ reference, status: "received" }` (robots : même forme) ; courriel de notification limité au type de demande (ni nom, ni courriel, ni téléphone, ni message, ni motif) | P2-4, P1-2 (partiel : notification) | PASS | `backend/tests/crm/intakePrivacy.test.ts` : 9 tests, RED avant (9 échecs) puis GREEN ; 4 anciens tests mis à jour (réutilisation de fiche, sujet avec nom, `res.body.id`) ; suite complète 39 suites / 278 tests ; frontend lint/typecheck/build : exit 0 |
+
+**Limites de l'incrément 4.** P1-2 n'est que partiellement traité : le courriel est minimisé, mais `notes` et `message` restent stockés en clair en base, sans base légale, durée de conservation ni chiffrement applicatif (incrément « audit et vie privée »). Les doublons de fiches s'accumulent tant qu'aucun outil de fusion n'existe : le personnel les voit (`duplicates` sur la fiche) et peut rattacher une demande à une fiche, mais il n'y a pas de fusion de fiches. Les anciennes fiches déjà fusionnées par l'ancien comportement ne sont pas défaites. Un mail d'alerte par demande reste envoyé à `NOTIFY_EMAIL` : le volume n'est pas limité en cas d'attaque par formulaire (limiteur par IP seulement).
+
 **Limites de l'incrément 3.** Un client hors navigateur qui n'envoie ni Origin, ni Referer, ni Sec-Fetch-Site passe le contrôle (curl, scripts) : il n'est pas un vecteur CSRF, et `SameSite=Lax` reste actif en défense en profondeur. Une seule origine est autorisée (`FRONTEND_URL`) ; une liste multi-origines viendra avec le multisite (phase 02). `Secure` du cookie en production : déjà en place (`cookies.ts`), non rejoué en test (l'environnement de test n'est pas `production`). HSTS et CSP : non traités ici (BLOCKED tant que les sous-domaines ne sont pas qualifiés).
 
 **Précisions sur P1-1.** La matrice des rôles prévoit volontairement `crm:read` (lecture globale) pour `viewer` et `sales_manager` : l'existant le teste déjà (`roles.test.ts`) et je ne l'ai pas modifié, pour ne pas restreindre des rôles sans décision du propriétaire. Le défaut réel était `crm:own` jamais appliqué : le `collaborator` recevait 403 partout. Il accède désormais à son périmètre seulement. À confirmer par le propriétaire : `viewer` doit-il voir toutes les fiches ?
@@ -21,7 +25,7 @@ Branche : `modernization/phase-01-secure` (créée sur `40b9266`, fin de la phas
 
 2. ~~Autorisations~~ fait (incrément 2). Reste : permissions granulaires par site/département et rôles métier (accueil, formation, recherche…).
 3. ~~Sessions et CSRF~~ fait (incrément 3). Reste : expiration idle/absolue, révocation d'une session précise (aujourd'hui `tokenVersion` révoque toutes les sessions).
-4. CRM : rattachement par courriel non vérifié (P2-4), réponse RDV publique opaque, minimisation des notifications (P1-2).
+4. ~~CRM public~~ fait (incrément 4). Reste : chiffrement/rétention de `notes` et `message` (P1-2).
 5. MFA TOTP du personnel, codes de récupération, verrouillage (P2-3).
 6. Audit étendu et rétention (P2-5), pilote courriel `log` expurgé (P1-5), sauvegarde et restauration scriptées (P2-12).
 

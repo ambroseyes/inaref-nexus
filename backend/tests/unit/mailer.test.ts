@@ -6,7 +6,7 @@ describe('sendInboundRequestNotification : lien du back-office', () => {
   test('pointe vers la route frontend /admin/demandes', async () => {
     const log = jest.spyOn(console, 'log').mockImplementation(() => undefined);
 
-    await sendInboundRequestNotification('equipe@inaref-test.com', { kind: 'contact', name: 'Awa' });
+    await sendInboundRequestNotification('equipe@inaref-test.com', { kind: 'contact' });
 
     const body = String(log.mock.calls[0][0]);
     expect(body).toContain('href="http://localhost:5173/admin/demandes"');

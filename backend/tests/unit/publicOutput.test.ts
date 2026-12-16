@@ -36,22 +36,12 @@ describe('toPublicUser', () => {
 });
 
 describe('buildNotificationSubject', () => {
-  it('builds a readable subject from the kind and the visitor name', () => {
-    expect(buildNotificationSubject('contact_form', 'Awa Mbarga')).toBe('Nouvelle demande (contact_form) — Awa Mbarga');
+  it('ne contient que le type de demande, jamais de donnée du visiteur', () => {
+    expect(buildNotificationSubject('contact_form')).toBe('Nouvelle demande (contact_form)');
   });
 
-  it('removes line breaks so a visitor cannot inject headers', () => {
-    const subject = buildNotificationSubject('contact_form', 'Awa\r\nBcc: pirate@example.com');
-    expect(subject).not.toMatch(/[\r\n]/);
-  });
-
-  it('still produces a valid subject when the visitor name is empty', () => {
-    expect(buildNotificationSubject('newsletter', '')).toBe('Nouvelle demande (newsletter) — ');
-  });
-
-  it('neutralises HTML markup supplied by the visitor', () => {
-    const subject = buildNotificationSubject('contact_form', '<img src=x onerror=alert(1)>Pirate');
-    expect(subject).not.toMatch(/[<>]/);
-    expect(subject).toContain('Pirate');
+  it('retire sauts de ligne et balises (injection d’en-tête ou de balisage)', () => {
+    const subject = buildNotificationSubject('contact_form\r\nBcc: pirate@example.com<img src=x>');
+    expect(subject).not.toMatch(/[\r\n<>]/);
   });
 });

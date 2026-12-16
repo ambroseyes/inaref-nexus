@@ -7,26 +7,19 @@ import type { AppointmentStatus, Prisma } from '@prisma/client';
 import type { CreateAppointmentInput, UpdateAppointmentStatusInput } from './appointments.validation';
 
 
-/** Réponse factice (même forme qu'un rendez-vous créé) renvoyée aux robots ; rien n'est écrit en base. */
-export function buildDecoyAppointment(input: CreateAppointmentInput) {
-  const now = new Date();
+/** Accusé public : une référence opaque et un statut non sensible, jamais les données du patient. */
+export interface AppointmentReceipt {
+  reference: string;
+  status: 'received';
+}
 
-  return {
-    id: randomUUID(),
-    patientName: input.patientName,
-    patientPhone: input.patientPhone,
-    patientEmail: input.patientEmail ?? null,
-    civility: input.civility ?? null,
-    service: input.service,
-    serviceId: input.serviceId ?? null,
-    therapistId: input.therapistId ?? null,
-    preferredDate: input.preferredDate ? new Date(input.preferredDate) : null,
-    preferredTimeSlot: input.preferredTimeSlot ?? null,
-    notes: input.notes ?? null,
-    status: 'pending' as const,
-    createdAt: now,
-    updatedAt: now,
-  };
+export function toReceipt(reference: string): AppointmentReceipt {
+  return { reference, status: 'received' };
+}
+
+/** Accusé factice (même forme qu'un vrai) renvoyé aux robots ; rien n'est écrit en base. */
+export function buildDecoyReceipt(): AppointmentReceipt {
+  return toReceipt(randomUUID());
 }
 
 export async function createAppointment(input: CreateAppointmentInput) {
