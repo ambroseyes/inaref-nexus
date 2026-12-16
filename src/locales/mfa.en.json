@@ -1,0 +1,59 @@
+{
+  "mfa": {
+    "nav": "Security",
+    "codeLabel": "6-digit code",
+    "back": "Back",
+    "errors": {
+      "incorrect": "Incorrect code.",
+      "locked": "Too many attempts. Try again in 15 minutes.",
+      "expired": "Your sign-in has expired. Start again from the password.",
+      "forbiddenDisable": "Two-factor authentication is mandatory for your team: it cannot be turned off.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "login": {
+      "title": "Two-step verification",
+      "intro": "Enter the 6-digit code shown by your authenticator app.",
+      "recoveryIntro": "Enter one of your recovery codes. Each code can only be used once.",
+      "submit": "Verify",
+      "submitting": "Verifying...",
+      "useRecovery": "Use a recovery code",
+      "useCode": "Use the app code",
+      "recoveryLabel": "Recovery code"
+    },
+    "enroll": {
+      "required": "Your account must be protected with two-factor authentication before you can continue.",
+      "intro": "Add a second step to your sign-in with an authenticator app (Google Authenticator, Microsoft Authenticator, Aegis, 1Password…).",
+      "start": "Get started",
+      "starting": "Preparing...",
+      "scan": "1. Scan this QR code with your app.",
+      "qrAlt": "Two-factor authentication setup QR code",
+      "manual": "Can't scan? Enter this key in the app:",
+      "enterCode": "2. Enter the 6-digit code shown by the app.",
+      "confirm": "Turn on",
+      "confirming": "Turning on...",
+      "recoveryTitle": "Keep your recovery codes",
+      "recoveryWarn": "These codes will not be shown again. Each works once and lets you sign in if you lose your phone.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "download": "Download",
+      "saved": "I have stored these codes safely",
+      "finish": "Done"
+    },
+    "security": {
+      "title": "Account security",
+      "on": "Two-factor authentication is on",
+      "off": "Two-factor authentication is off",
+      "offHelp": "Protect your account with an authenticator app: your password alone will no longer be enough to sign in.",
+      "enable": "Turn on two-factor authentication",
+      "recoverySection": "Recovery codes",
+      "recoveryHelp": "Old codes stop working. A code from the app is required.",
+      "regenerate": "Generate new codes",
+      "regenerating": "Generating...",
+      "disableSection": "Turn off two-factor authentication",
+      "disableHelp": "Password and code required. You will be signed out of all your devices.",
+      "password": "Password",
+      "disable": "Turn off",
+      "disabling": "Turning off..."
+    }
+  }
+}

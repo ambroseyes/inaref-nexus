@@ -10,8 +10,10 @@ import searchEn from "@/locales/search.en.json";
 
 import newsletterFr from "@/locales/newsletter.fr.json";
 import newsletterEn from "@/locales/newsletter.en.json";
+import mfaFr from "@/locales/mfa.fr.json";
+import mfaEn from "@/locales/mfa.en.json";
 
-const translations = { fr: { ...fr, ...pagesFr, ...crmFr, ...searchFr, ...newsletterFr }, en: { ...en, ...pagesEn, ...crmEn, ...searchEn, ...newsletterEn } };
+const translations = { fr: { ...fr, ...pagesFr, ...crmFr, ...searchFr, ...newsletterFr, ...mfaFr }, en: { ...en, ...pagesEn, ...crmEn, ...searchEn, ...newsletterEn, ...mfaEn } };
 const STORAGE_KEY = "inaref_lang";
 const SUPPORTED = ["fr", "en"];
 

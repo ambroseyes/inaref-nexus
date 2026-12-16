@@ -1,0 +1,59 @@
+{
+  "mfa": {
+    "nav": "Sécurité",
+    "codeLabel": "Code à 6 chiffres",
+    "back": "Retour",
+    "errors": {
+      "incorrect": "Code incorrect.",
+      "locked": "Trop de tentatives. Réessayez dans 15 minutes.",
+      "expired": "La connexion a expiré. Recommencez depuis le mot de passe.",
+      "forbiddenDisable": "La double authentification est obligatoire pour votre équipe : elle ne peut pas être désactivée.",
+      "generic": "Une erreur est survenue. Réessayez."
+    },
+    "login": {
+      "title": "Vérification en deux étapes",
+      "intro": "Saisissez le code à 6 chiffres affiché par votre application d'authentification.",
+      "recoveryIntro": "Saisissez l'un de vos codes de récupération. Chaque code ne sert qu'une seule fois.",
+      "submit": "Vérifier",
+      "submitting": "Vérification...",
+      "useRecovery": "Utiliser un code de récupération",
+      "useCode": "Utiliser le code de l'application",
+      "recoveryLabel": "Code de récupération"
+    },
+    "enroll": {
+      "required": "Votre compte doit être protégé par une double authentification avant de continuer.",
+      "intro": "Ajoutez une seconde étape à votre connexion avec une application d'authentification (Google Authenticator, Microsoft Authenticator, Aegis, 1Password…).",
+      "start": "Commencer",
+      "starting": "Préparation...",
+      "scan": "1. Scannez ce QR code avec votre application.",
+      "qrAlt": "QR code de configuration de la double authentification",
+      "manual": "Impossible de scanner ? Saisissez cette clé dans l'application :",
+      "enterCode": "2. Saisissez le code à 6 chiffres affiché par l'application.",
+      "confirm": "Activer",
+      "confirming": "Activation...",
+      "recoveryTitle": "Conservez vos codes de récupération",
+      "recoveryWarn": "Ces codes ne seront plus affichés. Chacun ne sert qu'une fois et permet de vous connecter si vous perdez votre téléphone.",
+      "copy": "Copier",
+      "copied": "Copié",
+      "download": "Télécharger",
+      "saved": "J'ai conservé ces codes en lieu sûr",
+      "finish": "Terminer"
+    },
+    "security": {
+      "title": "Sécurité du compte",
+      "on": "Double authentification activée",
+      "off": "Double authentification désactivée",
+      "offHelp": "Protégez votre compte avec une application d'authentification : le mot de passe ne suffira plus pour vous connecter.",
+      "enable": "Activer la double authentification",
+      "recoverySection": "Codes de récupération",
+      "recoveryHelp": "Les anciens codes cessent de fonctionner. Un code de l'application est requis.",
+      "regenerate": "Générer de nouveaux codes",
+      "regenerating": "Génération...",
+      "disableSection": "Désactiver la double authentification",
+      "disableHelp": "Mot de passe et code requis. Vous serez déconnecté de tous vos appareils.",
+      "password": "Mot de passe",
+      "disable": "Désactiver",
+      "disabling": "Désactivation..."
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Calendar, Users, FileText, UserCog, Mail, Menu, X, ExternalLink, LogOut, Inbox, ShieldCheck } from "lucide-react";
+import { LayoutDashboard, Calendar, Users, FileText, UserCog, Mail, Menu, X, ExternalLink, LogOut, Inbox, ShieldCheck, KeyRound } from "lucide-react";
 import { useI18n } from "@/i18n/I18nContext";
 import { useAuth } from "@/lib/AuthContext";
 import { hasPermission } from "@/lib/permissions";
@@ -21,6 +21,7 @@ export default function AdminLayout() {
     { path: "/admin/articles", icon: FileText, label: t("admin.nav.articles"), permission: "content:read" },
     { path: "/admin/medecins", icon: UserCog, label: t("admin.nav.doctors"), permission: "content:read" },
     { path: "/admin/equipe", icon: ShieldCheck, label: t("crm.nav.team"), permission: "users:manage" },
+    { path: "/admin/securite", icon: KeyRound, label: t("mfa.nav"), permission: "content:read" },
   ];
   const navItems = allNavItems.filter((item) => hasPermission(user?.role, item.permission));
 

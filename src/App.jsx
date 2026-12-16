@@ -59,6 +59,7 @@ import AdminDoctors from '@/pages/admin/Doctors';
 import AdminNewsletter from '@/pages/admin/Newsletter';
 import AdminRequests from '@/pages/admin/Requests';
 import AdminTeam from '@/pages/admin/Team';
+import AdminSecurity from '@/pages/admin/Security';
 import RequirePermission from '@/components/admin/RequirePermission';
 
 const AuthenticatedApp = () => {
@@ -141,6 +142,7 @@ const AuthenticatedApp = () => {
         <Route element={<AdminLayout />}>
           <Route element={<RequirePermission permission="content:read" />}>
             <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/securite" element={<AdminSecurity />} />
             <Route path="/admin/articles" element={<AdminArticles />} />
             <Route path="/admin/medecins" element={<AdminDoctors />} />
           </Route>
