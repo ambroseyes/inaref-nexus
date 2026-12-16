@@ -9,6 +9,16 @@ const byEmailAndIp = (req: Request): string => {
 
 const jsonRateLimitMessage = { message: 'Trop de tentatives. Merci de réessayer plus tard.' };
 
+// Étapes MFA (vérification, enrôlement, désactivation) : par IP ; le verrouillage par compte est dans la base.
+export const mfaIpLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req: Request) => ipKeyGenerator(req.ip ?? 'unknown'),
+  message: jsonRateLimitMessage,
+});
+
 // Anti brute-force sur le login, par IP seule : le couple email+IP ci-dessous se contourne en changeant d'email.
 export const loginIpLimiter = rateLimit({
   windowMs: 60 * 1000,

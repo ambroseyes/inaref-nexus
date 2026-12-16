@@ -1,6 +1,8 @@
 import { prisma } from '@/lib/prisma';
 import { hashPassword, verifyAgainstDummy, verifyPassword } from '@/lib/password';
 import { signToken } from '@/lib/jwt';
+import { env } from '@/config/env';
+import { signChallenge } from '@/lib/mfaChallenge';
 import { generatePasswordResetToken, hashResetToken } from '@/lib/resetToken';
 import { AppError } from '@/lib/AppError';
 import { isStaffRole } from '@/lib/permissions';
@@ -11,7 +13,16 @@ import type { ForgotPasswordInput, LoginInput, ResetPasswordInput } from './auth
 
 const GENERIC_LOGIN_ERROR = { email: ['Identifiants incorrects.'] };
 
-export async function login({ email, password }: LoginInput): Promise<{ user: User; token: string }> {
+/**
+ * Résultat de l'étape « mot de passe ». Une session (`session`) n'est délivrée que si aucun second facteur n'est dû ;
+ * sinon un défi de 5 minutes (jamais utilisable comme session) permet d'enchaîner sur /api/auth/mfa/*.
+ */
+export type LoginResult =
+  | { kind: 'session'; user: User; token: string }
+  | { kind: 'mfa_required'; challenge: string }
+  | { kind: 'mfa_enrollment_required'; challenge: string };
+
+export async function login({ email, password }: LoginInput): Promise<LoginResult> {
   const user = await prisma.user.findUnique({ where: { email } });
 
   // Seul un compte actif de l'équipe (rôle avec permissions) peut se connecter (back-office uniquement). Message générique
@@ -24,10 +35,14 @@ export async function login({ email, password }: LoginInput): Promise<{ user: Us
     throw AppError.validation(GENERIC_LOGIN_ERROR);
   }
 
+  const challengeBase = { sub: user.id, tokenVersion: user.tokenVersion };
+  if (user.mfaEnabledAt) return { kind: 'mfa_required', challenge: signChallenge({ ...challengeBase, purpose: 'mfa' }) };
+  if (env.MFA_REQUIRED_FOR_STAFF) return { kind: 'mfa_enrollment_required', challenge: signChallenge({ ...challengeBase, purpose: 'mfa-enroll' }) };
+
   const token = signToken({ sub: user.id, tokenVersion: user.tokenVersion });
   await recordAudit({ userId: user.id, action: 'auth.login', entity: 'user', entityId: user.id });
 
-  return { user, token };
+  return { kind: 'session', user, token };
 }
 
 /**

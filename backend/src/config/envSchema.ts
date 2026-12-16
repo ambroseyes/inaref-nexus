@@ -42,6 +42,13 @@ export const envSchema = z
   // Renvoie le message brut des erreurs inattendues dans la réponse HTTP (diagnostic uniquement).
   // Ignoré en production. Désactivé par défaut : ces messages peuvent révéler des chemins, des
   // noms d'hôte ou des requêtes internes à n'importe quel visiteur.
+  // MFA du personnel. Clé AES-256 (64 caractères hexadécimaux) chiffrant les secrets TOTP en base.
+  // Obligatoire en production ; hors production, une clé est dérivée de JWT_SECRET si elle est absente.
+  MFA_ENCRYPTION_KEY: z.preprocess((value) => (value === '' ? undefined : value), z.string().regex(/^[0-9a-fA-F]{64}$/, 'MFA_ENCRYPTION_KEY doit faire 64 caractères hexadécimaux (32 octets)').optional()),
+  // Si vrai, un compte du personnel sans MFA doit enrôler un facteur avant d'obtenir une session.
+  MFA_REQUIRED_FOR_STAFF: booleanFlag('false'),
+  // Nom affiché dans l'application d'authentification.
+  MFA_ISSUER: z.string().trim().min(1).max(60).default('INAREF Nexus'),
   DEBUG_ERRORS: z
     .enum(['true', 'false'])
     .default('false')
@@ -51,6 +58,11 @@ export const envSchema = z
     // Un seul des deux identifiants SMTP serait ignoré ou rejeté silencieusement par le serveur.
     message: 'MAIL_USER et MAIL_PASSWORD doivent être définis ensemble',
     path: ['MAIL_PASSWORD'],
+  })
+  .refine((e) => e.NODE_ENV !== 'production' || Boolean(e.MFA_ENCRYPTION_KEY), {
+    // Sans clé dédiée, la clé dériverait de JWT_SECRET : une fuite de ce secret ouvrirait aussi les secrets TOTP.
+    message: 'MFA_ENCRYPTION_KEY est obligatoire en production',
+    path: ['MFA_ENCRYPTION_KEY'],
   })
   .refine((e) => e.NODE_ENV !== 'production' || e.MAIL_DRIVER === 'smtp', {
     // Le pilote 'log' écrit les liens de réinitialisation (valides) dans les journaux et n'envoie aucun email.

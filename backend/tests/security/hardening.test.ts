@@ -148,10 +148,17 @@ describe('configuration', () => {
     expect(() => loadEnvWith({ NODE_ENV: 'production', MAIL_DRIVER: 'log' })).toThrow('exit:1');
   });
 
-  it('démarre en production avec MAIL_DRIVER=smtp', () => {
-    const { loaded } = loadEnvWith({ NODE_ENV: 'production', MAIL_DRIVER: 'smtp' });
+  const MFA_KEY = 'ab'.repeat(32); // 64 caractères hexadécimaux, clé factice de test
+
+  it('démarre en production avec MAIL_DRIVER=smtp et une clé de chiffrement MFA', () => {
+    const { loaded } = loadEnvWith({ NODE_ENV: 'production', MAIL_DRIVER: 'smtp', MFA_ENCRYPTION_KEY: MFA_KEY });
 
     expect((loaded as { MAIL_DRIVER: string }).MAIL_DRIVER).toBe('smtp');
+  });
+
+  it('refuse de démarrer en production sans MFA_ENCRYPTION_KEY, ou avec une clé mal formée', () => {
+    expect(() => loadEnvWith({ NODE_ENV: 'production', MAIL_DRIVER: 'smtp', MFA_ENCRYPTION_KEY: '' })).toThrow('exit:1');
+    expect(() => loadEnvWith({ NODE_ENV: 'production', MAIL_DRIVER: 'smtp', MFA_ENCRYPTION_KEY: 'trop-courte' })).toThrow('exit:1');
   });
 
   it('n’active pas trust proxy par défaut et l’active à la valeur demandée', () => {
