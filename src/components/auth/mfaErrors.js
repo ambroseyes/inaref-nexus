@@ -11,7 +11,11 @@ export function classifyMfaError(error) {
   if (error?.errors?.challenge) return { kind: 'expired', message: '' };
   if (error?.errors?.code) return { kind: 'incorrect', message: '' };
 
-  return { kind: 'other', message: error?.message || '' };
+  // Sans `status`, la requête n'a pas abouti (serveur injoignable, réseau coupé) : le message d'axios est technique
+  // et en anglais, on affiche donc le texte générique traduit. Un statut sans cas dédié garde le message du serveur.
+  if (!error?.status) return { kind: 'other', message: '' };
+
+  return { kind: 'other', message: error.message || '' };
 }
 
 /** Texte traduit d'une erreur classée. `forbiddenKey` permet à chaque écran de préciser le cas 403. */
