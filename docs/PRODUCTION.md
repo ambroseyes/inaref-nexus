@@ -260,6 +260,13 @@ final diffère) et `public/formation/`. `index.html` référence `/manifest.json
 
 ### 3.9 Déploiement Docker + Caddy observé sur le serveur de test 192.168.88.148
 
+> **Mise à jour du 16 décembre 2026** : le reverse proxy publie désormais le port **9010** (et plus le port 80) :
+> `http://192.168.88.148:9010`. `FRONTEND_URL` vaut `http://192.168.88.148:9010` : depuis le contrôle anti-CSRF, toute
+> écriture dont l'`Origin` n'est pas exactement cette adresse reçoit 403. Sauvegarde d'avant la mise à jour :
+> `~/backups/inaref-db-20261216-135750.sql.gz` (base) et dossiers `api-`/`dist-` du même horodatage.
+> Retour arrière : remettre l'ancien `api` (`api.old-20261216-135750`) et le `dist-…` sauvegardé, remettre `FRONTEND_URL` et
+> `9010:80` → `80:80`, puis `docker compose up -d` ; la migration MFA est additive, l'ancienne version l'ignore.
+
 Constaté le 14 décembre 2026 en lecture sur le serveur (Ubuntu, Docker, aucun Node ni MySQL installés sur l'hôte). **C'est un
 serveur de test sur réseau local, pas une configuration de production** : HTTP seulement (pas de HTTPS, donc le cookie
 `Secure` de la production n'y fonctionnerait pas), `NODE_ENV=development`, pilote d'e-mail `log` (aucun e-mail réel).

@@ -122,8 +122,12 @@ export async function consumeSecondFactor(userId: string, input: SecondFactorInp
 /** Seconde étape de la connexion : valide le défi (mot de passe déjà vérifié) puis le facteur ; renvoie la session. */
 export async function verifyLogin(challenge: string, input: SecondFactorInput): Promise<{ user: User; token: string }> {
   const payload = verifyChallenge(challenge, 'mfa');
-  const user = await freshUser(payload.sub).catch(() => {
-    throw AppError.validation({ challenge: ['La connexion a expiré. Recommencez depuis le mot de passe.'] });
+  const user = await freshUser(payload.sub).catch((error: unknown) => {
+    // Compte absent ou désactivé : le défi n'est plus valable. Toute autre erreur (panne de base) remonte telle quelle.
+    if (error instanceof AppError && error.statusCode === 401) {
+      throw AppError.validation({ challenge: ['La connexion a expiré. Recommencez depuis le mot de passe.'] });
+    }
+    throw error;
   });
   if (!isStaffRole(user.role) || user.tokenVersion !== payload.tokenVersion || !user.mfaEnabledAt) {
     throw AppError.validation({ challenge: ['La connexion a expiré. Recommencez depuis le mot de passe.'] });

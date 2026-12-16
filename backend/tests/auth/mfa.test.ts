@@ -151,6 +151,19 @@ describe('connexion avec MFA', () => {
   });
 });
 
+describe('pannes d’infrastructure', () => {
+  it('une panne de base pendant la vérification n’est pas déguisée en « connexion expirée »', async () => {
+    const { admin, secret } = await adminWithMfa();
+    const { body } = await login(admin.email);
+    jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    jest.spyOn(prisma.user, 'findUnique').mockRejectedValueOnce(new Error('connexion à la base perdue'));
+    const res = await request(app).post('/api/auth/mfa/verify').send({ challenge: body.challenge, code: codeFor(secret, 1) });
+    expect(res.status).toBe(500);
+    expect(JSON.stringify(res.body)).not.toContain('expiré');
+    expect(hasSessionCookie(res)).toBe(false);
+  });
+});
+
 describe('anti-force brute', () => {
   it('verrouille après 5 échecs, même avec le bon code, puis déverrouille à l’échéance', async () => {
     const { admin, secret } = await adminWithMfa();
