@@ -55,6 +55,36 @@ describe("page Sécurité : double authentification désactivée", () => {
   });
 });
 
+describe("codes de récupération : échecs d'entrée/sortie", () => {
+  it("signale l'échec de la copie dans le presse-papiers au lieu de l'ignorer", async () => {
+    asUser(true);
+    authApi.mfaRegenerateRecoveryCodes.mockResolvedValue({ recoveryCodes: TEST_RECOVERY_CODES });
+    const user = userEvent.setup();
+    render(withProviders(<Security />));
+    const section = screen.getByRole("region", { name: "Codes de récupération" });
+    await user.type(within(section).getByLabelText("Code à 6 chiffres"), "123456");
+    await user.click(within(section).getByRole("button", { name: "Générer de nouveaux codes" }));
+    await screen.findByText(TEST_RECOVERY_CODES[0]);
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("refusé"));
+    await user.click(within(section).getByRole("button", { name: "Copier" }));
+    expect(await within(section).findByRole("alert")).toHaveTextContent("Une erreur est survenue");
+  });
+
+  it("signale l'échec du téléchargement au lieu de planter", async () => {
+    asUser(true);
+    authApi.mfaRegenerateRecoveryCodes.mockResolvedValue({ recoveryCodes: TEST_RECOVERY_CODES });
+    const user = userEvent.setup();
+    render(withProviders(<Security />));
+    const section = screen.getByRole("region", { name: "Codes de récupération" });
+    await user.type(within(section).getByLabelText("Code à 6 chiffres"), "123456");
+    await user.click(within(section).getByRole("button", { name: "Générer de nouveaux codes" }));
+    await screen.findByText(TEST_RECOVERY_CODES[0]);
+    URL.createObjectURL = vi.fn(() => { throw new Error("indisponible"); });
+    await user.click(within(section).getByRole("button", { name: "Télécharger" }));
+    expect(await within(section).findByRole("alert")).toHaveTextContent("Une erreur est survenue");
+  });
+});
+
 describe("page Sécurité : double authentification activée", () => {
   beforeEach(() => asUser(true));
 

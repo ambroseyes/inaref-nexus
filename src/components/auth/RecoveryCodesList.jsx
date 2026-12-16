@@ -23,12 +23,19 @@ export default function RecoveryCodesList({ codes }) {
   };
 
   const download = () => {
-    const url = URL.createObjectURL(new Blob([`${text}\n`], { type: "text/plain" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = FILE_NAME;
-    link.click();
-    URL.revokeObjectURL(url);
+    setError("");
+    let url;
+    try {
+      url = URL.createObjectURL(new Blob([`${text}\n`], { type: "text/plain" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = FILE_NAME;
+      link.click();
+    } catch {
+      setError(t("mfa.errors.generic")); // navigateur sans téléchargement : la copie reste possible
+    } finally {
+      if (url) URL.revokeObjectURL(url);
+    }
   };
 
   return (
