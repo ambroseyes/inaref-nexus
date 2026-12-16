@@ -5,6 +5,7 @@ import cookieParser from 'cookie-parser';
 import { env } from '@/config/env';
 import { errorHandler, notFoundHandler } from '@/middleware/errorHandler';
 import { requireAuth } from '@/middleware/requireAuth';
+import { originGuard } from '@/middleware/originGuard';
 import { requireAccess, requirePermission } from '@/middleware/requirePermission';
 import { adminUsersRouter } from '@/modules/users/users.admin.routes';
 import { adminAuditRouter } from '@/modules/audit/audit.admin.routes';
@@ -42,6 +43,8 @@ app.use(
     credentials: true, // autorise le navigateur à envoyer/recevoir le cookie httpOnly
   }),
 );
+// Défense CSRF : toute écriture sous /api doit provenir de l'origine du frontend (voir middleware/originGuard).
+app.use('/api', originGuard);
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 

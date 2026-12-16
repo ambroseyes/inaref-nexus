@@ -6,10 +6,9 @@ import { setAuthCookie, clearAuthCookie } from '@/lib/cookies';
 export async function loginHandler(req: Request, res: Response) {
   const { user, token } = await authService.login(req.body);
 
+  // Le jeton n'est jamais dans le corps de la réponse : seul le cookie HttpOnly le porte (illisible par le JS).
   setAuthCookie(res, token);
-  // Le token reste aussi dans le body pour un usage hors navigateur (Postman, scripts) —
-  // le frontend web, lui, s'appuie uniquement sur le cookie httpOnly.
-  res.json({ user: toPublicUser(user), token });
+  res.json({ user: toPublicUser(user) });
 }
 
 export async function meHandler(req: Request, res: Response) {

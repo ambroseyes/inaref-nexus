@@ -77,7 +77,7 @@ describe('POST /api/auth/reset-password', () => {
     expect(resetRes.status).toBe(200);
 
     // L'ancien token doit être révoqué.
-    const meWithOldToken = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${oldToken}`);
+    const meWithOldToken = await request(app).get('/api/auth/me').set('Cookie', `token=${oldToken}`);
     expect(meWithOldToken.status).toBe(401);
 
     // Et la connexion doit fonctionner avec le nouveau mot de passe.

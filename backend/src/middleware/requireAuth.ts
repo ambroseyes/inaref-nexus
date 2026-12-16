@@ -4,14 +4,10 @@ import { prisma } from '@/lib/prisma';
 import { AppError } from '@/lib/AppError';
 import { AUTH_COOKIE_NAME } from '@/lib/cookies';
 
+// Le jeton ne voyage que dans le cookie HttpOnly : l'en-tête Authorization n'est volontairement pas accepté
+// (un jeton lisible par le JavaScript de la page serait exfiltrable par XSS).
 function extractToken(req: Request): string | null {
-  const fromCookie = req.cookies?.[AUTH_COOKIE_NAME];
-  if (fromCookie) return fromCookie;
-
-  const header = req.header('Authorization');
-  if (header?.startsWith('Bearer ')) return header.slice('Bearer '.length).trim();
-
-  return null;
+  return req.cookies?.[AUTH_COOKIE_NAME] || null;
 }
 
 export async function requireAuth(req: Request, _res: Response, next: NextFunction) {

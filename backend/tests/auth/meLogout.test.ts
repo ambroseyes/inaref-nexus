@@ -12,7 +12,7 @@ describe('GET /api/auth/me', () => {
     const admin = await createAdmin({ email: 'me@inaref-test.com' });
     const token = signToken({ sub: admin.id, tokenVersion: admin.tokenVersion });
 
-    const res = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${token}`);
+    const res = await request(app).get('/api/auth/me').set('Cookie', `token=${token}`);
 
     expect(res.status).toBe(200);
     expect(res.body.user.id).toBe(admin.id);
@@ -26,7 +26,7 @@ describe('GET /api/auth/me', () => {
   });
 
   it('rejects a token with an invalid signature', async () => {
-    const res = await request(app).get('/api/auth/me').set('Authorization', 'Bearer not-a-real-token');
+    const res = await request(app).get('/api/auth/me').set('Cookie', 'token=not-a-real-token');
 
     expect(res.status).toBe(401);
   });
@@ -37,10 +37,10 @@ describe('POST /api/auth/logout', () => {
     const admin = await createAdmin({ email: 'logout@inaref-test.com' });
     const token = signToken({ sub: admin.id, tokenVersion: admin.tokenVersion });
 
-    const logoutRes = await request(app).post('/api/auth/logout').set('Authorization', `Bearer ${token}`);
+    const logoutRes = await request(app).post('/api/auth/logout').set('Cookie', `token=${token}`);
     expect(logoutRes.status).toBe(204);
 
-    const meRes = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${token}`);
+    const meRes = await request(app).get('/api/auth/me').set('Cookie', `token=${token}`);
     expect(meRes.status).toBe(401);
   });
 
@@ -48,7 +48,7 @@ describe('POST /api/auth/logout', () => {
     const admin = await createAdmin({ email: 'logout-cookie@inaref-test.com' });
     const token = signToken({ sub: admin.id, tokenVersion: admin.tokenVersion });
 
-    const res = await request(app).post('/api/auth/logout').set('Authorization', `Bearer ${token}`);
+    const res = await request(app).post('/api/auth/logout').set('Cookie', `token=${token}`);
 
     const cookie = res.headers['set-cookie']?.[0];
     expect(cookie).toMatch(/^token=;/); // valeur vidée

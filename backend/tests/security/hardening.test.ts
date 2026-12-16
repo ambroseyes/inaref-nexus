@@ -33,7 +33,7 @@ describe('jeton de session', () => {
     const admin = await createAdmin({ email: 'admin-alg@inaref-test.com', password: 'mot-de-passe-solide-1' });
     const hs512 = jwt.sign({ sub: admin.id, tokenVersion: admin.tokenVersion }, SECRET, { algorithm: 'HS512' });
 
-    const res = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${hs512}`);
+    const res = await request(app).get('/api/auth/me').set('Cookie', `token=${hs512}`);
 
     expect(res.status).toBe(401);
   });
@@ -42,7 +42,7 @@ describe('jeton de session', () => {
     const admin = await createAdmin({ email: 'admin-none@inaref-test.com', password: 'mot-de-passe-solide-1' });
     const none = jwt.sign({ sub: admin.id, tokenVersion: admin.tokenVersion }, '', { algorithm: 'none' });
 
-    const res = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${none}`);
+    const res = await request(app).get('/api/auth/me').set('Cookie', `token=${none}`);
 
     expect(res.status).toBe(401);
   });
@@ -51,7 +51,7 @@ describe('jeton de session', () => {
     const admin = await createAdmin({ email: 'admin-hs256@inaref-test.com', password: 'mot-de-passe-solide-1' });
     const ok = jwt.sign({ sub: admin.id, tokenVersion: admin.tokenVersion }, SECRET, { algorithm: 'HS256' });
 
-    const res = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${ok}`);
+    const res = await request(app).get('/api/auth/me').set('Cookie', `token=${ok}`);
 
     expect(res.status).toBe(200);
   });

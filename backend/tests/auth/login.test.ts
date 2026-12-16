@@ -20,7 +20,7 @@ describe('POST /api/auth/login', () => {
     expect(res.status).toBe(200);
     expect(res.body.user.id).toBe(admin.id);
     expect(res.body.user.password).toBeUndefined();
-    expect(typeof res.body.token).toBe('string');
+    expect(res.body.token).toBeUndefined(); // le jeton ne passe que par le cookie HttpOnly
   });
 
   it('sets an httpOnly cookie carrying the token', async () => {

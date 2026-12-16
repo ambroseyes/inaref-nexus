@@ -1,12 +1,8 @@
 {
   "info": {
     "name": "INAREF Nexus API",
-    "description": "Collection de test pour le backend Node/Express. Importer aussi l'environnement 'INAREF Nexus — Local'.",
+    "description": "Collection de test pour le backend Node/Express. Importer aussi l'environnement 'INAREF Nexus — Local'. L'authentification passe par le cookie de session (HttpOnly) conservé par Postman : se connecter via « Login (admin) » avant les routes /api/admin. Les écritures depuis un navigateur doivent venir de l'origine FRONTEND_URL (contrôle CSRF).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-  },
-  "auth": {
-    "type": "bearer",
-    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
   },
   "item": [
     {
@@ -28,13 +24,10 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "const body = pm.response.json();",
-                  "if (body.token) {",
-                  "  pm.environment.set('token', body.token);",
-                  "  pm.test('token enregistré', () => pm.expect(body.token).to.be.a('string'));",
-                  "} else {",
-                  "  pm.test('login OK', () => pm.expect.fail('pas de token dans la réponse'));",
-                  "}"
+                  "// Le jeton n'est plus dans le corps : il est posé dans un cookie HttpOnly que Postman conserve (cookie jar).",
+                  "pm.test('login OK', () => pm.response.to.have.status(200));",
+                  "pm.test('cookie de session posé', () => pm.expect(pm.cookies.has('token')).to.be.true);",
+                  "pm.test('pas de jeton dans le corps', () => pm.expect(pm.response.json().token).to.be.undefined);"
                 ]
               }
             }
