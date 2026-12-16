@@ -76,8 +76,8 @@ app.use('/api/admin/appointments', requireAuth, requireAccess({ read: 'crm:read'
 app.use('/api/admin/articles', requireAuth, requireAccess({ read: 'content:read', write: 'content:write' }), adminArticlesRouter);
 app.use('/api/admin/users', requireAuth, requirePermission('users:manage'), adminUsersRouter);
 app.use('/api/admin/audit-logs', requireAuth, requirePermission('audit:read'), adminAuditRouter);
-app.use('/api/admin/contacts', requireAuth, requireAccess({ read: 'crm:read', write: 'crm:write' }), adminContactsRouter);
-app.use('/api/admin/requests', requireAuth, requireAccess({ read: 'crm:read', write: 'crm:write' }), adminRequestsRouter);
+app.use('/api/admin/contacts', requireAuth, requireAccess({ read: ['crm:read', 'crm:own'], write: ['crm:write', 'crm:own'] }), adminContactsRouter);
+app.use('/api/admin/requests', requireAuth, requireAccess({ read: ['crm:read', 'crm:own'], write: ['crm:write', 'crm:own'] }), adminRequestsRouter);
 app.use('/api/admin/newsletter', requireAuth, requirePermission('newsletter:manage'), adminNewsletterRouter);
 app.use('/api/admin/dashboard', requireAuth, requirePermission('content:read'), adminDashboardRouter);
 app.use(notFoundHandler);

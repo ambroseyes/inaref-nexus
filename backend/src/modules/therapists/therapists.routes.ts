@@ -3,6 +3,6 @@ import * as controller from './therapists.controller';
 
 export const therapistsRouter = Router();
 
-therapistsRouter.get('/', controller.listHandler);
-therapistsRouter.get('/:id', controller.showHandler);
+therapistsRouter.get('/', controller.publicListHandler);
+therapistsRouter.get('/:id', controller.publicShowHandler);
 therapistsRouter.get('/:id/services', controller.servicesForTherapistHandler);

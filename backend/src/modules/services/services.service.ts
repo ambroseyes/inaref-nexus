@@ -1,3 +1,4 @@
+import { toPublicTherapist } from '@/modules/therapists/therapists.service';
 import { prisma } from '@/lib/prisma';
 import { AppError } from '@/lib/AppError';
 import type { ServiceInput, ServiceUpdateInput } from './services.validation';
@@ -28,8 +29,9 @@ export async function getTherapistsForService(serviceId: string, onlyConfirmed =
     include: { therapist: true },
   });
 
+  // Route publique : jamais de courriel ni de téléphone (P1-3).
   return links.map((link) => ({
-    ...link.therapist,
+    ...toPublicTherapist(link.therapist),
     isPrimary: link.isPrimary,
     assignmentStatus: link.status,
   }));

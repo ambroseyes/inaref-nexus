@@ -7,7 +7,7 @@ import { listRequestsQuerySchema, updateRequestSchema, type ListRequestsQuery } 
 export const adminRequestsRouter = Router();
 
 adminRequestsRouter.get('/', validateQuery(listRequestsQuerySchema), async (req: Request, res: Response) => {
-  res.json(await service.listRequests(req.query as unknown as ListRequestsQuery));
+  res.json(await service.listRequests(req.user!, req.query as unknown as ListRequestsQuery));
 });
 
 adminRequestsRouter.patch('/:id', validateBody(updateRequestSchema), async (req: Request, res: Response) => {

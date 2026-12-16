@@ -9,6 +9,14 @@ export async function showHandler(req: Request, res: Response) {
   res.json(await therapistsService.getTherapist(String(req.params.id)));
 }
 
+export async function publicListHandler(_req: Request, res: Response) {
+  res.json((await therapistsService.listTherapists()).map(therapistsService.toPublicTherapist));
+}
+
+export async function publicShowHandler(req: Request, res: Response) {
+  res.json(therapistsService.toPublicTherapist(await therapistsService.getTherapist(String(req.params.id))));
+}
+
 export async function servicesForTherapistHandler(req: Request, res: Response) {
   res.json(await therapistsService.getServicesForTherapist(String(req.params.id)));
 }
