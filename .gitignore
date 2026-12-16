@@ -29,3 +29,28 @@ dist-ssr
 
 .env
 .vite
+
+# Secrets et données privées : ne jamais indexer (P0-1)
+# Dumps de base de données (les migrations Prisma sont explicitement réautorisées)
+*.sql
+*.sql.gz
+*.dump
+*.bak
+!backend/prisma/migrations/**/*.sql
+# Archives (sources historiques WordPress, exports)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+# Configuration et clés WordPress / serveurs
+wp-config*.php
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+# Sources historiques tenues hors dépôt
+recapitulatif sur INAREF/
+formations.inaref.com/
