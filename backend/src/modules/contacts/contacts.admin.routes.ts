@@ -7,11 +7,11 @@ import { createContactSchema, listContactsQuerySchema, updateContactSchema, type
 export const adminContactsRouter = Router();
 
 adminContactsRouter.get('/', validateQuery(listContactsQuerySchema), async (req: Request, res: Response) => {
-  res.json(await service.listContacts(req.query as unknown as ListContactsQuery));
+  res.json(await service.listContacts(req.user!, req.query as unknown as ListContactsQuery));
 });
 
 adminContactsRouter.get('/:id', async (req: Request, res: Response) => {
-  res.json(await service.getContact(String(req.params.id)));
+  res.json(await service.getContact(req.user!, String(req.params.id)));
 });
 
 adminContactsRouter.post('/', validateBody(createContactSchema), async (req: Request, res: Response) => {

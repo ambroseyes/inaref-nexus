@@ -41,6 +41,18 @@ export function hasPermission(role: Role, permission: Permission): boolean {
   return ROLE_PERMISSIONS[role].includes(permission);
 }
 
+/**
+ * Périmètre d'accès au CRM : `all` (crm:read — lecture globale), `own` (crm:own — uniquement les fiches dont
+ * l'utilisateur est responsable et les demandes qui lui sont assignées), ou null (aucun accès). Refus par défaut.
+ */
+export type CrmScope = 'all' | 'own';
+
+export function crmScopeFor(role: Role): CrmScope | null {
+  if (hasPermission(role, 'crm:read')) return 'all';
+  if (hasPermission(role, 'crm:own')) return 'own';
+  return null;
+}
+
 export function isStaffRole(role: Role): boolean {
   return ROLE_PERMISSIONS[role].length > 0;
 }

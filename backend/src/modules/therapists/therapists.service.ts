@@ -2,6 +2,14 @@ import { prisma } from '@/lib/prisma';
 import { AppError } from '@/lib/AppError';
 import type { TherapistInput, TherapistUpdateInput } from './therapists.validation';
 
+type TherapistRecord = Awaited<ReturnType<typeof getTherapist>>;
+
+/** Version publique : jamais de courriel ni de téléphone (publication non confirmée, P1-3). */
+export function toPublicTherapist<T extends Pick<TherapistRecord, 'email' | 'phone'>>(therapist: T): Omit<T, 'email' | 'phone'> {
+  const { email: _email, phone: _phone, ...rest } = therapist;
+  return rest;
+}
+
 export function listTherapists() {
   return prisma.therapist.findMany({ orderBy: [{ order: 'asc' }, { fullName: 'asc' }] });
 }

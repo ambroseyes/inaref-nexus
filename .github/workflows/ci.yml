@@ -17,6 +17,21 @@ env:
   NODE_VERSION: '22'
 
 jobs:
+  hygiene:
+    name: Hygiène (fichiers sensibles, dépendances)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aucun dump, archive, clé ou .env suivi par git
+        run: ./scripts/check-no-secret-files.sh
+      # Bloque sur les vulnérabilités critiques ; les « high » restantes (effect via Prisma)
+      # sont tracées dans docs/modernization/STATUS.md (DEFERRED) et reviennent au prochain palier.
+      - name: Audit des dépendances de production (critiques)
+        run: |
+          npm audit --omit=dev --audit-level=critical
+          cd backend && npm audit --omit=dev --audit-level=critical
+
   frontend:
     name: Frontend (lint, typecheck, build)
     runs-on: ubuntu-latest

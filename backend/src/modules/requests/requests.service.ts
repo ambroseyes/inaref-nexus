@@ -3,16 +3,29 @@ import { prisma } from '@/lib/prisma';
 import { AppError } from '@/lib/AppError';
 import { recordAudit } from '@/lib/audit';
 import { buildMeta } from '@/lib/pagination';
-import { hasPermission } from '@/lib/permissions';
+import { crmScopeFor, hasPermission } from '@/lib/permissions';
 import type { ListRequestsQuery, UpdateRequestInput } from './requests.validation';
 
 const WITH_CONTACT = { contact: { select: { id: true, name: true, email: true, phone: true, type: true } } } as const;
 
-export async function listRequests({ page, perPage, status, kind, assignedToId }: ListRequestsQuery) {
+/** Un collaborateur (crm:own) n'atteint que les demandes qui lui sont assignées ; sans droit CRM, rien. */
+function scopeWhere(actor: User): Prisma.InboundRequestWhereInput {
+  const scope = crmScopeFor(actor.role);
+  if (scope === 'all') return {};
+  if (scope === 'own') return { assignedToId: actor.id };
+  throw AppError.forbidden();
+}
+
+export async function listRequests(actor: User, { page, perPage, status, kind, assignedToId }: ListRequestsQuery) {
+  const scope = scopeWhere(actor);
+  const foreignFilter = assignedToId !== undefined && scope.assignedToId !== undefined && assignedToId !== scope.assignedToId;
   const where: Prisma.InboundRequestWhereInput = {
     ...(status ? { status } : {}),
     ...(kind ? { kind } : {}),
     ...(assignedToId ? { assignedToId } : {}),
+    ...scope,
+    // Filtre sur un autre collaborateur depuis un périmètre restreint : aucune ligne, jamais celles des autres.
+    ...(foreignFilter ? { id: { in: [] } } : {}),
   };
 
   const [total, data] = await Promise.all([
@@ -31,13 +44,14 @@ async function assertAssignable(userId: string) {
 }
 
 export async function updateRequest(actor: User, id: string, input: UpdateRequestInput) {
-  const existing = await prisma.inboundRequest.findUnique({ where: { id } });
+  const existing = await prisma.inboundRequest.findFirst({ where: { id, ...scopeWhere(actor) } });
   if (!existing) throw AppError.notFound('Demande introuvable.');
 
   const assigns = input.assignedToId !== undefined && input.assignedToId !== existing.assignedToId;
   if (assigns && !hasPermission(actor.role, 'crm:assign')) throw AppError.forbidden();
   if (assigns && input.assignedToId) await assertAssignable(input.assignedToId);
-  if (input.contactId && !(await prisma.contact.findUnique({ where: { id: input.contactId } }))) {
+  const contactScope = crmScopeFor(actor.role) === 'own' ? { ownerId: actor.id } : {};
+  if (input.contactId && !(await prisma.contact.findFirst({ where: { id: input.contactId, ...contactScope } }))) {
     throw AppError.validation({ contactId: ['Contact introuvable.'] });
   }
 
