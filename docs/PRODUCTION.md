@@ -76,7 +76,7 @@ la variable en cause. `backend/.env` est ignoré par git (`backend/.gitignore`).
 |---|---|---|---|---|
 | `NODE_ENV` | Fixée par `npm start` (voir 2.3) | `development` | `production` | Si le code compilé démarre sans elle (`node dist/server.js` direct), le démarrage est refusé (`nodeEnvGuard`). Voir 2.3. |
 | `PORT` | Non | `8000` | `8000` | Port occupé : l'API ne démarre pas. |
-| `FRONTEND_URL` | Oui | aucun | `https://CHANGE_ME.example` | Doit être une URL `http(s)` valide (sinon refus de démarrer). Sert à CORS (seule l'origine est retenue) et aux liens des e-mails. Faux : le site est bloqué par le navigateur, les liens de réinitialisation sont cassés. |
+| `FRONTEND_URL` | Oui | aucun | `https://CHANGE_ME.example` | Doit être une URL `http(s)` valide (sinon refus de démarrer). Sert à CORS (seule l'origine est retenue), au contrôle anti-CSRF (toute écriture `/api` dont l'`Origin`/`Referer` n'est pas exactement cette origine reçoit 403) et aux liens des e-mails. Faux : le site est bloqué par le navigateur (lectures et écritures refusées), les liens de réinitialisation sont cassés. |
 | `DATABASE_URL` | Oui | aucun | `mysql://CHANGE_ME_USER:CHANGE_ME_PASSWORD@127.0.0.1:3306/CHANGE_ME_DB` | Mauvaise valeur : API et migrations en échec. Caractères spéciaux du mot de passe à encoder en `%xx`. |
 | `JWT_SECRET` | Oui | aucun | `CHANGE_ME_64_hex_chars...` | Minimum 32 caractères et ne doit pas contenir `CHANGE_ME` (sinon refus de démarrer). Faible ou divulgué : n'importe qui peut forger une session. Voir 2.2. |
 | `JWT_EXPIRES_IN` | Non | `12h` | `12h` | Durée de session ; le cookie a la même durée. |
