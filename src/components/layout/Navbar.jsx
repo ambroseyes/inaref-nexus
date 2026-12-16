@@ -15,6 +15,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
   const location = useLocation();
   const dropdownRef = useRef(null);
   const timerRef = useRef(null);
@@ -22,7 +23,6 @@ export default function Navbar() {
   const servicesMenu = Object.values(t("nav.servicesMenu.depts"));
 
   const mainNav = [
-    { label: t("nav.home"), path: "/" },
     { label: t("nav.institution"), path: "/a-propos" },
     { label: t("nav.services"), path: "/services", hasDropdown: true, dropdownKey: "services", items: servicesMenu },
     { label: t("nav.doctors"), path: "/medecins" },
@@ -106,8 +106,11 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center">
-              <img src={LOGO} alt="INAREF" className="h-10 lg:h-12 w-auto object-contain" onError={(e) => { e.target.style.display = 'none'; }} />
+            {/* Le logo est le seul retour à l'Accueil : il reste visible (texte de repli) même si l'image ne charge pas. */}
+            <Link to="/" aria-label={`INAREF — ${t("nav.home")}`} onClick={() => { if (location.pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" }); }} className="flex items-center min-h-11">
+              {logoFailed
+                ? <span className="font-heading font-bold text-xl text-synapse-deep">INAREF</span>
+                : <img src={LOGO} alt="INAREF" className="h-10 lg:h-12 w-auto object-contain" onError={() => setLogoFailed(true)} />}
             </Link>
 
             {/* Desktop nav */}
