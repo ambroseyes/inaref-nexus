@@ -1,0 +1,23 @@
+# Prompt 04 — INAREF Experience : design system, UX et mobile
+
+Applique les règles communes et les rapports Secure/Core/CMS. Travaille sur les interfaces existantes et les blocs CMS, pas sur une maquette détachée. Exécute uniquement Experience ; le contenu éditorial doit rester administrable.
+
+## Direction artistique
+Institution médicale et scientifique : sobriété, clarté, confiance, chaleur, professionnalisme et navigation intuitive. Respecter logo et identité existants, partir du design system `synapse` / `src/index.css`. Proposition à valider : bleu profond #0A2240, sarcelle #007F83 (ajuster si contraste insuffisant), blanc #FFFFFF, gris #F5F7F9 et ardoise #344054 ; cyan #00D1FF uniquement lorsque contraste et usage le permettent. Une famille Inter pour l'interface proposée, avec conservation éventuelle d'une police éditoriale seulement si justifiée. Ne pas introduire une identité graphique sans rapport avec INAREF.
+
+## Implémentation
+- Inventorier toutes les routes publiques, aliases, authentification, admin et états des composants. Établir une matrice page × viewport × scénario. Capturer baseline et corriger chaque page, pas seulement l'accueil.
+- Centraliser tokens CSS sémantiques (couleurs, typographie, taille, interligne, spacing, radius, focus, ombres, breakpoints). Harmoniser boutons, liens, formulaires, cartes, tables, navigation, modales, tabs, alertes, pagination, badges, skeletons et messages. Supprimer variations arbitraires et styles dupliqués avec migration progressive. Respecter paramètres du CMS bornés par des contrastes vérifiés.
+- Mobile-first : navigation simple, en-têtes et footers fluides, aucun débordement non intentionnel, images dimensionnées, tables scrollables ou adaptées avec entêtes, modales à hauteur utile, formulaires lisibles et clavier approprié, menus qui se ferment correctement, pas de contenu masqué par les barres fixes. Vérifier orientation, zoom et clavier virtuel. Simplifier le parcours RDV, contact, consultation de programmes et candidature (si disponible) ; ne détourne jamais une candidature vers un rendez-vous médical.
+- Accessibilité WCAG 2.2 AA cible : HTML sémantique, landmarks, skip link, titres, labels et erreurs associées, focus visible et non masqué, clavier et lecteurs d'écran, contraste, cibles tactiles suffisantes (44px cible ergonomique), zoom 200% et reflow, reduced motion, textes alternatifs, sous-titres/transcriptions pour médias si requis, aucun piège clavier. Pas de surcouche d'accessibilité comme substitut à la correction du code.
+- FR/EN : vérifier titres longs, textes coupés et traductions manquantes, liens et ordre de lecture. Visuels authentiques fournis et validés ; ne pas inventer des photos de locaux, patients, diplômes ou équipements. Remplacement via CMS.
+- Optimisation : code splitting par portail/route, tailles d'images et lazy loading hors hero, fonts efficaces, éviter CLS, chargement public indépendant des appels admin non nécessaires, cache correctement segmenté. Mesure avant/après Lighthouse et Core Web Vitals en conditions reproductibles. Éviter trackers et scripts tiers non essentiels.
+- Back-office : navigation par tâches, tables filtrables, actions explicites, responsive fonctionnel y compris édition et validation. Préparer composants réutilisables pour futures conversations, calendrier social et assistant sans ajouter ces fonctions ici.
+
+## Tests et acceptation
+- Tester routes et états principaux aux largeurs 320, 360, 390, 768, 1024, 1440, 1920 et 2560 px (smoke matrice complète, tests détaillés pour parcours critiques), orientation portrait/paysage, Chromium/Firefox/WebKit si disponibles, iOS/Android représentatifs. Playwright + assertions de débordement, navigations, formulaires et captures de régression ; ne pas utiliser les screenshots comme seule preuve.
+- Audit axe/équivalent + tests manuels clavier et lecteur d'écran disponibles ; aucun problème critique/sérieux non traité, documenter les vérifications WCAG manuelles et exceptions. Aucun lien interne cassé ni CTA sans action.
+- Objectifs : Lighthouse mobile performance ≥90 et accessibilité ≥95 sur pages représentatives, LCP ≤2,5 s, INP ≤200 ms et CLS ≤0,1 comme cibles terrain au 75e percentile ; en laboratoire mesurer LCP/CLS et TBT ou interaction instrumentée, ne pas présenter ces mesures comme INP terrain. Documenter profil réseau/appareil et données réelles manquantes. Traiter les régressions ou justifier les contraintes avec statut explicite.
+- Tests existants et nouveaux, captures avant/après, inventaire des pages corrigées, guide design system. Aucun faux PASS pour navigateur non disponible.
+
+Réalise les corrections dans le code, teste et qualifie.
